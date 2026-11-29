@@ -13,20 +13,10 @@ import {
 } from "lucide-react";
 import type { PortalData } from "@/lib/types";
 import { formatDate, periodLabel } from "@/lib/domain";
+import { periodStatus } from "@/lib/period-status";
 import { Sheet } from "./ui";
 import { PageHead } from "./page-head";
 import { useMounted } from "./parent-experience";
-
-const statusName: Record<string, [string, string]> = {
-  active: ["Aktiv", "lime"],
-  trialing: ["Testphase", "purple"],
-  completed: ["Abgeschlossen", ""],
-  past_due: ["Zahlung offen", "amber"],
-  canceled: ["Gekündigt", "red"],
-  cancelled: ["Gekündigt", "red"],
-  paused: ["Pausiert", "amber"],
-  upcoming: ["Geplant", "purple"],
-};
 
 type AccountProps = {
   data: PortalData;
@@ -71,9 +61,7 @@ function AccountView({ data, emailPreference, billing }: AccountProps) {
         <h4>Kinder & Abos</h4>
         <div className="d26-settings">
           {children.map(({ p, periods, current }) => {
-            const [label, tone] = statusName[
-              current?.subscription_status ?? current?.status ?? ""
-            ] ?? ["Kein Abo", ""];
+            const { label, tone } = periodStatus(current, now);
             const share = current
               ? Math.min(
                   1,
@@ -189,11 +177,7 @@ function AccountView({ data, emailPreference, billing }: AccountProps) {
       >
         <div className="d26-mini-list">
           {open?.periods.map((x) => {
-            const [label, tone] = statusName[
-              x.subscription_status && x.status === "active"
-                ? x.subscription_status
-                : x.status
-            ] ?? [x.status, ""];
+            const { label, tone } = periodStatus(x, now);
             return (
               <div className="d26-mini-event" key={x.id}>
                 <span className="d26-mini-index">

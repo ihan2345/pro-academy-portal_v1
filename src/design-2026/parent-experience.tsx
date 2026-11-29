@@ -30,6 +30,7 @@ import {
 } from "lucide-react";
 import { BreakdownBars, CountUp, Countdown, Sheet, glowFollow } from "./ui";
 import type { Period, PortalData, Report, Training } from "@/lib/types";
+import { periodStatus } from "@/lib/period-status";
 import {
   STATUS_LABELS,
   durationLabel,
@@ -73,16 +74,6 @@ const statusTone: Record<Attendance, string> = {
   excused: "amber",
   cancelled: "red",
 };
-const subscriptionLabel: Record<string, string> = {
-  active: "Aktiv",
-  trialing: "Testphase",
-  past_due: "Zahlung offen",
-  canceled: "Gekündigt",
-  unpaid: "Nicht bezahlt",
-  incomplete: "Unvollständig",
-  paused: "Pausiert",
-};
-
 function dayKey(iso: string) {
   return formatDate(iso, { year: "numeric", month: "2-digit", day: "2-digit" });
 }
@@ -511,9 +502,7 @@ function Today(props: ParentExperienceProps) {
     .slice(0, 3);
   const included = period?.included_units ?? 0;
   const player = data.players.find((p) => p.id === playerId);
-  const status =
-    subscriptionLabel[period?.subscription_status ?? period?.status ?? ""] ??
-    "Offen";
+  const status = period ? periodStatus(period).label : "Offen";
   const periodShare = period
     ? Math.min(
         1,
