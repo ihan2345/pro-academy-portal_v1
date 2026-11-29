@@ -70,6 +70,7 @@ import { UserActivityHeartbeat } from "./user-activity";
 // Design 2026 (Vorschau): rein optische Ergänzungen, ohne Daten- oder Logikänderung.
 import { Spotlight } from "@/design-2026/spotlight";
 import { NotificationBell } from "@/design-2026/notifications";
+import { ThemeToggleButton } from "@/design-2026/theme";
 import { GlowLayer } from "@/design-2026/ui";
 import { TabBar } from "@/design-2026/tab-bar";
 import { navGroup, designNavItems } from "@/design-2026/nav-groups";
@@ -780,6 +781,7 @@ export function Portal({
             <Spotlight items={designNav} extra={spotlightExtra(data)} />
             {DESIGN_2026 && (
               <>
+                <ThemeToggleButton />
                 <NotificationBell
                   data={data}
                   base={admin ? "/admin" : team ? "/team" : ""}

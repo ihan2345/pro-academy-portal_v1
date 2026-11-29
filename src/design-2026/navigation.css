@@ -599,3 +599,91 @@
     opacity: 0.35;
   }
 }
+
+/* ---------- Hell/Dunkel-Schalter (Release 066) ---------- */
+:root[data-design="2026"] {
+  & .d26-theme-btn {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 0;
+    background: rgba(118, 118, 128, 0.1);
+    color: var(--d26-ink);
+    cursor: pointer;
+    transition:
+      background 0.2s,
+      transform 0.2s var(--d26-ease);
+  }
+  & .d26-theme-btn:hover {
+    background: rgba(118, 118, 128, 0.18);
+    transform: rotate(-12deg);
+  }
+  & .d26-theme-btn:focus-visible {
+    outline: 2px solid #8b53fe;
+    outline-offset: 2px;
+  }
+  & .d26-theme-seg {
+    display: flex;
+    gap: 2px;
+    padding: 3px;
+    margin-left: auto;
+    border-radius: 12px;
+    background: rgba(118, 118, 128, 0.12);
+    flex-shrink: 0;
+  }
+  & .d26-theme-seg > button {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    border: 0;
+    border-radius: 9px;
+    background: none;
+    color: var(--d26-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background 0.2s,
+      color 0.2s;
+  }
+  & .d26-theme-seg > button.is-on {
+    background: #fff;
+    color: var(--d26-ink);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+  }
+  & .d26-theme-seg > button:disabled {
+    cursor: default;
+  }
+  & .d26-theme-row > span:nth-child(2) {
+    flex: 1;
+  }
+  & .d26-theme-hint {
+    margin: 6px 4px 0;
+    color: var(--d26-muted);
+    font-size: 12px;
+  }
+  & .d26-setting.d26-set-line.d26-set-sub {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-left: 66px;
+  }
+  @media (max-width: 520px) {
+    & .d26-theme-row {
+      flex-wrap: wrap;
+    }
+    & .d26-theme-row .d26-theme-seg {
+      width: 100%;
+    }
+    & .d26-theme-row .d26-theme-seg > button {
+      flex: 1;
+      justify-content: center;
+    }
+    & .d26-setting.d26-set-line.d26-set-sub {
+      grid-template-columns: minmax(0, 1fr);
+      padding-left: 14px;
+    }
+  }
+}

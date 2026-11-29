@@ -4,7 +4,7 @@
 // Zeilen. Jede Zeile öffnet ein Detail-Sheet. Daten und Aktionen kommen
 // unverändert aus den bisherigen Bausteinen (Funktionen, Spieler-API,
 // Einladungswelle); Sicherheitsabfragen bleiben gleich oder werden strenger.
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   Ban,
@@ -19,6 +19,7 @@ import {
   MailCheck,
   MailX,
   MonitorPlay,
+  Moon,
   RefreshCw,
   Search,
   Send,
@@ -65,13 +66,17 @@ const featureIcon: Record<string, [typeof Sparkles, string]> = {
   trial_training: [Trophy, "teal"],
   product_shop: [ShoppingBag, "orange"],
   parent_auto_mail: [MailCheck, "blue"],
+  theme_switch: [Moon, "purple"],
 };
+/** Unter-Schalter: erscheinen nicht als eigene Zeile, sondern unter ihrer Funktion. */
+const SUB_FEATURES = new Set(["theme_switch_admins_only"]);
 const featureShort: Record<string, string> = {
   pai: "KI-Assistent im Portal",
   pai_mascot: "Figuren von PAiLTON",
   trial_training: "Anfragen, Bereiche und Mails",
   product_shop: "/produkte und neue Käufe",
   parent_auto_mail: "Training, Berichte, Stempelkarten",
+  theme_switch: "Hell, Dunkel, Auto im Portal",
 };
 
 const berlin = (iso: string) =>
@@ -124,7 +129,19 @@ export function SettingsHub({
       /* Wahl gilt dann nur bis zum Neuladen. */
     }
   };
-  const features = feat.features ?? [];
+  const allFeatures = feat.features ?? [];
+  const features = allFeatures.filter((f) => !SUB_FEATURES.has(f.key));
+  const themeAudience = allFeatures.find(
+    (f) => f.key === "theme_switch_admins_only",
+  );
+  const toggleAudience = async (f: Feature) => {
+    if (await feat.toggle(f))
+      notify(
+        f.enabled
+          ? "Hell/Dunkel-Schalter jetzt für alle Benutzer."
+          : "Hell/Dunkel-Schalter jetzt nur für Admins.",
+      );
+  };
   const has = (key: string) => features.some((f) => f.key === key);
   const areas: { id: Area; label: string; count?: number }[] = [
     { id: "alle", label: "Alle" },
@@ -157,7 +174,7 @@ export function SettingsHub({
     <div className="d26-experience d26-settings-hub">
       <SummaryTiles
         isAdmin={isAdmin}
-        features={feat.features}
+        features={feat.features && features}
         reportTime={reportTime}
         onArea={setArea}
         onTime={() => setSheet({ kind: "time" })}
@@ -197,21 +214,29 @@ export function SettingsHub({
           </h4>
           <div className="d26-settings">
             {features.map((f) => (
-              <FeatureRow
-                key={f.key}
-                feature={f}
-                busy={feat.busy}
-                locked={f.key === "pai_mascot" && !feat.paiActive}
-                onOpen={() => setSheet({ kind: "feature", key: f.key })}
-                onToggle={async () => {
-                  if (CAREFUL.has(f.key))
-                    return setSheet({ kind: "feature", key: f.key });
-                  if (await feat.toggle(f))
-                    notify(
-                      `${featureName(f.key)} ${f.enabled ? "deaktiviert" : "aktiviert"}.`,
-                    );
-                }}
-              />
+              <Fragment key={f.key}>
+                <FeatureRow
+                  feature={f}
+                  busy={feat.busy}
+                  locked={f.key === "pai_mascot" && !feat.paiActive}
+                  onOpen={() => setSheet({ kind: "feature", key: f.key })}
+                  onToggle={async () => {
+                    if (CAREFUL.has(f.key))
+                      return setSheet({ kind: "feature", key: f.key });
+                    if (await feat.toggle(f))
+                      notify(
+                        `${featureName(f.key)} ${f.enabled ? "deaktiviert" : "aktiviert"}.`,
+                      );
+                  }}
+                />
+                {f.key === "theme_switch" && f.enabled && themeAudience && (
+                  <ThemeAudienceRow
+                    feature={themeAudience}
+                    busy={feat.busy}
+                    onToggle={toggleAudience}
+                  />
+                )}
+              </Fragment>
             ))}
           </div>
           <p className="d26-set-foot">
@@ -321,6 +346,8 @@ export function SettingsHub({
         busy={feat.busy}
         error={feat.error}
         paiActive={feat.paiActive}
+        audience={themeAudience}
+        onAudience={toggleAudience}
         onClose={() => setSheet(null)}
         onToggle={async (f) => {
           if (await feat.toggle(f)) {
@@ -383,6 +410,61 @@ function StatusPill({
 }
 
 /* ---------- Kacheln ---------- */
+
+/** Unter dem Hell/Dunkel-Schalter: für wen er sichtbar ist. */
+function ThemeAudienceRow({
+  feature: f,
+  busy,
+  onToggle,
+}: {
+  feature: Feature;
+  busy: boolean;
+  onToggle: (f: Feature) => void;
+}) {
+  const adminsOnly = f.enabled;
+  const pick = (wantAdminsOnly: boolean) => {
+    if (busy || wantAdminsOnly === adminsOnly) return;
+    onToggle(f);
+  };
+  return (
+    <div className="d26-setting d26-set-line d26-set-sub">
+      <span className="d26-setting-main">
+        <b>Sichtbar für</b>
+        <small>
+          {adminsOnly
+            ? "Nur Admins sehen den Schalter"
+            : "Alle Benutzer: Eltern, Team und Admins"}
+        </small>
+      </span>
+      <div
+        className="d26-theme-seg"
+        role="radiogroup"
+        aria-label="Sichtbar für"
+      >
+        <button
+          type="button"
+          role="radio"
+          aria-checked={!adminsOnly}
+          className={!adminsOnly ? "is-on" : ""}
+          disabled={busy}
+          onClick={() => pick(false)}
+        >
+          Alle
+        </button>
+        <button
+          type="button"
+          role="radio"
+          aria-checked={adminsOnly}
+          className={adminsOnly ? "is-on" : ""}
+          disabled={busy}
+          onClick={() => pick(true)}
+        >
+          Nur Admins
+        </button>
+      </div>
+    </div>
+  );
+}
 
 function SummaryTiles({
   isAdmin,
@@ -586,6 +668,8 @@ function FeatureSheet({
   busy,
   error,
   paiActive,
+  audience,
+  onAudience,
   onClose,
   onToggle,
 }: {
@@ -593,6 +677,9 @@ function FeatureSheet({
   busy: boolean;
   error: string;
   paiActive: boolean;
+  /** Unter-Schalter „Alle / Nur Admins“ für den Hell/Dunkel-Schalter. */
+  audience?: Feature;
+  onAudience: (f: Feature) => void;
   onClose: () => void;
   onToggle: (f: Feature) => void;
 }) {
@@ -656,6 +743,15 @@ function FeatureSheet({
               </p>
             )}
           </div>
+          {f.key === "theme_switch" && f.enabled && audience && (
+            <div className="d26-settings">
+              <ThemeAudienceRow
+                feature={audience}
+                busy={busy}
+                onToggle={onAudience}
+              />
+            </div>
+          )}
           {f.key === "pai" && f.enabled && (
             <div className="d26-set-links">
               <Link href="/pai">PAiLTON öffnen</Link>

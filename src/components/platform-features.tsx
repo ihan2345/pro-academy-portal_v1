@@ -75,7 +75,11 @@ export function featureName(key: string) {
           ? "Produkt-Shop"
           : key === "parent_auto_mail"
             ? "Automatische Mails an aktive Eltern"
-            : key;
+            : key === "theme_switch"
+              ? "Hell/Dunkel-Schalter"
+              : key === "theme_switch_admins_only"
+                ? "Hell/Dunkel nur für Admins"
+                : key;
 }
 
 /** Erklärung zu einer Funktion (gleich in alter und neuer Darstellung). */
@@ -104,6 +108,23 @@ export function FeatureNote({
           „Eltern benachrichtigen“ am Termin gelten weiter. Bereits
           zurückgehaltene Mails werden nicht nachgeschickt. Nur Super-Admins
           können diesen Schalter ändern.
+        </p>
+      )}
+      {feature.key === "theme_switch" && (
+        <p className="muted">
+          {feature.enabled
+            ? "An: Mond/Sonne-Knopf oben neben der Glocke und „Darstellung“ (Hell, Dunkel, Auto) im Profil."
+            : "Aus: Niemand sieht den Schalter, alle sehen die helle Darstellung."}{" "}
+          Die Wahl merkt sich jedes Gerät selbst. Nur Super-Admins können diesen
+          Schalter ändern.
+        </p>
+      )}
+      {feature.key === "theme_switch_admins_only" && (
+        <p className="muted">
+          {feature.enabled
+            ? "An: Nur Admins sehen den Hell/Dunkel-Schalter."
+            : "Aus: Alle Benutzer sehen den Hell/Dunkel-Schalter (Eltern, Team, Admins)."}{" "}
+          Wirkt nur, wenn der Hell/Dunkel-Schalter an ist.
         </p>
       )}
       {feature.key === "trial_training" && (

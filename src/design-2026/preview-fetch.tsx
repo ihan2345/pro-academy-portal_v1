@@ -29,6 +29,8 @@ let previewFeatures = [
   ["parent_auto_mail", false, "2026-11-20T18:02:00Z"],
   ["product_shop", true, "2026-11-17T11:40:00Z"],
   ["trial_training", true, "2026-11-05T08:30:00Z"],
+  ["theme_switch", true, "2026-11-29T17:30:00Z"],
+  ["theme_switch_admins_only", true, "2026-11-29T17:30:00Z"],
 ].map(([key, enabled, updated_at]) => ({
   key: String(key),
   enabled: Boolean(enabled),
@@ -76,7 +78,13 @@ if (
         retentionDays: 30,
       });
     if (path === "/api/platform/availability")
-      return Response.json({ pai: true, mascot: true });
+      return Response.json({
+        pai: true,
+        mascot: true,
+        theme: previewFeatures.some(
+          (f) => f.key === "theme_switch" && f.enabled,
+        ),
+      });
     if (path === "/api/account/email-preference")
       return Response.json({ enabled: true });
     if (path === "/api/products" && (!init?.method || init.method === "GET"))

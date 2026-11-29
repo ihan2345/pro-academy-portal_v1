@@ -21,6 +21,7 @@ import type { PortalData, Training } from "@/lib/types";
 import { formatTime } from "@/lib/domain";
 import { useTrialCounts } from "@/components/trials/team";
 import { CountUp, Sheet } from "./ui";
+import { ThemeSection } from "./theme";
 
 export type NavTone = "new" | "live" | "neutral";
 export type NavCount = {
@@ -310,6 +311,7 @@ function ProfileRows({
           </div>
         </>
       )}
+      <ThemeSection />
       <p className="d26-nav-label">Konto</p>
       <div className="d26-nav-list">
         <Link className="d26-nav-row" href="/konto" onClick={onNavigate}>
