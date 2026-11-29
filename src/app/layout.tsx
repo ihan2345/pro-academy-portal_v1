@@ -9,6 +9,10 @@ import "@/design-2026/pages.css";
 import "@/design-2026/layout.css";
 import "@/design-2026/settings.css";
 import "@/design-2026/navigation.css";
+// Dunkel-Modus: zuletzt laden; greift nur mit <html data-theme="dark">.
+import "@/design-2026/dark-theme.generated.css";
+import "@/design-2026/dark-theme.css";
+import { THEME_BOOT_SCRIPT } from "@/design-2026/theme";
 import { DESIGN_2026 } from "@/design-2026/flag";
 import { Inter } from "next/font/google";
 const design2026Font = Inter({
@@ -40,7 +44,13 @@ export default function RootLayout({
       lang="de"
       data-design={DESIGN_2026 ? "2026" : undefined}
       className={design2026Font.variable}
+      suppressHydrationWarning
     >
+      <head>
+        {DESIGN_2026 && (
+          <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
+        )}
+      </head>
       <body>
         <ProfileListStateProvider>{children}</ProfileListStateProvider>
       </body>
