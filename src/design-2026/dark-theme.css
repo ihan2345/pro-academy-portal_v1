@@ -9,9 +9,10 @@
   --d26-bg: #000;
   --d26-ink: #f5f5f7;
   --d26-muted: #a1a1a6;
-  --d26-hair: rgba(255, 255, 255, 0.1);
-  --d26-card: #1c1c1e;
-  --d26-glass: rgba(28, 28, 30, 0.72);
+  /* Sekundärfarbe #1D0136 (tiefes Violett) statt Anthrazit. */
+  --d26-hair: rgba(196, 160, 255, 0.14);
+  --d26-card: #1d0136;
+  --d26-glass: rgba(29, 1, 54, 0.72);
   --d26-shadow:
     0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 8px 28px rgba(0, 0, 0, 0.45);
   --d26-shadow-hover:
@@ -41,11 +42,11 @@
     background: rgba(120, 120, 128, 0.36);
   }
 
-  /* Gewählte Segmente: helleres Grau statt Weiß. */
+  /* Gewählte Segmente: helleres Violett statt Weiß. */
   & .d26-theme-seg > button.is-on,
   & .d26-segments > .is-active,
   & [role="radio"].is-active {
-    background: #3a3a3c;
+    background: #3e1670;
     color: #fff;
     box-shadow: none;
   }

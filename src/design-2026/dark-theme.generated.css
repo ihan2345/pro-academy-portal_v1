@@ -4,9 +4,9 @@
 /* ---- src/app/globals.css ---- */
 :root:where([data-design="2026"][data-theme="dark"]) {
   --ink: rgb(216, 221, 232);
-  --line: rgba(255, 255, 255, 0.14);
-  --surface: rgb(16, 18, 22);
-  --white: rgb(19, 19, 19);
+  --line: rgba(196, 160, 255, 0.16);
+  --surface: rgb(20, 1, 37);
+  --white: rgb(20, 1, 37);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .portal-label {
   color: rgb(143, 150, 163);
@@ -15,17 +15,17 @@
   color: rgb(231, 255, 204);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .support-box {
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(196, 160, 255, 0.22);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .sidebar-motto {
   color: rgb(180, 188, 202);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .sidebar-footer {
   color: rgb(142, 150, 164);
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  border-top: 1px solid rgba(196, 160, 255, 0.22);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .topbar {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .breadcrumb b {
   color: rgb(178, 185, 197);
@@ -37,14 +37,14 @@
   background: rgb(15, 9, 29);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .child-switch {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.067);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .child-avatar {
   background: rgb(14, 4, 34);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .badge {
-  background: rgb(17, 18, 21);
+  background: rgb(20, 1, 37);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .badge.lime {
   color: rgb(165, 214, 123);
@@ -58,7 +58,7 @@
   background: rgb(17, 10, 29);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .membership-strip {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .membership-icon {
   background: rgb(14, 4, 34);
@@ -67,7 +67,7 @@
   color: rgb(168, 173, 187);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .stat-card {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .stat-label {
   color: rgb(145, 150, 161);
@@ -81,49 +81,49 @@
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .stat-icon.dark {
   color: rgb(142, 150, 164);
-  background: rgb(17, 18, 21);
+  background: rgb(20, 1, 37);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .panel {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .stamp {
   background: rgb(15, 19, 23);
-  border: 1.5px dashed rgba(255, 255, 255, 0.14);
+  border: 1.5px dashed rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .stamp.planned {
   background: rgb(15, 4, 34);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .legend-dot.outline {
-  background: rgb(19, 19, 19);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgb(20, 1, 37);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .panel-bottom {
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .panel-bottom a {
   color: rgb(146, 150, 160);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .next-panel:after {
-  border: 1px solid rgba(255, 255, 255, 0.062);
+  border: 1px solid rgba(196, 160, 255, 0.082);
   box-shadow:
     0 0 0 30px rgba(255, 255, 255, 0.001),
     0 0 0 60px rgba(255, 255, 255, 0);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .next-panel > button {
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(196, 160, 255, 0.22);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .training-table th {
   background: rgb(16, 16, 22);
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1px solid rgba(196, 160, 255, 0.16);
+  border-bottom: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .training-table td {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"][data-theme="dark"])
   .log-detail-link:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.14);
+  outline: 2px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"][data-theme="dark"])
   .training-table
@@ -133,14 +133,14 @@
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .date-box {
   background: rgb(14, 19, 24);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .icon-button:hover {
   background: rgb(16, 10, 28);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .report-teaser {
   background: rgb(17, 13, 25);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .report-icon {
   background: rgb(20, 14, 30);
@@ -149,16 +149,16 @@
   color: rgb(151, 130, 176);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .content-footer {
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .secondary-button {
   color: rgb(143, 151, 163);
-  background: rgb(19, 19, 19);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgb(20, 1, 37);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .danger-button {
   background: rgb(34, 4, 4);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .info-note {
   background: rgb(16, 12, 26);
@@ -167,11 +167,11 @@
   color: rgb(141, 150, 165);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .modal {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
   box-shadow: 0 20px 80px rgba(0, 0, 0, 0.49);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .modal-heading {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .detail-row {
   color: rgb(142, 150, 164);
@@ -180,13 +180,13 @@
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.343);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .segmented {
-  background: rgb(17, 18, 22);
+  background: rgb(20, 1, 37);
 }
 :where(:root[data-design="2026"][data-theme="dark"])
   .segmented
   button.selected {
   color: rgb(184, 174, 198);
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.188);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .report-cover small {
@@ -198,14 +198,14 @@
 :where(:root[data-design="2026"][data-theme="dark"]) textarea {
   color: rgb(155, 164, 182);
   background: rgb(14, 14, 24);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .search-input {
-  background: rgb(19, 19, 19);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgb(20, 1, 37);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .child-option {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .child-option b {
   color: rgb(143, 150, 164);
@@ -218,10 +218,10 @@
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .confirm-box {
   background: rgb(34, 7, 4);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .auth-card {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .auth-card .brand-sub {
   color: rgb(143, 150, 163);
@@ -240,11 +240,11 @@
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .stamp-card-table th,
 :where(:root[data-design="2026"][data-theme="dark"]) .stamp-card-table td {
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1px solid rgba(196, 160, 255, 0.16);
 }
 @media (max-width: 600px) {
   :where(:root[data-design="2026"][data-theme="dark"]) .stamp-card-table tr {
-    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    border-top: 1px solid rgba(196, 160, 255, 0.16);
   }
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .badge.danger {
@@ -254,7 +254,7 @@
 :where(:root[data-design="2026"][data-theme="dark"]) .excused-notes {
   color: rgb(187, 199, 217);
   background: rgb(17, 10, 29);
-  border-left: 4px solid rgba(255, 255, 255, 0.14);
+  border-left: 4px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"][data-theme="dark"])
   :is(.stamp-add:hover, .stamp-add:focus-visible) {
@@ -264,18 +264,18 @@
   background: rgb(34, 25, 4);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .stripe-assigned {
-  border-top: 1px solid var(--border, rgba(255, 255, 255, 0.14));
+  border-top: 1px solid var(--border, rgba(196, 160, 255, 0.16));
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .stripe-subscription {
-  background: rgb(16, 18, 22);
+  background: rgb(20, 1, 37);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .stamp:has(.stamp-add) {
   color: rgb(222, 190, 136);
   background: rgb(34, 24, 4);
-  border-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .month-calendar {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .month-weekdays {
   color: rgb(145, 150, 161);
@@ -297,7 +297,7 @@
 @container (width <= 760px) {
   :where(:root[data-design="2026"][data-theme="dark"]) .calendar-agenda-jump {
     color: rgb(149, 117, 200);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(196, 160, 255, 0.16);
   }
 }
 :where(:root[data-design="2026"][data-theme="dark"])
@@ -306,7 +306,7 @@
   .calendar-layout
   .team-event.team-event-cancelled {
   background: rgb(34, 4, 4);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"][data-theme="dark"])
   .team-event-cancelled
@@ -322,7 +322,7 @@
   button[aria-pressed="true"] {
   color: rgb(140, 99, 217);
   background: rgb(14, 4, 34);
-  border-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .parent-invite-repeat,
 :where(:root[data-design="2026"][data-theme="dark"])
@@ -332,35 +332,35 @@
 :where(:root[data-design="2026"][data-theme="dark"]) .assigned-button {
   color: rgb(156, 232, 182) !important;
   background: rgb(12, 26, 16) !important;
-  border-color: rgba(255, 255, 255, 0.14) !important;
+  border-color: rgba(196, 160, 255, 0.16) !important;
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .user-activity-status i {
-  background: rgb(61, 65, 72);
+  background: rgb(69, 20, 113);
 }
 :where(:root[data-design="2026"][data-theme="dark"])
   .training-api-menu
   > summary {
-  background: rgb(19, 19, 19);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgb(20, 1, 37);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .training-api-dropdown {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.223);
 }
 :where(:root[data-design="2026"][data-theme="dark"])
   .training-notification-dialog
   fieldset {
-  border: 1px solid var(--border, rgba(255, 255, 255, 0.14));
+  border: 1px solid var(--border, rgba(196, 160, 255, 0.16));
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .parent-profile .starter {
-  --metal: rgb(61, 64, 72);
+  --metal: rgb(69, 20, 113);
   --metal-light: rgb(15, 18, 23);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .parent-profile .bronze {
   --metal: rgb(198, 155, 118);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .parent-profile .silver {
-  --metal: rgb(59, 65, 73);
+  --metal: rgb(69, 20, 113);
   --metal-light: rgb(14, 18, 25);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .parent-profile .gold {
@@ -379,7 +379,7 @@
   background: linear-gradient(
     120deg,
     var(--metal-light),
-    color-mix(in srgb, var(--metal) 15%, rgb(19, 19, 19))
+    color-mix(in srgb, var(--metal) 15%, rgb(20, 1, 37))
   );
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .parent-profile .ultimate {
@@ -392,8 +392,8 @@
     0 0 12px #d4ed0033;
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .premium-child {
-  border: 1px solid var(--child-edge, rgba(255, 255, 255, 0.14));
-  background: var(--child-bg, rgb(19, 19, 19));
+  border: 1px solid var(--child-edge, rgba(196, 160, 255, 0.16));
+  background: var(--child-bg, rgb(20, 1, 37));
   box-shadow: 0 12px 28px var(--child-shadow, rgba(0, 0, 0, 0.162));
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .premium-child.black {
@@ -402,8 +402,8 @@
     rgb(199, 201, 207),
     rgb(242, 243, 246) 70%
   );
-  --child-ink: rgb(19, 19, 19);
-  --child-muted: rgb(56, 59, 68);
+  --child-ink: rgb(20, 1, 37);
+  --child-muted: rgb(65, 19, 105);
   --child-edge: rgb(157, 160, 167);
   --child-shadow: rgba(0, 0, 0, 0.369);
 }
@@ -413,7 +413,7 @@
     rgb(149, 112, 204),
     rgb(197, 166, 236) 75%
   );
-  --child-ink: rgb(19, 19, 19);
+  --child-ink: rgb(20, 1, 37);
   --child-muted: rgb(27, 15, 43);
   --child-accent: rgb(22, 4, 34);
 }
@@ -435,9 +435,9 @@
   background: linear-gradient(
     110deg,
     #0000 42%,
-    rgba(19, 19, 19, 0.024) 46%,
-    rgba(19, 19, 19, 0.188) 50%,
-    rgba(19, 19, 19, 0.024) 54%,
+    rgba(20, 1, 37, 0.024) 46%,
+    rgba(20, 1, 37, 0.188) 50%,
+    rgba(20, 1, 37, 0.024) 54%,
     #0000 58%
   );
 }
@@ -446,23 +446,23 @@
   .profile-metrics {
   border-color: color-mix(
     in srgb,
-    var(--child-edge, rgba(255, 255, 255, 0.14)) 50%,
+    var(--child-edge, rgba(196, 160, 255, 0.16)) 50%,
     transparent
   );
 }
 :where(:root[data-design="2026"][data-theme="dark"])
   .premium-child
   .child-avatar {
-  border: 1px solid var(--child-edge, rgba(255, 255, 255, 0.14));
-  background: rgba(19, 19, 19, 0.071);
+  border: 1px solid var(--child-edge, rgba(196, 160, 255, 0.16));
+  background: rgba(20, 1, 37, 0.071);
   box-shadow: inset 0 1px rgba(255, 255, 255, 0.021);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .child-edit-button {
-  background: rgba(19, 19, 19, 0.047);
+  background: rgba(20, 1, 37, 0.047);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .ios-child-select select {
   background: linear-gradient(rgb(13, 13, 26), rgb(15, 15, 23));
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(196, 160, 255, 0.16);
   box-shadow:
     inset 0 1px rgba(255, 255, 255, 0.08),
     0 3px 8px rgba(0, 0, 0, 0.119);
@@ -472,73 +472,73 @@
   background: linear-gradient(
     110deg,
     #0000 38%,
-    rgba(19, 19, 19, 0.031) 43%,
-    rgba(19, 19, 19, 0.6) 50%,
-    rgba(19, 19, 19, 0.031) 57%,
+    rgba(20, 1, 37, 0.031) 43%,
+    rgba(20, 1, 37, 0.6) 50%,
+    rgba(20, 1, 37, 0.031) 57%,
     #0000 62%
   );
 }
 :where(:root[data-design="2026"][data-theme="dark"])
   .premium-child.neon
   .child-avatar {
-  border-color: rgba(255, 255, 255, 0.2);
+  border-color: rgba(196, 160, 255, 0.22);
   box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.021);
 }
 :where(:root[data-design="2026"][data-theme="dark"])
   .premium-child.neon
   .child-edit-button {
-  border-color: rgba(255, 255, 255, 0.2);
+  border-color: rgba(196, 160, 255, 0.22);
   box-shadow: 0 3px 9px rgba(0, 0, 0, 0.317);
 }
 :where(:root[data-design="2026"][data-theme="dark"])
   .premium-child.neon
   .profile-metrics {
-  border-color: rgba(255, 255, 255, 0.2);
+  border-color: rgba(196, 160, 255, 0.22);
 }
 :where(:root[data-design="2026"][data-theme="dark"])
   .player-directory-sort
   select {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
 }
 :where(:root[data-design="2026"][data-theme="dark"])
   .player-directory-skeleton {
-  background: linear-gradient(140deg, rgb(17, 16, 22), rgb(17, 17, 22));
+  background: linear-gradient(140deg, rgb(20, 1, 37), rgb(20, 1, 37));
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .dashboard-disclosure {
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(196, 160, 255, 0.16);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.093);
 }
 :where(:root[data-design="2026"][data-theme="dark"])
   .dashboard-disclosure-toggle {
-  background: linear-gradient(rgb(19, 19, 19), rgb(9, 14, 29));
+  background: linear-gradient(rgb(20, 1, 37), rgb(9, 14, 29));
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .dashboard-action-count {
   color: rgb(142, 149, 164);
   background: rgb(15, 17, 23);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"][data-theme="dark"])
   .dashboard-action-count.pending {
   color: rgb(232, 140, 85);
   background: rgb(34, 16, 4);
-  border-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"][data-theme="dark"])
   .dashboard-action-count.error {
   color: rgb(219, 97, 110);
   background: rgb(34, 4, 4);
-  border-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"][data-theme="dark"])
   .dashboard-disclosure-body {
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .stripe-billing-conflicts {
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .stripe-billing-conflict {
-  background: linear-gradient(145deg, rgb(34, 17, 4), rgb(19, 19, 19));
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(145deg, rgb(34, 17, 4), rgb(20, 1, 37));
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"][data-theme="dark"])
   .stripe-billing-head
@@ -550,7 +550,7 @@
   color: rgb(217, 139, 99);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .stripe-billing-invoice {
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"][data-theme="dark"])
   .stripe-billing-conflict
@@ -559,18 +559,18 @@
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .stripe-notice-filter {
   background: rgb(16, 17, 22);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"][data-theme="dark"])
   .stripe-notice-filter
   button[aria-pressed="true"] {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
   box-shadow: 0 1px 5px rgba(0, 0, 0, 0.24);
 }
 :where(:root[data-design="2026"][data-theme="dark"])
   .stripe-notice-card.acknowledged {
-  background: linear-gradient(145deg, rgb(15, 21, 23), rgb(19, 19, 19));
-  border-color: rgba(255, 255, 255, 0.14);
+  background: linear-gradient(145deg, rgb(15, 21, 23), rgb(20, 1, 37));
+  border-color: rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"][data-theme="dark"])
   .stripe-billing-head
@@ -593,7 +593,7 @@
   color: rgb(140, 148, 166);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .stripe-notice-actions {
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .stripe-notice-type-count {
   background: rgb(18, 20, 26);
@@ -605,10 +605,10 @@
   background: rgb(14, 8, 30);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .stripe-notice-steps {
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .stripe-notice-steps > li {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"][data-theme="dark"])
   .stripe-notice-steps
@@ -640,7 +640,7 @@
 :where(:root[data-design="2026"][data-theme="dark"])
   .subscription-review-card
   select {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .stamp.over-quota {
   color: rgb(255, 203, 122);
@@ -658,7 +658,7 @@
 }
 :where(:root[data-design="2026"][data-theme="dark"])
   .player-membership-medal.silver {
-  --medal-light: rgb(19, 19, 19);
+  --medal-light: rgb(20, 1, 37);
   --medal-main: rgb(33, 40, 48);
   --medal-ink: rgb(185, 194, 207);
 }
@@ -691,7 +691,7 @@
 :where(:root[data-design="2026"][data-theme="dark"]) .activity-help-content {
   color: rgb(217, 210, 197);
   background: rgb(34, 24, 4);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(196, 160, 255, 0.16);
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.343);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .activity-help-content a {
@@ -701,11 +701,11 @@
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.49);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .pai-chat textarea {
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .pai-usage {
   background: rgb(13, 11, 27);
-  border-left: 4px solid rgba(255, 255, 255, 0.14);
+  border-left: 4px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .pai-question {
   background: rgb(20, 24, 15);
@@ -718,12 +718,12 @@
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .pai-fields input,
 :where(:root[data-design="2026"][data-theme="dark"]) .pai-fields select {
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .pai-budget-warning,
 :where(:root[data-design="2026"][data-theme="dark"]) .pai-release-stop {
   background: rgb(34, 23, 4);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .pai-chat {
   color: rgb(203, 211, 231);
@@ -733,7 +733,7 @@
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .pai-quota {
   background: rgb(13, 16, 25);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .pai-quota summary span {
   color: rgb(145, 126, 190);
@@ -744,7 +744,7 @@
 :where(:root[data-design="2026"][data-theme="dark"]) .pai-messages .pai-answer {
   color: rgb(208, 202, 228);
   background: rgb(17, 10, 29);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .pai-message-author span {
   color: rgb(152, 135, 174);
@@ -759,12 +759,12 @@
   .pai-suggestions
   .secondary-button {
   color: rgb(162, 177, 203);
-  background: rgb(19, 19, 19);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgb(20, 1, 37);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .pai-chat form {
-  background: rgb(19, 19, 19);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgb(20, 1, 37);
+  border: 1px solid rgba(196, 160, 255, 0.16);
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.136);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .pai-chat form label {
@@ -784,7 +784,7 @@
   .primary-button:disabled {
   color: rgb(136, 148, 170);
   background: rgb(18, 22, 29);
-  border-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .pai-footnote {
   color: rgb(136, 149, 170);
@@ -797,15 +797,15 @@
 }
 :where(:root[data-design="2026"][data-theme="dark"])
   :is(.pai-chat-bar:focus-visible, .pai-speech:focus-visible) {
-  outline: 3px solid rgba(255, 255, 255, 0.14);
+  outline: 3px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .pai-mascot-image {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .pai-speech {
   color: rgb(208, 202, 228);
-  background: rgb(19, 19, 19);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgb(20, 1, 37);
+  border: 1px solid rgba(196, 160, 255, 0.16);
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.292);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .pai-speech span {
@@ -816,7 +816,7 @@
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .pa-site-footer {
   color: rgb(141, 151, 165);
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"][data-theme="dark"])
   .pa-site-footer
@@ -844,7 +844,7 @@
   color: rgb(155, 127, 189);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .pa-footer-bottom {
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .pa-site-footer a:hover,
 :where(:root[data-design="2026"][data-theme="dark"]) .pa-legal-content a:hover {
@@ -852,19 +852,19 @@
 }
 :where(:root[data-design="2026"][data-theme="dark"])
   :is(.pa-site-footer a:focus-visible, .pa-legal-page a:focus-visible) {
-  outline: 2px solid rgba(255, 255, 255, 0.14);
+  outline: 2px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"][data-theme="dark"])
   .auth-page
   > .pa-site-footer {
-  border-color: rgba(255, 255, 255, 0.071);
+  border-color: rgba(196, 160, 255, 0.091);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .pa-legal-page {
   color: rgb(204, 210, 223);
   background: rgb(15, 17, 23);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .pa-legal-header {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .pa-legal-back {
   color: rgb(155, 127, 189);
@@ -873,8 +873,8 @@
   color: rgb(144, 151, 162);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .pa-legal-panels section {
-  background: linear-gradient(145deg, rgb(19, 19, 19), rgba(19, 19, 19, 0.851));
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(145deg, rgb(20, 1, 37), rgba(20, 1, 37, 0.851));
+  border: 1px solid rgba(196, 160, 255, 0.16);
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.085);
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .pa-legal-content a {
@@ -882,35 +882,35 @@
 }
 :where(:root[data-design="2026"][data-theme="dark"]) .pa-contact-action {
   background: rgb(18, 10, 29);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 
 /* ---- src/design-2026/design-2026.css ---- */
 :root[data-design="2026"]:where([data-theme="dark"]) {
-  --d26-bg: rgb(17, 17, 21);
+  --d26-bg: rgb(20, 1, 37);
   --d26-ink: rgb(224, 224, 226);
   --d26-muted: rgb(151, 151, 155);
-  --d26-hair: rgba(255, 255, 255, 0.102);
-  --d26-card: rgb(19, 19, 19);
-  --d26-glass: rgba(19, 19, 19, 0.722);
+  --d26-hair: rgba(196, 160, 255, 0.122);
+  --d26-card: rgb(20, 1, 37);
+  --d26-glass: rgba(20, 1, 37, 0.722);
   --d26-shadow: 0 1px 2px rgba(0, 0, 0, 0.136), 0 8px 28px rgba(0, 0, 0, 0.179);
   --d26-shadow-hover:
     0 2px 6px rgba(0, 0, 0, 0.179), 0 22px 48px rgba(0, 0, 0, 0.317);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .sidebar {
-  border: 1px solid rgba(255, 255, 255, 0.066);
+  border: 1px solid rgba(196, 160, 255, 0.086);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.663);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-nav-group {
   color: rgb(143, 149, 163);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .nav-link:hover {
-  background: rgba(19, 19, 19, 0.059);
+  background: rgba(20, 1, 37, 0.059);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .support-box {
   background:
     radial-gradient(120% 120% at 100% 0, #8b53fe59, #0000 60%),
-    rgba(19, 19, 19, 0.051);
+    rgba(20, 1, 37, 0.051);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .sidebar-motto {
   color: rgba(245, 245, 245, 0);
@@ -919,15 +919,15 @@
   color: rgba(245, 245, 245, 0);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .sidebar-footer {
-  border-top-color: rgba(255, 255, 255, 0.065);
+  border-top-color: rgba(196, 160, 255, 0.085);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .topbar {
-  background: rgba(17, 17, 21, 0.702);
+  background: rgba(20, 1, 37, 0.702);
 }
 :root[data-design="2026"]:where([data-theme="dark"])
   .d26-spotlight-trigger
   kbd {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.317);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .page-heading h1 {
@@ -939,16 +939,16 @@
 :root[data-design="2026"]:where([data-theme="dark"]) .child-switch,
 :root[data-design="2026"]:where([data-theme="dark"]) .camp-panel,
 :root[data-design="2026"]:where([data-theme="dark"]) .report-card {
-  border: 1px solid rgba(255, 255, 255, 0.075);
+  border: 1px solid rgba(196, 160, 255, 0.095);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .profile-entry {
   background:
-    radial-gradient(80% 140% at 0 0, #8b53fe17, #0000 60%), rgb(19, 19, 19);
+    radial-gradient(80% 140% at 0 0, #8b53fe17, #0000 60%), rgb(20, 1, 37);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .membership-strip {
   background:
     radial-gradient(60% 160% at 100% 0, #8eff011f, #0000 60%),
-    radial-gradient(40% 140% at 0 100%, #8b53fe1a, #0000 60%), rgb(19, 19, 19);
+    radial-gradient(40% 140% at 0 100%, #8b53fe1a, #0000 60%), rgb(20, 1, 37);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .stamp.done {
   box-shadow:
@@ -956,25 +956,25 @@
     inset 0 -2px 6px rgba(0, 0, 0, 0.447);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .stamp.planned {
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(196, 160, 255, 0.1);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .next-panel {
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .date-box {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
   box-shadow:
     0 1px 2px rgba(0, 0, 0, 0.223),
     inset 0 0 0 1px rgba(0, 0, 0, 0.162);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .secondary-button {
-  border-color: rgba(255, 255, 255, 0.02);
+  border-color: rgba(196, 160, 255, 0.04);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .segmented button.selected,
 :root[data-design="2026"]:where([data-theme="dark"])
   .camp-segments
   button[aria-pressed="true"] {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
   box-shadow:
     0 3px 8px rgba(0, 0, 0, 0.317),
     0 3px 1px rgba(0, 0, 0, 0.136);
@@ -982,12 +982,12 @@
 :root[data-design="2026"]:where([data-theme="dark"]) .camp-select select,
 :root[data-design="2026"]:where([data-theme="dark"]) .camp-panel select,
 :root[data-design="2026"]:where([data-theme="dark"]) .camp-panel input {
-  border-color: rgba(255, 255, 255, 0.163);
+  border-color: rgba(196, 160, 255, 0.183);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .camp-overview-card {
   background:
-    radial-gradient(90% 70% at 100% 0, #8eff011f, #0000 60%), rgb(19, 19, 19);
-  border: 1px solid rgba(255, 255, 255, 0.075);
+    radial-gradient(90% 70% at 100% 0, #8eff011f, #0000 60%), rgb(20, 1, 37);
+  border: 1px solid rgba(196, 160, 255, 0.095);
 }
 :root[data-design="2026"]:where([data-theme="dark"])
   .camp-navigation
@@ -998,7 +998,7 @@
   .camp-navigation
   + .camp-panel
   > p:nth-of-type(n + 3) {
-  background: rgba(19, 19, 19, 0.078);
+  background: rgba(20, 1, 37, 0.078);
 }
 :root[data-design="2026"]:where([data-theme="dark"])
   .camp-navigation
@@ -1014,11 +1014,11 @@
 :root[data-design="2026"]:where([data-theme="dark"])
   .is-active
   .d26-spotlight-icon {
-  background: rgba(19, 19, 19, 0.2);
+  background: rgba(20, 1, 37, 0.2);
 }
 @media (max-width: 760px) {
   :root[data-design="2026"]:where([data-theme="dark"]) .d26-tabbar {
-    background: rgba(19, 19, 19, 0.922);
+    background: rgba(20, 1, 37, 0.922);
     box-shadow:
       0 12px 40px rgba(0, 0, 0, 0.447),
       inset 0 0 0 1px rgba(255, 255, 255, 0.07);
@@ -1027,12 +1027,12 @@
 
 /* ---- src/design-2026/experience.css ---- */
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-child.is-active {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.274);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-card {
-  background: rgb(19, 19, 19);
-  border: 1px solid rgba(255, 255, 255, 0.075);
+  background: rgb(20, 1, 37);
+  border: 1px solid rgba(196, 160, 255, 0.095);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-icon.is-lime {
   color: rgb(231, 255, 204);
@@ -1051,30 +1051,30 @@
   box-shadow: 0 30px 70px rgba(0, 0, 0, 0.7);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-hero-meta span {
-  background: rgba(19, 19, 19, 0.102);
+  background: rgba(20, 1, 37, 0.102);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-btn {
-  background: rgba(19, 19, 19, 0.122);
+  background: rgba(20, 1, 37, 0.122);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-btn:hover {
-  background: rgba(19, 19, 19, 0.2);
+  background: rgba(20, 1, 37, 0.2);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-dots i {
-  border: 1.5px dashed rgba(255, 255, 255, 0.2);
+  border: 1.5px dashed rgba(196, 160, 255, 0.22);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-dots i.is-planned {
-  border: 1.5px solid rgba(255, 255, 255, 0.1);
+  border: 1.5px solid rgba(196, 160, 255, 0.12);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-list {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
 }
 :root[data-design="2026"]:where([data-theme="dark"])
   .d26-row
   + .d26-row:before {
-  border-top: 1px solid rgba(255, 255, 255, 0.19);
+  border-top: 1px solid rgba(196, 160, 255, 0.21);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-summary span {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
 }
 :root[data-design="2026"]:where([data-theme="dark"])
   .d26-week-days
@@ -1084,20 +1084,20 @@
 :root[data-design="2026"]:where([data-theme="dark"])
   .d26-segments
   > .is-active {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
   box-shadow:
     0 3px 8px rgba(0, 0, 0, 0.317),
     0 3px 1px rgba(0, 0, 0, 0.136);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-chip {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-chip.is-active,
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-toolbar + .d26-chip {
   color: rgb(0, 0, 0);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-timeline li + li {
-  border-top: 1px solid rgba(255, 255, 255, 0.163);
+  border-top: 1px solid rgba(196, 160, 255, 0.183);
 }
 :root[data-design="2026"]:where([data-theme="dark"])
   .d26-timeline
@@ -1107,7 +1107,7 @@
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-avatars i {
   background: linear-gradient(135deg, rgb(14, 4, 34), rgb(25, 7, 60));
-  border: 2px solid rgba(255, 255, 255, 0.14);
+  border: 2px solid rgba(196, 160, 255, 0.16);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-app-icon {
   box-shadow:
@@ -1115,7 +1115,7 @@
     inset 0 1px rgba(255, 255, 255, 0.035);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-app-icon.tone-gray {
-  background: linear-gradient(160deg, rgb(64, 64, 69), #636366);
+  background: linear-gradient(160deg, rgb(69, 20, 113), #636366);
 }
 
 /* ---- src/design-2026/interactions.css ---- */
@@ -1134,7 +1134,7 @@
         #8b53fe12,
         transparent 45%
       ),
-      rgb(19, 19, 19);
+      rgb(20, 1, 37);
   }
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-pill.tone-red {
@@ -1144,8 +1144,8 @@
   color: rgb(255, 190, 95);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-countdown > span {
-  background: rgba(19, 19, 19, 0.102);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(20, 1, 37, 0.102);
+  border: 1px solid rgba(196, 160, 255, 0.09);
 }
 :root[data-design="2026"]:where([data-theme="dark"])
   .d26-insight.tone-lime
@@ -1159,7 +1159,7 @@
     inset 0 0 0 1px rgba(255, 255, 255, 0.06);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-sheet footer {
-  border-top: 1px solid rgba(255, 255, 255, 0.163);
+  border-top: 1px solid rgba(196, 160, 255, 0.183);
 }
 :root[data-design="2026"]:where([data-theme="dark"])
   .d26-sheet
@@ -1167,15 +1167,15 @@
   color: rgb(0, 0, 0);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-sheet-stats > div {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-mini-list {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
 }
 :root[data-design="2026"]:where([data-theme="dark"])
   .d26-mini-event
   + .d26-mini-event {
-  border-top: 1px solid rgba(255, 255, 255, 0.13);
+  border-top: 1px solid rgba(196, 160, 255, 0.15);
 }
 :root[data-design="2026"]:where([data-theme="dark"])
   .d26-mini-event.tone-lime
@@ -1188,48 +1188,48 @@
   color: rgb(231, 95, 85);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-plan-hero .d26-bar {
-  background: rgba(19, 19, 19, 0.161);
+  background: rgba(20, 1, 37, 0.161);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-facts > div {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
 }
 :root[data-design="2026"]:where([data-theme="dark"])
   .d26-breakdown
   li
   em.tone-kind-ended {
-  background: linear-gradient(90deg, #8e94a0, rgb(48, 52, 59));
+  background: linear-gradient(90deg, #8e94a0, rgb(56, 16, 91));
 }
 :root[data-design="2026"]:where([data-theme="dark"])
   .d26-breakdown
   li
   em.tone-kind-none {
-  background: linear-gradient(90deg, rgb(58, 62, 70), rgb(22, 23, 26));
+  background: linear-gradient(90deg, rgb(67, 19, 109), rgb(26, 1, 47));
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-split-note {
   color: var(--d26-muted, rgba(188, 188, 195, 0.6));
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-people {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-people li + li {
-  border-top: 1px solid rgba(255, 255, 255, 0.13);
+  border-top: 1px solid rgba(196, 160, 255, 0.15);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-people i {
   background: linear-gradient(135deg, rgb(14, 4, 34), rgb(25, 7, 60));
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-day-card {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-spark {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-chip.is-active em {
-  background: rgba(19, 19, 19, 0.2);
+  background: rgba(20, 1, 37, 0.2);
 }
 :root[data-design="2026"]:where([data-theme="dark"])
   .d26-unit-timeline
   button:hover {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-filter-note {
   color: rgb(255, 199, 117);
@@ -1237,10 +1237,10 @@
 :root[data-design="2026"]:where([data-theme="dark"])
   .d26-avatars-more
   > button {
-  border: 2px solid rgba(255, 255, 255, 0.14);
+  border: 2px solid rgba(196, 160, 255, 0.16);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-avatars-all {
-  background: var(--d26-surface, rgb(19, 19, 19));
+  background: var(--d26-surface, rgb(20, 1, 37));
   box-shadow:
     0 12px 32px rgba(0, 0, 0, 0.447),
     0 0 0 1px #7676801f;
@@ -1249,10 +1249,10 @@
   background: linear-gradient(135deg, rgb(14, 4, 34), rgb(25, 7, 60));
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .training-table thead th {
-  background: rgba(19, 19, 19, 0.922);
+  background: rgba(20, 1, 37, 0.922);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-settings {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
 }
 :root[data-design="2026"]:where([data-theme="dark"])
   .d26-setting
@@ -1263,19 +1263,19 @@
 :root[data-design="2026"]:where([data-theme="dark"])
   .d26-setting
   + .d26-setting-embed {
-  border-top: 1px solid rgba(255, 255, 255, 0.13);
+  border-top: 1px solid rgba(196, 160, 255, 0.15);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-login-stage {
-  border: 1px solid rgba(255, 255, 255, 0.066);
+  border: 1px solid rgba(196, 160, 255, 0.086);
   box-shadow: 0 40px 100px rgba(0, 0, 0, 0.7);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-login-stage li {
-  background: rgba(19, 19, 19, 0.059);
-  border: 1px solid rgba(255, 255, 255, 0.066);
+  background: rgba(20, 1, 37, 0.059);
+  border: 1px solid rgba(196, 160, 255, 0.086);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-newest {
   --nw-trial: linear-gradient(180deg, #7af5ea, rgb(78, 238, 230));
-  --nw-inactive: linear-gradient(180deg, rgb(22, 23, 26), rgb(58, 62, 70));
+  --nw-inactive: linear-gradient(180deg, rgb(26, 1, 47), rgb(67, 19, 109));
   --arc-abo-purple: linear-gradient(
     145deg,
     rgb(149, 112, 204),
@@ -1283,10 +1283,14 @@
   );
   --arc-camp: linear-gradient(145deg, #ff5a5f, rgb(239, 78, 104) 72%);
   --arc-trial: linear-gradient(145deg, #7af5ea, rgb(78, 238, 230) 72%);
-  --arc-inactive: linear-gradient(145deg, rgb(16, 18, 23), rgb(58, 62, 70) 78%);
+  --arc-inactive: linear-gradient(
+    145deg,
+    rgb(16, 18, 23),
+    rgb(67, 19, 109) 78%
+  );
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-newest-switch:before {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.361);
 }
 :root[data-design="2026"]:where([data-theme="dark"])
@@ -1305,7 +1309,7 @@
     0 0 0 3.5px #8b53fe8c;
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-newest-recent {
-  border-top: 1px solid rgba(255, 255, 255, 0.163);
+  border-top: 1px solid rgba(196, 160, 255, 0.183);
 }
 :root[data-design="2026"]:where([data-theme="dark"])
   .d26-onfield-next.is-live
@@ -1329,46 +1333,46 @@
   input:not([type="checkbox"]):not([type="radio"]),
 :root[data-design="2026"]:where([data-theme="dark"]) .form-body select,
 :root[data-design="2026"]:where([data-theme="dark"]) .form-body textarea {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.274);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .form-body .search-input {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.274);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .checkbox-label {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
 }
 :root[data-design="2026"]:where([data-theme="dark"])
   .checkbox-label
   input[type="checkbox"]:before {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.447);
 }
 :root[data-design="2026"]:where([data-theme="dark"])
   .form-body
   .child-option
   input[type="checkbox"] {
-  background: rgb(19, 19, 19);
-  border: 2px solid rgba(255, 255, 255, 0.2);
+  background: rgb(20, 1, 37);
+  border: 2px solid rgba(196, 160, 255, 0.22);
 }
 :root[data-design="2026"]:where([data-theme="dark"])
   .form-body
   .child-option
   input[type="checkbox"]:checked {
   background: var(--purple)
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='rgb(19, 19, 19)' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='rgb(20, 1, 37)' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")
     center / 15px no-repeat;
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .child-picker {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .form-actions {
   background: rgba(15, 15, 23, 0.902);
-  border-top: 1px solid rgba(255, 255, 255, 0.13);
+  border-top: 1px solid rgba(196, 160, 255, 0.15);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-quickpicks {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
 }
 :root[data-design="2026"]:where([data-theme="dark"])
   .d26-quickpicks
@@ -1376,31 +1380,31 @@
   color: rgb(0, 0, 0);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-camp-stats > div {
-  background: rgba(19, 19, 19, 0.078);
-  border: 1px solid rgba(255, 255, 255, 0.068);
+  background: rgba(20, 1, 37, 0.078);
+  border: 1px solid rgba(196, 160, 255, 0.088);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-camp-stats i {
-  background: rgba(19, 19, 19, 0.141);
+  background: rgba(20, 1, 37, 0.141);
 }
 :root[data-design="2026"]:where([data-theme="dark"])
   .modal
   .event-detail
   .detail-row {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
 }
 :root[data-design="2026"]:where([data-theme="dark"])
   .modal
   .event-detail
   .detail-row
   + .detail-row {
-  border-top: 1px solid rgba(255, 255, 255, 0.13);
+  border-top: 1px solid rgba(196, 160, 255, 0.15);
 }
 
 /* ---- src/design-2026/pages.css ---- */
 :root[data-design="2026"]:where([data-theme="dark"])
   .d26-family-id
   .d26-btn.is-ghost {
-  background: rgba(19, 19, 19, 0.141);
+  background: rgba(20, 1, 37, 0.141);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-family-avatar,
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-player-avatar {
@@ -1409,30 +1413,30 @@
     0 12px 30px #8eff0159;
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-family-contacts > * {
-  background: rgba(19, 19, 19, 0.102);
+  background: rgba(20, 1, 37, 0.102);
 }
 :root[data-design="2026"]:where([data-theme="dark"])
   .d26-family-contacts
   a:hover {
-  background: rgba(19, 19, 19, 0.2);
+  background: rgba(20, 1, 37, 0.2);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-tier-track {
-  background: rgba(19, 19, 19, 0.122);
+  background: rgba(20, 1, 37, 0.122);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-tier-track > span {
   box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.7);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-jumpbar .d26-chip {
-  background: rgba(19, 19, 19, 0.851);
+  background: rgba(20, 1, 37, 0.851);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .parent-profile .panel {
-  border: 1px solid rgba(255, 255, 255, 0.075);
+  border: 1px solid rgba(196, 160, 255, 0.095);
 }
 :root[data-design="2026"]:where([data-theme="dark"])
   .parent-profile
   .panel.premium-child {
-  background: var(--child-bg, rgb(19, 19, 19));
-  border: 1px solid var(--child-edge, rgba(255, 255, 255, 0.14));
+  background: var(--child-bg, rgb(20, 1, 37));
+  border: 1px solid var(--child-edge, rgba(196, 160, 255, 0.16));
   box-shadow: 0 12px 28px var(--child-shadow, rgba(0, 0, 0, 0.162));
 }
 :root[data-design="2026"]:where([data-theme="dark"])
@@ -1443,20 +1447,20 @@
   .parent-profile
   .profile-finance-toolbar
   select {
-  background-color: rgb(19, 19, 19);
+  background-color: rgb(20, 1, 37);
 }
 :root[data-design="2026"]:where([data-theme="dark"])
   .profile-form
   input:not([type="checkbox"]):not([type="radio"]),
 :root[data-design="2026"]:where([data-theme="dark"]) .profile-form select,
 :root[data-design="2026"]:where([data-theme="dark"]) .profile-form textarea {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.274);
 }
 :root[data-design="2026"]:where([data-theme="dark"])
   .d26-player-hero
   .d26-pill:not([class*="tone-"]):not(.d26-plan-pill) {
-  background: rgba(19, 19, 19, 0.122);
+  background: rgba(20, 1, 37, 0.122);
 }
 :root[data-design="2026"]:where([data-theme="dark"])
   .d26-player-edit
@@ -1464,7 +1468,7 @@
 :root[data-design="2026"]:where([data-theme="dark"])
   .d26-player-edit
   > .secondary-button:hover {
-  border-color: rgba(255, 255, 255, 0.02);
+  border-color: rgba(196, 160, 255, 0.04);
 }
 @media (hover: hover) {
   :root[data-design="2026"]:where([data-theme="dark"])
@@ -1476,17 +1480,17 @@
 :root[data-design="2026"]:where([data-theme="dark"])
   .d26-player-hero
   .d26-pill.d26-plan-pill {
-  border: 1px solid rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(196, 160, 255, 0.04);
 }
 :root[data-design="2026"]:where([data-theme="dark"])
   .d26-player-hero
   .d26-pill.d26-plan-pill.plan-purple {
-  border-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(196, 160, 255, 0.16);
 }
 :root[data-design="2026"]:where([data-theme="dark"])
   .d26-player-hero
   .d26-pill.d26-plan-pill.plan-neutral {
-  background: rgba(19, 19, 19, 0.122);
+  background: rgba(20, 1, 37, 0.122);
 }
 :root[data-design="2026"]:where([data-theme="dark"])
   .d26-player-avatar.plan-black {
@@ -1512,13 +1516,13 @@
 :root[data-design="2026"]:where([data-theme="dark"])
   .product-store-content
   .product-search {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-gift-balance {
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-led {
-  background: rgb(49, 52, 59);
+  background: rgb(57, 16, 92);
 }
 :root[data-design="2026"]:where([data-theme="dark"])
   .profile-access-status
@@ -1528,17 +1532,17 @@
 :root[data-design="2026"]:where([data-theme="dark"])
   .d26-family-hero
   .profile-invite-action {
-  border-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(196, 160, 255, 0.12);
 }
 :root[data-design="2026"]:where([data-theme="dark"])
   .d26-family-hero
   .profile-invite-action.is-confirm {
   color: rgb(229, 224, 237);
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
 }
 :root[data-design="2026"]:where([data-theme="dark"])
   .profile-subscription-card.neutral {
-  --child-bg: linear-gradient(145deg, rgb(19, 19, 19), rgb(16, 17, 22));
+  --child-bg: linear-gradient(145deg, rgb(20, 1, 37), rgb(16, 17, 22));
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-archive {
   --arc-abo-purple: linear-gradient(
@@ -1548,19 +1552,23 @@
   );
   --arc-camp: linear-gradient(145deg, #ff5a5f, rgb(239, 78, 104) 72%);
   --arc-trial: linear-gradient(145deg, #7af5ea, rgb(78, 238, 230) 72%);
-  --arc-inactive: linear-gradient(145deg, rgb(16, 18, 23), rgb(58, 62, 70) 78%);
+  --arc-inactive: linear-gradient(
+    145deg,
+    rgb(16, 18, 23),
+    rgb(67, 19, 109) 78%
+  );
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-archive-search {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-archive-chip > i {
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.317);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-archive-row {
   --arc-ink: rgb(199, 202, 208);
-  --arc-tint: rgba(61, 65, 71, 0.102);
+  --arc-tint: rgba(69, 20, 113, 0.102);
   background:
-    linear-gradient(90deg, var(--arc-tint), transparent 70%), rgb(19, 19, 19);
+    linear-gradient(90deg, var(--arc-tint), transparent 70%), rgb(20, 1, 37);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .is-abo.plan-black {
   --arc-tint: rgba(231, 231, 235, 0.078);
@@ -1568,14 +1576,14 @@
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .is-abo.plan-purple,
 :root[data-design="2026"]:where([data-theme="dark"]) .is-abo.plan-neutral {
-  --arc-ink: rgb(19, 19, 19);
+  --arc-ink: rgb(20, 1, 37);
   --arc-tint: rgba(149, 112, 204, 0.122);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .is-abo.plan-neon {
   --arc-ink: rgb(245, 255, 223);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .is-camp {
-  --arc-ink: rgb(19, 19, 19);
+  --arc-ink: rgb(20, 1, 37);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .is-trial {
   --arc-ink: rgb(191, 255, 251);
@@ -1583,8 +1591,8 @@
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .is-inactive {
   --arc-ink: rgb(187, 190, 197);
-  --arc-tint: rgba(61, 65, 71, 0.122);
-  --arc-ring: rgb(32, 35, 41);
+  --arc-tint: rgba(69, 20, 113, 0.122);
+  --arc-ring: rgb(39, 1, 72);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-archive-card {
   --arc-abo-purple: linear-gradient(
@@ -1594,8 +1602,12 @@
   );
   --arc-camp: linear-gradient(145deg, #ff5a5f, rgb(239, 78, 104) 72%);
   --arc-trial: linear-gradient(145deg, #7af5ea, rgb(78, 238, 230) 72%);
-  --arc-inactive: linear-gradient(145deg, rgb(16, 18, 23), rgb(58, 62, 70) 78%);
-  background: rgba(19, 19, 19, 0.969);
+  --arc-inactive: linear-gradient(
+    145deg,
+    rgb(16, 18, 23),
+    rgb(67, 19, 109) 78%
+  );
+  background: rgba(20, 1, 37, 0.969);
   box-shadow:
     0 30px 80px rgba(0, 0, 0, 0.663),
     0 0 0 1px rgba(0, 0, 0, 0.162);
@@ -1612,7 +1624,7 @@
   .player-directory-controls
   .search-input,
 :root[data-design="2026"]:where([data-theme="dark"]) .profile-search {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .stamp-card-filters select,
 :root[data-design="2026"]:where([data-theme="dark"]) .stamp-card-filters input {
@@ -1622,27 +1634,27 @@
   .table-scroll
   .training-table
   th {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+  border-bottom: 1px solid rgba(196, 160, 255, 0.15);
 }
 :root[data-design="2026"]:where([data-theme="dark"])
   .table-scroll
   .training-table
   td {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.102);
+  border-bottom: 1px solid rgba(196, 160, 255, 0.122);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .profile-list {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
 }
 :root[data-design="2026"]:where([data-theme="dark"])
   .profile-list
   > .panel.profile-list-row {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+  border-bottom: 1px solid rgba(196, 160, 255, 0.15);
 }
 :root[data-design="2026"]:where([data-theme="dark"])
   .player-directory
   .panel.premium-child {
-  background: var(--child-bg, rgb(19, 19, 19));
-  border: 1px solid var(--child-edge, rgba(255, 255, 255, 0.14));
+  background: var(--child-bg, rgb(20, 1, 37));
+  border: 1px solid var(--child-edge, rgba(196, 160, 255, 0.16));
 }
 @media (hover: hover) {
   :root[data-design="2026"]:where([data-theme="dark"])
@@ -1656,42 +1668,42 @@
         #8b53fe14,
         transparent 45%
       ),
-      rgb(19, 19, 19);
+      rgb(20, 1, 37);
   }
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-card.d26-stamps-mini,
 :root[data-design="2026"]:where([data-theme="dark"])
   .d26-experience
   .d26-card.d26-stamps-mini:hover {
-  border-color: rgba(255, 255, 255, 0.02);
+  border-color: rgba(196, 160, 255, 0.04);
   box-shadow: 0 22px 50px rgba(0, 0, 0, 0.663);
 }
 :root[data-design="2026"]:where([data-theme="dark"])
   .d26-stamps-mini
   .d26-dots
   i {
-  border-color: rgba(255, 255, 255, 0.082);
+  border-color: rgba(196, 160, 255, 0.102);
 }
 :root[data-design="2026"]:where([data-theme="dark"])
   .d26-stamps-mini
   .d26-dots
   i.is-planned {
-  border-color: rgba(255, 255, 255, 0.132);
+  border-color: rgba(196, 160, 255, 0.152);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-bell-badge {
-  border: 2px solid rgba(255, 255, 255, 0.14);
+  border: 2px solid rgba(196, 160, 255, 0.16);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-bell.is-sos {
   color: rgb(255, 61, 80);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-notes {
-  background: rgba(19, 19, 19, 0.922);
+  background: rgba(20, 1, 37, 0.922);
   box-shadow:
     0 30px 80px rgba(0, 0, 0, 0.533),
     0 0 0 1px rgba(0, 0, 0, 0.162);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-note {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
   box-shadow: 0 1px rgba(0, 0, 0, 0.136);
 }
 :root[data-design="2026"]:where([data-theme="dark"])
@@ -1713,45 +1725,45 @@
   color: rgb(255, 61, 80);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-note.tone-sos {
-  background: linear-gradient(135deg, rgb(34, 6, 4), rgb(19, 19, 19));
+  background: linear-gradient(135deg, rgb(34, 6, 4), rgb(20, 1, 37));
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-notes footer {
-  border-top: 1px solid rgba(255, 255, 255, 0.091);
+  border-top: 1px solid rgba(196, 160, 255, 0.111);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-note.is-link:hover {
   background: rgb(13, 4, 34);
 }
 :root[data-design="2026"]:where([data-theme="dark"])
   .d26-note.tone-sos.is-link:hover {
-  background: linear-gradient(135deg, rgb(34, 6, 4), rgb(19, 19, 19));
+  background: linear-gradient(135deg, rgb(34, 6, 4), rgb(20, 1, 37));
 }
 :root[data-design="2026"]:where([data-theme="dark"])
   .camp-navigation
   + .camp-panel
   .camp-metrics
   > div {
-  background: rgba(19, 19, 19, 0.078);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(20, 1, 37, 0.078);
+  border: 1px solid rgba(196, 160, 255, 0.09);
 }
 :root[data-design="2026"]:where([data-theme="dark"])
   .camp-navigation
   + .camp-panel
   .secondary-button {
-  background: rgba(19, 19, 19, 0.102);
-  border-color: rgba(255, 255, 255, 0.076);
+  background: rgba(20, 1, 37, 0.102);
+  border-color: rgba(196, 160, 255, 0.096);
 }
 :root[data-design="2026"]:where([data-theme="dark"])
   .camp-navigation
   + .camp-panel
   .secondary-button:hover:not(:disabled) {
-  background: rgba(19, 19, 19, 0.18);
+  background: rgba(20, 1, 37, 0.18);
 }
 :root[data-design="2026"]:where([data-theme="dark"])
   .camp-navigation
   + .camp-panel
   button:disabled {
-  background: rgba(19, 19, 19, 0.059);
-  border-color: rgba(255, 255, 255, 0.07);
+  background: rgba(20, 1, 37, 0.059);
+  border-color: rgba(196, 160, 255, 0.09);
 }
 :where(:root[data-design="2026"][data-theme="dark"])
   :is(
@@ -1759,18 +1771,18 @@
     :root[data-design="2026"] .d26-pailton-bubble:focus-visible,
     :root[data-design="2026"] .d26-pailton-name:focus-visible
   ) {
-  outline: 3px solid rgba(255, 255, 255, 0.14);
+  outline: 3px solid rgba(196, 160, 255, 0.16);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-pailton-bubble {
   color: rgb(208, 202, 228);
-  background: rgb(19, 19, 19);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgb(20, 1, 37);
+  border: 1px solid rgba(196, 160, 255, 0.16);
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.602);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-pailton-bubble:after {
-  background: rgb(19, 19, 19);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-  border-left: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgb(20, 1, 37);
+  border-bottom: 1px solid rgba(196, 160, 255, 0.16);
+  border-left: 1px solid rgba(196, 160, 255, 0.16);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-pailton-bubble span {
   color: rgb(152, 120, 196);
@@ -1784,7 +1796,7 @@
   color: var(--d26-muted, rgb(144, 150, 162));
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .activity-decided {
-  border-top: 1px solid rgba(255, 255, 255, 0.102);
+  border-top: 1px solid rgba(196, 160, 255, 0.122);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .activity-decided summary {
   color: var(--d26-muted, rgb(144, 150, 162));
@@ -1797,7 +1809,7 @@
   .activity-decided
   li
   button {
-  border: 1px solid rgba(255, 255, 255, 0.19);
+  border: 1px solid rgba(196, 160, 255, 0.21);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .activity-decide-error {
   color: rgb(255, 176, 101);
@@ -1818,13 +1830,13 @@
   color: rgb(255, 190, 95);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-switch > i {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
   box-shadow:
     0 3px 8px rgba(0, 0, 0, 0.378),
     0 3px 1px rgba(0, 0, 0, 0.179);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-switch:focus-visible {
-  outline: 3px solid rgba(255, 255, 255, 0.096);
+  outline: 3px solid rgba(196, 160, 255, 0.116);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-set-alert,
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-set-ok {
@@ -1834,20 +1846,20 @@
   color: rgb(219, 255, 172);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-set-hero {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-set-time {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-set-confirm p {
   color: rgb(243, 100, 91);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-set-tags span {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-wave-stat {
   background:
-    linear-gradient(160deg, var(--tint), transparent 70%), rgb(19, 19, 19);
+    linear-gradient(160deg, var(--tint), transparent 70%), rgb(20, 1, 37);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-wave-stat.tone-lime {
   --tone: rgb(168, 255, 89);
@@ -1859,29 +1871,29 @@
   .d26-wave-list
   .d26-wave-family
   + .d26-wave-family {
-  border-top: 1px solid rgba(255, 255, 255, 0.13);
+  border-top: 1px solid rgba(196, 160, 255, 0.15);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-ot-dot {
-  border: 2px solid rgba(255, 255, 255, 0.14);
+  border: 2px solid rgba(196, 160, 255, 0.16);
 }
 
 /* ---- src/design-2026/navigation.css ---- */
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-nav-search {
-  background: rgba(19, 19, 19, 0.059);
+  background: rgba(20, 1, 37, 0.059);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-nav-search:hover {
-  background: rgba(19, 19, 19, 0.102);
+  background: rgba(20, 1, 37, 0.102);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-nav-search kbd {
-  background: rgba(19, 19, 19, 0.078);
+  background: rgba(20, 1, 37, 0.078);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-nav-today {
   background:
     radial-gradient(120% 120% at 100% 0, #8b53fe52, #0000 60%),
-    rgba(19, 19, 19, 0.051);
+    rgba(20, 1, 37, 0.051);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-nav-today-bar {
-  background: rgba(19, 19, 19, 0.078);
+  background: rgba(20, 1, 37, 0.078);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) button.d26-nav-group {
   color: rgb(143, 149, 163);
@@ -1892,33 +1904,33 @@
   color: rgb(141, 148, 166);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-nav-icon {
-  background: rgba(19, 19, 19, 0.051);
+  background: rgba(20, 1, 37, 0.051);
 }
 :root[data-design="2026"]:where([data-theme="dark"])
   .d26-nav
   .admin-navigation-toggle
   > svg:first-child {
-  background: rgba(19, 19, 19, 0.051);
+  background: rgba(20, 1, 37, 0.051);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-nav-chip {
-  background: rgba(19, 19, 19, 0.078);
+  background: rgba(20, 1, 37, 0.078);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-nav-me {
-  background: rgba(19, 19, 19, 0.051);
+  background: rgba(20, 1, 37, 0.051);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-nav-me:hover {
-  background: rgba(19, 19, 19, 0.09);
+  background: rgba(20, 1, 37, 0.09);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-nav-list {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.136);
 }
 :root[data-design="2026"]:where([data-theme="dark"])
   .d26-nav-row-icon.tone-grey {
-  background: linear-gradient(135deg, rgb(64, 64, 69), #6b6b73);
+  background: linear-gradient(135deg, rgb(69, 20, 113), #6b6b73);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-nav-tile {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.136);
 }
 :root[data-design="2026"]:where([data-theme="dark"])
@@ -1927,7 +1939,7 @@
   color: rgb(217, 255, 173);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-tab-badge {
-  border: 2px solid rgba(255, 255, 255, 0.14);
+  border: 2px solid rgba(196, 160, 255, 0.16);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-tab-badge.tone-live {
   color: rgb(224, 245, 214);
@@ -1936,7 +1948,7 @@
   :root[data-design="2026"]:where([data-theme="dark"])
     .app-shell.sidebar-collapsed
     .d26-nav-chip {
-    border: 2px solid rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(196, 160, 255, 0.22);
   }
 }
 @media (min-width: 761px) {
@@ -1948,38 +1960,38 @@
 }
 :root[data-design="2026"]:where([data-theme="dark"])
   .d26-theme-btn:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.14);
+  outline: 2px solid rgba(196, 160, 255, 0.16);
 }
 :root[data-design="2026"]:where([data-theme="dark"])
   .d26-theme-seg
   > button.is-on {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.317);
 }
 
 /* ---- src/design-2026/parent-list.css ---- */
 :root[data-design="2026"][data-theme="dark"] .d26-plist-bar .d26-search {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
 }
 :root[data-design="2026"][data-theme="dark"] .d26-plist-card {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
 }
 :root[data-design="2026"][data-theme="dark"] .d26-plist-status {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+  border-bottom: 1px solid rgba(196, 160, 255, 0.15);
 }
 :root[data-design="2026"][data-theme="dark"] .d26-plist-row {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.119);
+  border-bottom: 1px solid rgba(196, 160, 255, 0.139);
 }
 :root[data-design="2026"][data-theme="dark"] .d26-plist-avatar {
   background: linear-gradient(
     135deg,
-    var(--metal-light, rgb(17, 17, 22)),
-    color-mix(in srgb, var(--metal, rgb(51, 51, 55)) 35%, rgb(19, 19, 19))
+    var(--metal-light, rgb(20, 1, 37)),
+    color-mix(in srgb, var(--metal, rgb(56, 16, 91)) 35%, rgb(20, 1, 37))
   );
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.136);
 }
 :root[data-design="2026"][data-theme="dark"] .d26-plist-dot {
-  border: 2.5px solid rgba(255, 255, 255, 0.14);
+  border: 2.5px solid rgba(196, 160, 255, 0.16);
 }
 :root[data-design="2026"][data-theme="dark"] .d26-plist-tag {
   color: rgb(173, 173, 181);
@@ -1994,13 +2006,13 @@
   color: rgb(191, 191, 197);
 }
 :root[data-design="2026"][data-theme="dark"] .d26-plist-pager {
-  border-top: 1px solid rgba(255, 255, 255, 0.13);
+  border-top: 1px solid rgba(196, 160, 255, 0.15);
 }
 
 /* ---- src/components/camps/camps.css ---- */
 :where(:root[data-design="2026"])[data-theme="dark"] .camp-page {
   color: rgb(211, 220, 232);
-  background: rgb(16, 18, 22);
+  background: rgb(20, 1, 37);
 }
 :where(:root[data-design="2026"])[data-theme="dark"]
   .camp-customer-groups
@@ -2009,12 +2021,12 @@
   color: rgb(139, 150, 167);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .camp-customer-table {
-  background: rgb(19, 19, 19);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgb(20, 1, 37);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .camp-customer-table th,
 :where(:root[data-design="2026"])[data-theme="dark"] .camp-customer-table td {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .camp-customer-table th {
   background: rgb(14, 18, 24);
@@ -2034,7 +2046,7 @@
   background: rgb(21, 26, 12);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .camp-customer-tag {
-  background: rgb(16, 19, 22);
+  background: rgb(20, 1, 37);
 }
 :where(:root[data-design="2026"])[data-theme="dark"]
   .camp-customer-tag.subscriber {
@@ -2048,14 +2060,14 @@
 @media print {
   :where(:root[data-design="2026"])[data-theme="dark"]
     :has(.camp-customer-list) {
-    background: rgb(19, 19, 19) !important;
+    background: rgb(20, 1, 37) !important;
   }
 }
 @media print {
   :where(:root[data-design="2026"])[data-theme="dark"]
     :has(.camp-customer-list)
     body {
-    background: rgb(19, 19, 19) !important;
+    background: rgb(20, 1, 37) !important;
   }
 }
 @media print {
@@ -2104,7 +2116,7 @@
     .camp-customer-list
     .camp-customer-table
     td {
-    border-bottom: 0.3mm solid rgba(255, 255, 255, 0.14) !important;
+    border-bottom: 0.3mm solid rgba(196, 160, 255, 0.16) !important;
   }
 }
 @media print {
@@ -2113,8 +2125,8 @@
     .camp-customer-table
     th {
     color: rgb(224, 224, 226) !important;
-    background: rgb(17, 18, 21) !important;
-    border-bottom: 0.4mm solid rgba(255, 255, 255, 0.2) !important;
+    background: rgb(20, 1, 37) !important;
+    border-bottom: 0.4mm solid rgba(196, 160, 255, 0.22) !important;
   }
 }
 @media print {
@@ -2123,7 +2135,7 @@
     .camp-customer-table
     tbody
     tr:nth-child(2n) {
-    background: rgb(17, 19, 22) !important;
+    background: rgb(20, 1, 37) !important;
   }
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .camp-content h1 span {
@@ -2133,16 +2145,16 @@
   color: rgb(144, 150, 162);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .camp-panel {
-  background: rgb(19, 19, 19);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgb(20, 1, 37);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .camp-panel input,
 :where(:root[data-design="2026"])[data-theme="dark"] .camp-panel select,
 :where(:root[data-design="2026"])[data-theme="dark"] .camp-panel textarea,
 :where(:root[data-design="2026"])[data-theme="dark"] .camp-select select {
   color: rgb(211, 220, 232);
-  background: rgb(19, 19, 19);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgb(20, 1, 37);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"]
   .camp-panel
@@ -2155,11 +2167,11 @@
 :where(:root[data-design="2026"])[data-theme="dark"] .camp-error {
   color: rgb(221, 127, 117);
   background: rgb(34, 9, 4);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .camp-success {
   background: rgb(20, 27, 11);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .camp-muted {
   color: rgb(139, 151, 167);
@@ -2174,16 +2186,16 @@
   color: rgb(139, 152, 167);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .camp-booking {
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .camp-plan {
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .camp-report {
   background: rgb(22, 26, 13);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .camp-members-list li {
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"]
   .camp-dashboard
@@ -2199,14 +2211,14 @@
   .camp-booking-status.paid {
   color: rgb(154, 222, 171);
   background: rgb(13, 25, 14);
-  border-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"]
   .camp-panel
   .camp-booking-status.review {
   color: rgb(243, 206, 137);
   background: rgb(34, 25, 4);
-  border-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"]
   .camp-navigation
@@ -2220,10 +2232,10 @@
 :where(:root[data-design="2026"])[data-theme="dark"] .camp-benefits-editor {
   background: linear-gradient(
     135deg,
-    rgba(19, 19, 19, 0.961),
+    rgba(20, 1, 37, 0.961),
     rgba(13, 17, 26, 0.902)
   );
-  border: 1px solid rgba(255, 255, 255, 0.136);
+  border: 1px solid rgba(196, 160, 255, 0.156);
   box-shadow:
     0 8px 30px rgba(0, 0, 0, 0.119),
     inset 0 0 0 1px rgba(0, 0, 0, 0.145);
@@ -2235,12 +2247,12 @@
   color: rgb(168, 202, 116);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .camp-benefit-row {
-  background: rgba(19, 19, 19, 0.722);
-  border: 1px solid rgba(255, 255, 255, 0.086);
+  background: rgba(20, 1, 37, 0.722);
+  border: 1px solid rgba(196, 160, 255, 0.106);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .camp-benefit-row select {
   background-color: rgb(15, 18, 24);
-  border: 1px solid rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(196, 160, 255, 0.15);
 }
 :where(:root[data-design="2026"])[data-theme="dark"]
   .camp-benefit-status[data-state="saved"] {
@@ -2253,10 +2265,10 @@
 :where(:root[data-design="2026"])[data-theme="dark"] .camp-settings-panel {
   background: linear-gradient(
     130deg,
-    rgba(19, 19, 19, 0.922),
+    rgba(20, 1, 37, 0.922),
     rgba(14, 16, 24, 0.812)
   );
-  border: 1px solid rgba(255, 255, 255, 0.128);
+  border: 1px solid rgba(196, 160, 255, 0.148);
   box-shadow:
     0 8px 30px rgba(0, 0, 0, 0.119),
     inset 0 0 0 1px rgba(0, 0, 0, 0.145);
@@ -2271,15 +2283,15 @@
 :where(:root[data-design="2026"])[data-theme="dark"]
   .camp-settings-panel[open]
   > summary {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.075);
+  border-bottom: 1px solid rgba(196, 160, 255, 0.095);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .camp-benefits-editor > p {
   color: rgb(145, 150, 161);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .camp-glass-button {
   color: rgb(143, 155, 172);
-  background: linear-gradient(rgb(19, 19, 19), rgb(15, 18, 23));
-  border: 1px solid rgba(255, 255, 255, 0.163);
+  background: linear-gradient(rgb(20, 1, 37), rgb(15, 18, 23));
+  border: 1px solid rgba(196, 160, 255, 0.183);
   box-shadow:
     0 2px 5px rgba(0, 0, 0, 0.093),
     inset 0 1px rgba(255, 255, 255, 0.08);
@@ -2287,11 +2299,11 @@
 :where(:root[data-design="2026"])[data-theme="dark"]
   .camp-glass-button:hover:not(:disabled) {
   background: rgb(14, 18, 24);
-  border-color: rgba(255, 255, 255, 0.2);
+  border-color: rgba(196, 160, 255, 0.22);
 }
 :where(:root[data-design="2026"])[data-theme="dark"]
   .camp-glass-button:focus-visible {
-  outline: 3px solid rgba(255, 255, 255, 0.14);
+  outline: 3px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"]
   .camp-delete-button:hover:not(:disabled) {
@@ -2299,8 +2311,8 @@
   background: rgb(34, 4, 6);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .camp-archive-card {
-  background: rgba(19, 19, 19, 0.69);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(20, 1, 37, 0.69);
+  border: 1px solid rgba(196, 160, 255, 0.1);
   box-shadow: 0 3px 12px rgba(0, 0, 0, 0.076);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .camp-archive-calendar {
@@ -2315,7 +2327,7 @@
 :where(:root[data-design="2026"])[data-theme="dark"]
   .camp-archive-card
   .camp-management {
-  border-top: 1px solid rgba(255, 255, 255, 0.069);
+  border-top: 1px solid rgba(196, 160, 255, 0.089);
 }
 :where(:root[data-design="2026"])[data-theme="dark"]
   .camp-archive-empty
@@ -2324,20 +2336,20 @@
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .camp-delete-modal {
   background: rgba(13, 17, 26, 0.961);
-  border: 1px solid rgba(255, 255, 255, 0.129);
+  border: 1px solid rgba(196, 160, 255, 0.149);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .camp-delete-icon {
   background: rgb(28, 10, 14);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .camp-segments {
-  background: rgba(16, 17, 22, 0.671);
-  border: 1px solid rgba(255, 255, 255, 0.084);
+  background: rgba(20, 1, 37, 0.671);
+  border: 1px solid rgba(196, 160, 255, 0.104);
 }
 :where(:root[data-design="2026"])[data-theme="dark"]
   .camp-segments
   button[aria-pressed="true"] {
   color: rgb(163, 158, 175);
-  background: rgba(19, 19, 19, 0.922);
+  background: rgba(20, 1, 37, 0.922);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.162);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .camp-overview-card {
@@ -2347,23 +2359,23 @@
     rgba(34, 4, 4, 0.961),
     rgba(17, 13, 26, 0.878)
   );
-  border: 1px solid rgba(255, 255, 255, 0.128);
+  border: 1px solid rgba(196, 160, 255, 0.148);
   box-shadow:
     0 8px 30px rgba(0, 0, 0, 0.11),
     inset 0 0 0 1px rgba(0, 0, 0, 0.145);
 }
 :where(:root[data-design="2026"])[data-theme="dark"]
   .camp-overview-card:focus-visible {
-  outline: 3px solid rgba(255, 255, 255, 0.14);
+  outline: 3px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"]
   .camp-segments
   button:focus-visible {
-  outline: 3px solid rgba(255, 255, 255, 0.14);
+  outline: 3px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .camp-overview-icon {
   background: linear-gradient(135deg, rgb(18, 11, 27), rgb(18, 13, 26));
-  border: 1px solid rgba(255, 255, 255, 0.078);
+  border: 1px solid rgba(196, 160, 255, 0.098);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .camp-overview-status {
   background: rgb(16, 18, 23);
@@ -2379,7 +2391,7 @@
 }
 :where(:root[data-design="2026"])[data-theme="dark"]
   .camp-overview-card-footer {
-  border-top: 1px solid rgba(255, 255, 255, 0.069);
+  border-top: 1px solid rgba(196, 160, 255, 0.089);
 }
 :where(:root[data-design="2026"])[data-theme="dark"]
   .camp-overview-card-footer
@@ -2388,7 +2400,7 @@
 }
 :where(:root[data-design="2026"])[data-theme="dark"]
   .camp-booking-option-fields {
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 
 /* ---- src/components/parent-profile-details.css ---- */
@@ -2439,25 +2451,25 @@
 /* ---- src/components/products/gift-account.css ---- */
 :where(:root[data-design="2026"])[data-theme="dark"] .gift-account-trigger {
   color: rgb(183, 196, 175);
-  background: linear-gradient(rgb(19, 19, 19), rgb(20, 23, 15));
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(rgb(20, 1, 37), rgb(20, 23, 15));
+  border: 1px solid rgba(196, 160, 255, 0.16);
   box-shadow: 0 3px 9px rgba(0, 0, 0, 0.136);
 }
 :where(:root[data-design="2026"])[data-theme="dark"]
   .gift-account-trigger.has-balance {
   color: rgb(177, 203, 153);
   background: linear-gradient(rgb(24, 30, 9), rgb(30, 37, 15));
-  border-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .gift-account-dropdown {
-  background: rgba(19, 19, 19, 0.949);
-  border: 1px solid rgba(255, 255, 255, 0.116);
+  background: rgba(20, 1, 37, 0.949);
+  border: 1px solid rgba(196, 160, 255, 0.136);
   box-shadow:
     0 17px 55px rgba(0, 0, 0, 0.326),
     0 1px 3px rgba(0, 0, 0, 0.188);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .gift-dropdown-summary {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"]
   .gift-dropdown-summary
@@ -2491,15 +2503,15 @@
 :where(:root[data-design="2026"])[data-theme="dark"] .gift-link-form textarea {
   color: rgb(193, 211, 181);
   background: rgb(23, 27, 11);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .gift-welcome-modal {
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .gift-welcome {
   color: rgb(202, 217, 194);
   background:
-    radial-gradient(at 50% 2%, rgb(25, 31, 11), #0000 62%), rgb(19, 19, 19);
+    radial-gradient(at 50% 2%, rgb(25, 31, 11), #0000 62%), rgb(20, 1, 37);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .gift-welcome h2 span {
   color: rgb(166, 200, 116);
@@ -2508,13 +2520,13 @@
   color: rgb(196, 214, 192);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .gift-account-overview {
-  background: linear-gradient(150deg, rgb(19, 19, 19), rgb(23, 27, 11));
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(150deg, rgb(20, 1, 37), rgb(23, 27, 11));
+  border: 1px solid rgba(196, 160, 255, 0.16);
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.102);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .gift-account-card {
-  background: rgb(19, 19, 19);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgb(20, 1, 37);
+  border: 1px solid rgba(196, 160, 255, 0.16);
   box-shadow: 0 5px 19px rgba(0, 0, 0, 0.11);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .gift-account-card-icon {
@@ -2522,13 +2534,13 @@
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .gift-account-state {
   background: rgb(22, 25, 13);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"]
   .gift-account-state.active {
   color: rgb(159, 182, 124);
   background: rgb(21, 27, 11);
-  border-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"]
   .gift-account-value
@@ -2538,7 +2550,7 @@
 :where(:root[data-design="2026"])[data-theme="dark"]
   .gift-account-current-code {
   background: rgb(22, 26, 12);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"]
   .gift-account-current-code
@@ -2547,17 +2559,17 @@
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .gift-account-detail {
   color: rgb(154, 173, 133);
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .gift-account-filters {
   background: rgb(21, 24, 15);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"]
   .gift-account-filters
   button[aria-pressed="true"] {
   color: rgb(156, 181, 130);
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.128);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .gift-account-empty h3 {
@@ -2571,29 +2583,29 @@
     radial-gradient(at 20% 0, rgb(25, 30, 14), #0000 60%), rgb(16, 19, 23);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .gift-status-window {
-  background: rgba(19, 19, 19, 0.929);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(20, 1, 37, 0.929);
+  border: 1px solid rgba(196, 160, 255, 0.16);
   box-shadow: 0 18px 70px rgba(0, 0, 0, 0.154);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .gift-status-header {
   background: rgb(21, 23, 15);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .gift-status-brand {
   color: rgb(197, 213, 191);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .gift-status-facts > div {
   background: rgb(21, 26, 13);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .gift-status-code {
   background: rgb(21, 26, 12);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .gift-status-history {
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .gift-status-entry {
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .gift-status-acquired {
   color: rgb(153, 169, 137);
@@ -2601,10 +2613,10 @@
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .gift-status-empty {
   background: rgb(20, 26, 12);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .gift-status-lookup {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
 }
 
 /* ---- src/components/products/gifts.css ---- */
@@ -2612,8 +2624,8 @@
 :where(:root[data-design="2026"])[data-theme="dark"] .gift-form select,
 :where(:root[data-design="2026"])[data-theme="dark"] .gift-wallet input {
   color: rgb(202, 211, 230);
-  background: rgb(19, 19, 19);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgb(20, 1, 37);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .gift-intro {
   background: rgb(15, 11, 27);
@@ -2624,7 +2636,7 @@
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .gift-wallet {
   background: rgb(13, 8, 30);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .gift-wallet small {
   color: rgb(141, 148, 165);
@@ -2635,8 +2647,8 @@
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .gift-receipt {
   color: rgb(201, 211, 231);
-  background: rgba(19, 19, 19, 0.855);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(20, 1, 37, 0.855);
+  border: 1px solid rgba(196, 160, 255, 0.16);
   box-shadow: 0 20px 80px rgba(0, 0, 0, 0.205);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .gift-close {
@@ -2646,8 +2658,8 @@
   color: rgb(146, 160, 153);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .gift-side-switch {
-  background: rgb(20, 21, 17);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgb(20, 1, 37);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .gift-side-switch button {
   color: rgb(152, 160, 146);
@@ -2656,7 +2668,7 @@
   .gift-side-switch
   button[aria-pressed="true"] {
   color: rgb(213, 226, 206);
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.214);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .gift-artwork-notice {
@@ -2665,27 +2677,27 @@
 
 /* ---- src/components/products/products.css ---- */
 :where(:root[data-design="2026"])[data-theme="dark"] .products-admin {
-  --product-border: rgba(255, 255, 255, 0.14);
+  --product-border: rgba(196, 160, 255, 0.16);
   --product-muted: rgb(145, 150, 161);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .product-summary > div {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .product-filters select,
 :where(:root[data-design="2026"])[data-theme="dark"] .product-filters > input {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .product-search {
-  background: rgb(16, 18, 22);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgb(20, 1, 37);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .product-table-heading {
   background: rgb(15, 19, 23);
-  border-block: 1px solid rgba(255, 255, 255, 0.14);
+  border-block: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .product-list-row {
-  background: rgb(19, 19, 19);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgb(20, 1, 37);
+  border-bottom: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .product-list-row:hover {
   background: rgb(14, 17, 24);
@@ -2720,7 +2732,7 @@
   background: rgb(34, 22, 4);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .product-status.archived {
-  background: rgb(17, 19, 21);
+  background: rgb(20, 1, 37);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .product-draft-note {
   color: rgb(192, 162, 124);
@@ -2743,32 +2755,32 @@
 :where(:root[data-design="2026"])[data-theme="dark"] .product-store select {
   color: rgb(198, 206, 219);
   background: rgb(15, 19, 23);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"]
   .product-kind-cards
   button {
   color: rgb(144, 150, 162);
-  background: rgb(19, 19, 19);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgb(20, 1, 37);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"]
   .product-kind-cards
   button.selected {
   background: rgb(14, 4, 34);
-  border-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .product-switch {
-  background: rgb(26, 29, 34);
+  background: rgb(32, 1, 59);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .product-switch > span {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.343);
 }
 :where(:root[data-design="2026"])[data-theme="dark"]
   .product-channel-list
   > .product-toggle-row {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .product-tooltip {
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.343);
@@ -2776,7 +2788,7 @@
 :where(:root[data-design="2026"])[data-theme="dark"] .product-price-proof {
   color: rgb(141, 208, 174);
   background: rgb(13, 26, 17);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"]
   .product-price-proof
@@ -2784,23 +2796,23 @@
   color: rgb(138, 168, 150);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .product-gallery-item {
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .product-gallery-item img {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
 }
 :where(:root[data-design="2026"])[data-theme="dark"]
   .product-gallery-item
   button {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.343);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .product-upload {
   background: rgb(15, 4, 34);
-  border: 1px dashed rgba(255, 255, 255, 0.14);
+  border: 1px dashed rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .product-rule {
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .product-rule-clause {
   background: rgb(15, 19, 23);
@@ -2809,18 +2821,18 @@
   .product-rule
   .product-inline-fields
   select {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .product-audiences label {
   color: rgb(143, 151, 163);
-  background: rgb(19, 19, 19);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgb(20, 1, 37);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"]
   .product-audiences
   label.selected {
   background: rgb(16, 7, 31);
-  border-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .product-rule summary,
 :where(:root[data-design="2026"])[data-theme="dark"] .product-grants summary {
@@ -2831,13 +2843,13 @@
   label.selected {
   color: rgb(190, 134, 126);
   background: rgb(34, 7, 4);
-  border-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .product-grants {
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .product-grant-row {
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"]
   .product-preview-header
@@ -2845,32 +2857,32 @@
   background: rgb(16, 11, 27);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .product-preview-controls {
-  background: rgb(19, 19, 19);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgb(20, 1, 37);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .product-card {
-  background: rgb(19, 19, 19);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgb(20, 1, 37);
+  border: 1px solid rgba(196, 160, 255, 0.16);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.093);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .product-card-visual {
   background: rgb(17, 13, 26);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .product-preview-result {
-  border: 1px dashed rgba(255, 255, 255, 0.14);
+  border: 1px dashed rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .product-preview-result b {
   color: rgb(169, 178, 194);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .product-save-bar {
   background: rgba(34, 4, 4, 0.98);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(196, 160, 255, 0.16);
   box-shadow: 0 8px 35px rgba(0, 0, 0, 0.274);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .product-success {
   color: rgb(142, 211, 178);
   background: rgb(12, 26, 16);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .product-impact-modal p {
   color: rgb(141, 151, 165);
@@ -2879,17 +2891,17 @@
   .product-impact-grid
   > div {
   background: rgb(16, 10, 28);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .product-store {
   background: rgb(15, 18, 23);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .product-store-nav {
-  background: rgb(19, 19, 19);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgb(20, 1, 37);
+  border-bottom: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .product-store-footer {
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"]
   .product-checkout-modal
@@ -2903,7 +2915,7 @@
   .product-checkout-modal
   select {
   background: rgb(13, 17, 26);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"]
   .product-change-comparison {
@@ -2912,40 +2924,40 @@
 :where(:root[data-design="2026"])[data-theme="dark"]
   .product-change-facts
   > div {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .product-operation-row {
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"]
   .product-operation-row
   button {
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .product-training-content {
   color: rgb(144, 155, 169);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .product-color-wheel-hole {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .product-color-hue-marker {
-  border: 2px solid rgba(255, 255, 255, 0.14);
+  border: 2px solid rgba(196, 160, 255, 0.16);
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.7);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .product-color-square {
   background-image:
     linear-gradient(to top, #000, #0000),
-    linear-gradient(to right, rgb(19, 19, 19), #0000);
+    linear-gradient(to right, rgb(20, 1, 37), #0000);
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.274);
 }
 :where(:root[data-design="2026"])[data-theme="dark"]
   .product-color-square
   > span {
-  border: 2px solid rgba(255, 255, 255, 0.14);
+  border: 2px solid rgba(196, 160, 255, 0.16);
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.7);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .product-color-hex > span {
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(196, 160, 255, 0.22);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .product-color-picker > p,
 :where(:root[data-design="2026"])[data-theme="dark"]
@@ -2955,17 +2967,17 @@
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .product-sale-settings {
   background: rgb(13, 17, 26);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .product-multiselect {
-  background: rgb(19, 19, 19);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgb(20, 1, 37);
+  border: 1px solid rgba(196, 160, 255, 0.16);
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.119);
 }
 :where(:root[data-design="2026"])[data-theme="dark"]
   .product-multiselect[open]
   summary {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"]
   .product-multiselect-options
@@ -2984,7 +2996,7 @@
   background:
     radial-gradient(
       ellipse at 95% 20%,
-      color-mix(in srgb, var(--product-effect) 70%, rgb(19, 19, 19)),
+      color-mix(in srgb, var(--product-effect) 70%, rgb(20, 1, 37)),
       transparent 65%
     ),
     linear-gradient(
@@ -2997,8 +3009,8 @@
   .product-showcase-controls
   button {
   color: rgb(199, 208, 230);
-  background: rgba(19, 19, 19, 0.949);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(20, 1, 37, 0.949);
+  border: 1px solid rgba(196, 160, 255, 0.16);
   box-shadow:
     0 4px 14px rgba(0, 0, 0, 0.49),
     inset 0 1px rgba(255, 255, 255, 0.08);
@@ -3006,7 +3018,7 @@
 :where(:root[data-design="2026"])[data-theme="dark"]
   .product-showcase-controls
   button:hover:not(:disabled) {
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
   box-shadow:
     0 6px 20px rgba(0, 0, 0, 0.7),
     0 0 0 3px rgba(255, 255, 255, 0.015);
@@ -3020,13 +3032,13 @@
 :where(:root[data-design="2026"])[data-theme="dark"]
   .product-showcase-controls
   button:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.14);
+  outline: 2px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"]
   .product-stage
   .primary-button {
   color: rgb(213, 211, 221);
-  background: rgb(19, 19, 19);
+  background: rgb(20, 1, 37);
 }
 :where(:root[data-design="2026"])[data-theme="dark"]
   .product-stage
@@ -3036,12 +3048,12 @@
 :where(:root[data-design="2026"])[data-theme="dark"] .product-art-card {
   background: linear-gradient(
     145deg,
-    rgba(19, 19, 19, 0.302),
-    rgba(19, 19, 19, 0.071) 42%,
-    rgba(19, 19, 19, 0.031) 65%,
-    rgba(19, 19, 19, 0.22)
+    rgba(20, 1, 37, 0.302),
+    rgba(20, 1, 37, 0.071) 42%,
+    rgba(20, 1, 37, 0.031) 65%,
+    rgba(20, 1, 37, 0.22)
   );
-  border: 1px solid rgba(255, 255, 255, 0.094);
+  border: 1px solid rgba(196, 160, 255, 0.114);
   box-shadow:
     inset 0 1px rgba(255, 255, 255, 0.07),
     inset 0 -1px rgba(255, 255, 255, 0.014),
@@ -3051,14 +3063,14 @@
 :where(:root[data-design="2026"])[data-theme="dark"] .product-art-card:before {
   background: linear-gradient(
     125deg,
-    rgba(19, 19, 19, 0.09),
+    rgba(20, 1, 37, 0.09),
     #0000 38% 70%,
-    rgba(19, 19, 19, 0.051)
+    rgba(20, 1, 37, 0.051)
   );
-  border: 1px solid rgba(255, 255, 255, 0.074);
+  border: 1px solid rgba(196, 160, 255, 0.094);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .product-art-card:after {
-  background: linear-gradient(90deg, #0000, rgba(19, 19, 19, 0.812), #0000);
+  background: linear-gradient(90deg, #0000, rgba(20, 1, 37, 0.812), #0000);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .product-art-card > img {
   box-shadow: 0 1px 1px rgba(0, 0, 0, 0.179);
@@ -3092,11 +3104,11 @@
 :where(:root[data-design="2026"])[data-theme="dark"] .product-stage-emblem {
   background: linear-gradient(
     140deg,
-    rgba(19, 19, 19, 0.231),
-    rgba(19, 19, 19, 0.024) 60%,
-    rgba(19, 19, 19, 0.125)
+    rgba(20, 1, 37, 0.231),
+    rgba(20, 1, 37, 0.024) 60%,
+    rgba(20, 1, 37, 0.125)
   );
-  border: 1px solid rgba(255, 255, 255, 0.075);
+  border: 1px solid rgba(196, 160, 255, 0.095);
   box-shadow:
     inset 0 1px rgba(255, 255, 255, 0.025),
     0 28px 40px rgba(0, 0, 0, 0.343);
@@ -3106,31 +3118,31 @@
 }
 :where(:root[data-design="2026"])[data-theme="dark"]
   .product-stage-option-price {
-  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  border-left: 1px solid rgba(196, 160, 255, 0.1);
 }
 :where(:root[data-design="2026"])[data-theme="dark"]
   .product-stage-option-title
   .product-hint
   > button:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.14);
+  outline: 2px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"]
   .product-showcase-thumbnails
   button {
-  border: 1px solid rgba(255, 255, 255, 0.075);
+  border: 1px solid rgba(196, 160, 255, 0.095);
 }
 :where(:root[data-design="2026"])[data-theme="dark"]
   .product-showcase-thumbnails
   button[aria-pressed="true"] {
-  outline: 2px solid rgba(255, 255, 255, 0.14);
+  outline: 2px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .product-camp-price-note {
   background: linear-gradient(
     125deg,
-    rgba(19, 19, 19, 0.788),
+    rgba(20, 1, 37, 0.788),
     rgba(8, 4, 34, 0.6)
   );
-  border: 1px solid rgba(255, 255, 255, 0.125);
+  border: 1px solid rgba(196, 160, 255, 0.145);
   box-shadow:
     0 5px 22px rgba(0, 0, 0, 0.11),
     inset 0 0 0 1px #65548d0b;
@@ -3142,7 +3154,7 @@
 :where(:root[data-design="2026"])[data-theme="dark"] .product-benefit-badge {
   color: rgb(152, 120, 196);
   background: rgb(16, 9, 29);
-  border: 1px solid rgba(255, 255, 255, 0.071);
+  border: 1px solid rgba(196, 160, 255, 0.091);
 }
 :where(:root[data-design="2026"])[data-theme="dark"]
   .product-personal-price-heading {
@@ -3160,8 +3172,8 @@
   color: rgb(152, 144, 162);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .product-camp-source {
-  background: linear-gradient(135deg, rgb(13, 4, 34), rgb(19, 19, 19));
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(135deg, rgb(13, 4, 34), rgb(20, 1, 37));
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"]
   .product-gift-values-heading
@@ -3169,22 +3181,22 @@
   background: rgb(14, 4, 34);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .product-gift-value-row {
-  background: linear-gradient(135deg, rgb(19, 19, 19), rgb(15, 8, 31));
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(135deg, rgb(20, 1, 37), rgb(15, 8, 31));
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"]
   .product-store-nav
   nav
   > a.product-shop-action {
-  border: 1px solid rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(196, 160, 255, 0.04);
 }
 :where(:root[data-design="2026"])[data-theme="dark"]
   .product-store-nav
   nav
   > a.product-shop-action-status {
   color: rgb(148, 157, 167);
-  background: linear-gradient(rgba(19, 19, 19, 0.929), rgba(15, 18, 23, 0.859));
-  border-color: rgba(255, 255, 255, 0.14);
+  background: linear-gradient(rgba(20, 1, 37, 0.929), rgba(15, 18, 23, 0.859));
+  border-color: rgba(196, 160, 255, 0.16);
   box-shadow:
     inset 0 1px rgba(255, 255, 255, 0.08),
     0 2px 6px rgba(0, 0, 0, 0.093);
@@ -3205,17 +3217,17 @@
 :where(:root[data-design="2026"])[data-theme="dark"]
   .product-promotion-settings
   > .product-toggle-row {
-  background: linear-gradient(140deg, rgb(19, 19, 19), rgb(17, 11, 27));
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(140deg, rgb(20, 1, 37), rgb(17, 11, 27));
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"]
   .product-promotion-settings
   > .product-toggle-row:has([aria-checked="true"]) {
   background: rgb(13, 4, 34);
-  border-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .product-promotion-badge {
-  border: 1px solid rgba(255, 255, 255, 0.118);
+  border: 1px solid rgba(196, 160, 255, 0.138);
   box-shadow:
     inset 0 1px rgba(255, 255, 255, 0.065),
     0 3px 12px rgba(0, 0, 0, 0.223);
@@ -3223,26 +3235,26 @@
 :where(:root[data-design="2026"])[data-theme="dark"] .product-promotion-crown {
   color: rgb(228, 206, 153);
   background: linear-gradient(135deg, rgba(34, 29, 4, 0.929), #f5e6b6e0);
-  border-color: rgba(255, 255, 255, 0.129);
+  border-color: rgba(196, 160, 255, 0.149);
 }
 :where(:root[data-design="2026"])[data-theme="dark"]
   .product-promotion-recommendation {
   color: rgb(166, 132, 206);
   background: linear-gradient(
     140deg,
-    rgba(19, 19, 19, 0.98),
+    rgba(20, 1, 37, 0.98),
     rgba(18, 4, 38, 0.949)
   );
-  border-color: rgba(255, 255, 255, 0.123);
+  border-color: rgba(196, 160, 255, 0.143);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .product-card.popular {
-  border-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .product-card.featured {
   border-color: color-mix(
     in srgb,
-    var(--product-effect, rgba(255, 255, 255, 0.14)) 45%,
-    rgba(255, 255, 255, 0.14)
+    var(--product-effect, rgba(196, 160, 255, 0.16)) 45%,
+    rgba(196, 160, 255, 0.16)
   );
 }
 :where(:root[data-design="2026"])[data-theme="dark"]
@@ -3251,9 +3263,9 @@
   background: linear-gradient(
     110deg,
     #0000 38%,
-    rgba(19, 19, 19, 0) 44%,
-    rgba(19, 19, 19, 0.259) 50%,
-    rgba(19, 19, 19, 0) 56%,
+    rgba(20, 1, 37, 0) 44%,
+    rgba(20, 1, 37, 0.259) 50%,
+    rgba(20, 1, 37, 0) 56%,
     #0000 62%
   );
 }
@@ -3262,8 +3274,8 @@
   --promotion-light: rgb(25, 6, 57);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .product-promotion-orbit {
-  border-bottom-color: rgba(255, 255, 255, 0.02);
-  border-left-color: rgba(255, 255, 255, 0.02);
+  border-bottom-color: rgba(196, 160, 255, 0.04);
+  border-left-color: rgba(196, 160, 255, 0.04);
 }
 :where(:root[data-design="2026"])[data-theme="dark"]
   .product-promotion-orbit:after {
@@ -3272,13 +3284,13 @@
 :where(:root[data-design="2026"])[data-theme="dark"]
   .product-promotion-sparkles {
   background:
-    radial-gradient(circle at 12% 28%, rgb(19, 19, 19) 0 1px, transparent 3px),
+    radial-gradient(circle at 12% 28%, rgb(20, 1, 37) 0 1px, transparent 3px),
     radial-gradient(
       circle at 85% 18%,
       var(--promotion-light) 0 2px,
       transparent 4px
     ),
-    radial-gradient(circle at 83% 77%, rgb(19, 19, 19) 0 1px, transparent 3px),
+    radial-gradient(circle at 83% 77%, rgb(20, 1, 37) 0 1px, transparent 3px),
     radial-gradient(
       circle at 27% 86%,
       var(--promotion-accent) 0 1px,
@@ -3290,25 +3302,25 @@
   background: linear-gradient(
     110deg,
     #0000 40%,
-    rgba(19, 19, 19, 0.702) 50%,
+    rgba(20, 1, 37, 0.702) 50%,
     #0000 60%
   );
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .product-booking-option {
   background: rgb(13, 4, 34);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .product-camp-seats-bar {
-  background: rgba(19, 19, 19, 0.122);
+  background: rgba(20, 1, 37, 0.122);
 }
 :where(:root[data-design="2026"])[data-theme="dark"]
   .product-camp-seats.is-full {
-  border-color: rgba(255, 255, 255, 0.076);
+  border-color: rgba(196, 160, 255, 0.096);
 }
 
 /* ---- src/components/products/showcase-embed.css ---- */
 :where(:root[data-design="2026"])[data-theme="dark"] .showcase-settings {
-  border-top: 1px solid var(--border, rgba(255, 255, 255, 0.14));
+  border-top: 1px solid var(--border, rgba(196, 160, 255, 0.16));
 }
 
 /* ---- src/components/trials/trials.css ---- */
@@ -3316,11 +3328,11 @@
   color: rgb(142, 150, 164);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .trial-card {
-  background: rgb(19, 19, 19);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgb(20, 1, 37);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .trial-form fieldset {
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .trial-contact {
   background: rgb(17, 12, 26);
@@ -3337,22 +3349,22 @@
   background: rgb(22, 28, 11);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .trial-player-card {
-  background: rgb(19, 19, 19);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgb(20, 1, 37);
+  border: 1px solid rgba(196, 160, 255, 0.16);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.145);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .trial-avatar {
-  background: rgb(19, 19, 19);
-  border: 4px solid rgba(255, 255, 255, 0.14);
+  background: rgb(20, 1, 37);
+  border: 4px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .trial-card-details {
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .trial-task {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .trial-dashboard {
-  border-left: 5px solid rgba(255, 255, 255, 0.14);
+  border-left: 5px solid rgba(196, 160, 255, 0.16);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .trial-attendance-task {
   background: rgb(10, 28, 26);
@@ -3363,7 +3375,7 @@
 :where(:root[data-design="2026"])[data-theme="dark"]
   .trial-past-field
   textarea {
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(196, 160, 255, 0.22);
 }
 :where(:root[data-design="2026"])[data-theme="dark"] .trial-past-done-icon {
   color: rgb(210, 255, 148);
