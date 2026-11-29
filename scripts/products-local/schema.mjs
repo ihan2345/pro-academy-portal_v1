@@ -69,6 +69,7 @@ export function productSchemaFiles() {
       "063-auth-display-name-gaps.sql",
       "064-portal-bell-events.sql",
       "065-online-time.sql",
+      "066-theme-switch.sql",
     ].map((f) => `supabase/release/${f}`),
   ];
 }
