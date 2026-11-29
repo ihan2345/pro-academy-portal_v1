@@ -143,12 +143,26 @@ function flip(c, min, max, sat = 1) {
   return fmt(fromHsl({ h: h.h, s: h.s * sat, l }), c.a);
 }
 
+// Sekundärfarbe im Dunkel-Modus (Karten, Flächen): #1D0136 = hsl(272°, 96 %, 11 %).
+const SECONDARY = { h: 272 / 360, s: 0.96 };
+
 // Je nach Rolle der Farbe unterschiedlich umrechnen. null = unverändert lassen.
 const roles = {
   surface(c) {
     const { s, l } = toHsl(c.rgb);
-    // Helle Flächen (Weiß, Glas, Pastell-Töne) werden dunkel.
-    if (l > 0.86 || (l > 0.6 && s < 0.35)) return flip(c, 0.075, 0.26, 0.8);
+    // Helle Flächen (Weiß, Glas, Pastell-Töne) werden dunkel. Neutrale Flächen
+    // (Weiß/Grau) bekommen die Sekundärfarbe #1D0136 als Farbton, getönte
+    // Flächen (Pastell-Grün, -Rot …) behalten ihren eigenen.
+    if (l > 0.86 || (l > 0.6 && s < 0.35)) {
+      if (s < 0.2) {
+        const dl = Math.min(0.26, Math.max(0.075, 1 - l));
+        return fmt(
+          fromHsl({ h: SECONDARY.h, s: dl < 0.16 ? SECONDARY.s : 0.7, l: dl }),
+          c.a,
+        );
+      }
+      return flip(c, 0.075, 0.26, 0.8);
+    }
     return null; // dunkle Flächen und kräftige Markenfarben bleiben
   },
   ink(c) {
@@ -158,10 +172,11 @@ const roles = {
   },
   line(c) {
     const { l } = toHsl(c.rgb);
+    // Linien mit leichtem Lila-Schimmer passend zur Sekundärfarbe.
     if (l > 0.6)
-      return `rgba(255, 255, 255, ${Math.round(Math.min(0.16, 0.06 + c.a * 0.08) * 1000) / 1000})`;
+      return `rgba(196, 160, 255, ${Math.round(Math.min(0.18, 0.08 + c.a * 0.08) * 1000) / 1000})`;
     if (l < 0.3)
-      return `rgba(255, 255, 255, ${Math.round(Math.min(0.2, c.a * 1.4 + 0.02) * 1000) / 1000})`;
+      return `rgba(196, 160, 255, ${Math.round(Math.min(0.22, c.a * 1.4 + 0.04) * 1000) / 1000})`;
     return null;
   },
   shadow(c) {
