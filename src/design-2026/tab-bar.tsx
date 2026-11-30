@@ -2,6 +2,7 @@
 // Design 2026: Tab-Leiste unten auf dem Handy (wie bei iOS-Apps).
 // Zeigt nur Menüpunkte, die es schon gibt; "Mehr" öffnet das bisherige Menü.
 import Link from "next/link";
+import { NavPending } from "./nav-pending";
 import { LayoutGrid } from "lucide-react";
 import type { SpotlightItem } from "./spotlight";
 import type { NavCount } from "./nav-2026";
@@ -54,6 +55,7 @@ export function TabBar({
             </b>
           )}
           <span>{short(item.title)}</span>
+          <NavPending />
         </Link>
       ))}
       <button type="button" onClick={openMenu}>

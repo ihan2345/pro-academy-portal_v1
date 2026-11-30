@@ -73,6 +73,7 @@ import { NotificationBell } from "@/design-2026/notifications";
 import { ThemeToggleButton } from "@/design-2026/theme";
 import { GlowLayer } from "@/design-2026/ui";
 import { TabBar } from "@/design-2026/tab-bar";
+import { NavPending } from "@/design-2026/nav-pending";
 import { navGroup, designNavItems } from "@/design-2026/nav-groups";
 import { DESIGN_2026 } from "@/design-2026/flag";
 import { PailtonDock, WhatsAppFab, useNarrow } from "@/design-2026/pailton";
@@ -652,6 +653,7 @@ export function Portal({
                       </i>
                       <span>{item.title}</span>
                       <NavChip count={navCounts[item.href]} />
+                      <NavPending />
                     </>
                   ) : (
                     <>

@@ -14,6 +14,7 @@ import "@/design-2026/dark-theme.generated.css";
 import "@/design-2026/dark-theme.css";
 import { THEME_BOOT_SCRIPT } from "@/design-2026/theme";
 import { DESIGN_2026 } from "@/design-2026/flag";
+import { NavProgress } from "@/design-2026/nav-pending";
 import { Inter } from "next/font/google";
 const design2026Font = Inter({
   subsets: ["latin"],
@@ -53,6 +54,7 @@ export default function RootLayout({
       </head>
       <body>
         <ProfileListStateProvider>{children}</ProfileListStateProvider>
+        {DESIGN_2026 && <NavProgress />}
       </body>
     </html>
   );

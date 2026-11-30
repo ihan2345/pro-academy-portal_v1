@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { required } from "./config";
@@ -27,19 +28,34 @@ export async function sessionDb() {
     },
   );
 }
-export async function sessionUser() {
+/**
+ * Angemeldete Person + Rolle. Innerhalb EINES Seitenaufrufs (Server-Rendering)
+ * wird das Ergebnis gemerkt, damit Seite, Camp-Prüfung usw. die Anmeldung
+ * nicht mehrfach beim Supabase-Server nachfragen. API-Routen rufen weiterhin
+ * jedes Mal frisch ab (React-cache wirkt dort nicht).
+ */
+export const sessionUser = cache(loadSessionUser);
+async function loadSessionUser() {
   const db = await sessionDb();
+  // Anmeldung prüfen und gleichzeitig Rolle + Probetraining-Schalter holen.
+  // Rolle und Schalter werden nur verwendet, wenn die Anmeldung gültig ist;
+  // die Rolle rechnet die Datenbank selbst aus dem geprüften Login-Token.
+  const [auth, role, trialEnabled] = await Promise.all([
+    db.auth.getUser(),
+    db.rpc("current_role"),
+    trialFeatureEnabled(),
+  ]);
   const {
     data: { user },
     error,
-  } = await db.auth.getUser();
+  } = auth;
   if (error || !user) return null;
   const { data: profile } = await db
     .from("profiles")
     .select("role,full_name")
     .eq("id", user.id)
     .single();
-  const { data: effectiveRole } = await db.rpc("current_role");
+  const effectiveRole = role.data;
   if (effectiveRole === "viewer") {
     // Lese-Rolle (Release 061): eigene DB-Rechte hat sie keine. Gelesen wird
     // serverseitig schreibgeschützt; Antworten werden vor dem Browser gekürzt.
@@ -52,7 +68,7 @@ export async function sessionUser() {
     const viewer: Viewer = { clearNames: !!access.data.clear_names };
     enterViewer(viewer);
     return {
-      trialEnabled: await trialFeatureEnabled(),
+      trialEnabled,
       customerStatus: "none" as const,
       db: readOnlyDb(serviceDb(), db.auth, viewer.clearNames),
       user,
@@ -75,7 +91,7 @@ export async function sessionUser() {
     customerStatus = result.data;
   }
   return {
-    trialEnabled: await trialFeatureEnabled(),
+    trialEnabled,
     customerStatus,
     db,
     user,
