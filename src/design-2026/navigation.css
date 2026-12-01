@@ -687,3 +687,55 @@
     }
   }
 }
+
+/* Sofort-Anzeige beim Seitenwechsel (nav-pending.tsx). Erscheint erst nach
+   kurzer Verzögerung, damit schnelle Wechsel nicht flackern. */
+.d26-nav-progress {
+  display: none;
+}
+:root[data-design="2026"] .d26-nav-progress {
+  display: block;
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 3px;
+  z-index: 10000;
+  pointer-events: none;
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: linear-gradient(90deg, #5fc400, #8eff01);
+  box-shadow: 0 0 8px rgba(142, 255, 1, 0.55);
+  transition: opacity 0.2s var(--d26-ease);
+}
+:root[data-design="2026"][data-nav-pending] .d26-nav-progress {
+  opacity: 1;
+  transition-delay: 0.12s;
+  animation: d26-nav-progress 8s cubic-bezier(0.1, 0.7, 0.2, 1) 0.12s forwards;
+}
+@keyframes d26-nav-progress {
+  from {
+    transform: scaleX(0.05);
+  }
+  to {
+    transform: scaleX(0.92);
+  }
+}
+/* Geklickter Menüpunkt pulsiert leicht, solange die Seite lädt. */
+:root[data-design="2026"] a:has(> .d26-nav-pending-on) {
+  animation: d26-nav-pulse 1s ease-in-out infinite;
+}
+@keyframes d26-nav-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-design="2026"][data-nav-pending] .d26-nav-progress {
+    animation: none;
+    transform: scaleX(0.6);
+  }
+  :root[data-design="2026"] a:has(> .d26-nav-pending-on) {
+    animation: none;
+    opacity: 0.7;
+  }
+}

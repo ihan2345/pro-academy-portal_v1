@@ -22,6 +22,7 @@ import { formatTime } from "@/lib/domain";
 import { useTrialCounts } from "@/components/trials/team";
 import { CountUp, Sheet } from "./ui";
 import { ThemeSection } from "./theme";
+import { NavPending } from "./nav-pending";
 
 export type NavTone = "new" | "live" | "neutral";
 export type NavCount = {
@@ -211,6 +212,7 @@ export function NavTodayTile({
   const share = today.length ? Math.round((done / today.length) * 100) : 0;
   return (
     <Link className="d26-nav-today" href={href} onClick={onNavigate}>
+      <NavPending />
       <small>Heute auf dem Platz</small>
       <b>
         {today.length === 0
@@ -459,6 +461,7 @@ export function MoreSheet({
                 </span>
                 <NavChip count={counts[item.href]} />
                 <b>{item.title}</b>
+                <NavPending />
               </Link>
             ))}
           </div>

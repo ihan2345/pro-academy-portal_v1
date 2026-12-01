@@ -70,6 +70,7 @@ export function productSchemaFiles() {
       "064-portal-bell-events.sql",
       "065-online-time.sql",
       "066-theme-switch.sql",
+      "067-rls-speed.sql",
     ].map((f) => `supabase/release/${f}`),
   ];
 }

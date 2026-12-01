@@ -17,7 +17,9 @@ import {
   portalHome,
 } from "../portal-access";
 export async function loadPortal(section: string): Promise<PortalData> {
+  const started = Date.now();
   const session = await sessionUser();
+  const sessionMs = Date.now() - started;
   if (!session?.role) redirect("/login");
   if (!canOpenPortalSection(session.role, section))
     redirect(portalHome(session.role));
@@ -42,6 +44,30 @@ export async function loadPortal(section: string): Promise<PortalData> {
     if (target) redirect(target);
   }
   const { db } = session;
+  // Probetraining-Profile und Mail-Status laufen gleichzeitig mit den
+  // Hauptdaten statt danach (gleiche Abfragen, nur nicht mehr nacheinander).
+  // Promise.resolve startet die Abfrage sofort (Supabase-Abfragen laufen
+  // sonst erst beim späteren await los).
+  const trialPlayersRequest =
+    session.trialEnabled && session.role !== "parent"
+      ? Promise.resolve(
+          db
+            .from("trial_players")
+            .select("id,first_name,last_name,birth_date,team"),
+        )
+      : Promise.resolve({ data: [], error: null });
+  trialPlayersRequest.catch(() => undefined);
+  // Teilnehmer-Kreise: aktiver Elternring + versendete Teilnahmemail (Release 058).
+  // Fehlt die Funktion noch oder schlägt sie fehl, bleiben die Kreise wie bisher.
+  const mailStateRequest: Promise<{ data: unknown; error: unknown }> =
+    session.role === "staff" || session.role === "admin"
+      ? Promise.resolve()
+          .then(() => db.rpc("team_participant_mail_state"))
+          .then(
+            (r) => r,
+            (error: unknown) => ({ data: [], error }),
+          )
+      : Promise.resolve({ data: [], error: null });
   const results = await Promise.all([
     db
       .from("players")
@@ -93,22 +119,21 @@ export async function loadPortal(section: string): Promise<PortalData> {
     billingCustomers,
     backfills,
   ] = results.map((r) => r.data ?? []);
-  const trialPlayers =
-    session.trialEnabled && session.role !== "parent"
-      ? await db
-          .from("trial_players")
-          .select("id,first_name,last_name,birth_date,team")
-      : { data: [], error: null };
+  const trialPlayers = await trialPlayersRequest;
   if (trialPlayers.error)
     throw new Error("Probetraining-Profile konnten nicht geladen werden");
-  // Teilnehmer-Kreise: aktiver Elternring + versendete Teilnahmemail (Release 058).
-  // Fehlt die Funktion noch oder schlägt sie fehl, bleiben die Kreise wie bisher.
-  const mailState =
-    session.role === "staff" || session.role === "admin"
-      ? await Promise.resolve()
-          .then(() => db.rpc("team_participant_mail_state"))
-          .catch((error: unknown) => ({ data: [], error }))
-      : { data: [], error: null };
+  const mailState = await mailStateRequest;
+  // Zeitmessung für Cloudflare-Logs (Workers → Logs, Suche „ladezeit“).
+  console.log(
+    JSON.stringify({
+      ladezeit: "portal",
+      section: section || "start",
+      role: session.role,
+      anmeldung_ms: sessionMs,
+      gesamt_ms: Date.now() - started,
+      trainings: events.length,
+    }),
+  );
   const activeParentPlayers = new Set<string>(),
     attendanceSent = new Set<string>();
   for (const row of (mailState.error ? [] : (mailState.data ?? [])) as {
