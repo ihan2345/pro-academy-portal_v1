@@ -6,6 +6,10 @@ type Row = ProductDisplay & { id: string; decision: Decision };
 export function ShowcaseEmbed({ token }: { token: string }) {
   const rootRef = useRef<HTMLElement>(null);
   const [rows, setRows] = useState<Row[]>([]);
+  const rowsRef = useRef<Row[]>([]);
+  useEffect(() => {
+    rowsRef.current = rows;
+  }, [rows]);
   const [message, setMessage] = useState("Angebote werden geladen …");
   useEffect(() => {
     const root = rootRef.current;
@@ -54,9 +58,42 @@ export function ShowcaseEmbed({ token }: { token: string }) {
       scheduleHeightReport();
     };
 
+    // Klicks an die einbettende Website melden, damit sie dort in der eigenen
+    // Statistik landen (das Iframe selbst kann die Website nicht auslesen).
+    // Gesendet werden nur Art des Klicks und ggf. der Produktname, nie Nutzerdaten.
+    const reportClick = (event: MouseEvent) => {
+      if (!parentOrigin || !(event.target instanceof Element)) return;
+      const target = event.target.closest("a, button");
+      if (!target || !root.contains(target)) return;
+
+      let action = "sonstiges";
+      let product: string | undefined;
+      if (target instanceof HTMLAnchorElement) {
+        const url = new URL(target.href, window.location.href);
+        const productId = url.searchParams.get("product");
+        if (productId) {
+          action = "produkt";
+          product = rowsRef.current.find((row) => row.id === productId)?.name;
+        } else if (url.pathname.startsWith("/produkte")) {
+          action = "shop";
+        }
+      } else if (target.closest(".product-showcase-thumbnails")) {
+        action = "auswahl";
+        product = target.getAttribute("aria-label") ?? undefined;
+      } else if (target.closest(".product-showcase-controls")) {
+        action = "blaettern";
+      }
+
+      window.parent.postMessage(
+        { type: "proacademy:showcase:click", action, product },
+        parentOrigin,
+      );
+    };
+
     const observer = new ResizeObserver(scheduleHeightReport);
     observer.observe(root);
     window.addEventListener("message", receiveViewport);
+    root.addEventListener("click", reportClick, true);
     // The parent may have sent its first viewport before hydration completed.
     window.parent.postMessage({ type: "proacademy:showcase:ready" }, "*");
 
@@ -64,6 +101,7 @@ export function ShowcaseEmbed({ token }: { token: string }) {
       observer.disconnect();
       window.cancelAnimationFrame(animationFrame);
       window.removeEventListener("message", receiveViewport);
+      root.removeEventListener("click", reportClick, true);
     };
   }, []);
   useEffect(() => {
