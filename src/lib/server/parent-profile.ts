@@ -707,3 +707,78 @@ export async function changeProfileChild(
   }
   return { ok: true };
 }
+
+export type ProfileDuplicate = {
+  id: string;
+  full_name: string;
+  created_at: string;
+  has_login: boolean;
+  children: string[];
+};
+/**
+ * Weitere aktive Elternprofile mit derselben E-Mail (Release 068).
+ * Nur Admins sehen die Liste, zusammenführen dürfen nur Super-Admins.
+ */
+export async function profileDuplicates(s: ProfileSession, target: string) {
+  if (s.role !== "admin" || s.viewer)
+    throw new HttpError(403, "Keine Berechtigung.");
+  const parent = await authorizeProfile(s, target);
+  const email = parent.contact_email?.trim().toLowerCase();
+  if (!email) return { can_merge: false, has_login: false, rows: [] };
+  const rows = checked(
+    await serviceDb()
+      .from("parents")
+      .select(
+        "id,full_name,contact_email,created_at,auth_user_id,parent_players(players(first_name,last_name))",
+      )
+      .ilike("contact_email", email.replace(/[\\%_]/g, "\\$&"))
+      .is("archived_at", null)
+      .neq("id", parent.id),
+  ) as any[];
+  const permission = await s.db.rpc("can_manage_features");
+  return {
+    can_merge: permission.data === true,
+    has_login: !!parent.auth_user_id,
+    rows: rows
+      .filter((r) => String(r.contact_email).trim().toLowerCase() === email)
+      .map((r): ProfileDuplicate => ({
+        id: r.id,
+        full_name: r.full_name,
+        created_at: r.created_at,
+        has_login: !!r.auth_user_id,
+        children: (r.parent_players ?? [])
+          .map((l: any) =>
+            l.players ? `${l.players.first_name} ${l.players.last_name}` : "",
+          )
+          .filter(Boolean),
+      })),
+  };
+}
+/** Führt ein Profil mit gleicher E-Mail in dieses zusammen (nur Super-Admins). */
+export async function mergeParentProfiles(
+  s: ProfileSession,
+  target: string,
+  input: unknown,
+) {
+  if (s.role !== "admin" || s.viewer)
+    throw new HttpError(403, "Keine Berechtigung.");
+  const { from } = z.object({ from: z.uuid() }).strict().parse(input);
+  const parent = await authorizeProfile(s, target);
+  const { data, error } = await s.db.rpc("merge_parent_profiles", {
+    keep_id: parent.id,
+    drop_id: from,
+  });
+  if (error) {
+    if (error.code === "42501") throw new HttpError(403, "Nur Super-Admins.");
+    if (
+      error.code === "PGRST202" ||
+      /merge_parent_profiles/.test(error.message)
+    )
+      throw new HttpError(
+        503,
+        "Zusammenführen braucht zuerst Release 068 in der Datenbank.",
+      );
+    throw new HttpError(400, error.message);
+  }
+  return data;
+}

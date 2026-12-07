@@ -71,6 +71,7 @@ export function productSchemaFiles() {
       "065-online-time.sql",
       "066-theme-switch.sql",
       "067-rls-speed.sql",
+      "068-parent-email-priority.sql",
     ].map((f) => `supabase/release/${f}`),
   ];
 }

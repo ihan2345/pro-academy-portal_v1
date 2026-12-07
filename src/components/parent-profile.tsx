@@ -21,6 +21,7 @@ import {
   X,
 } from "lucide-react";
 import { Modal, Badge } from "./portal";
+import { DuplicateProfiles } from "./duplicate-profiles";
 import { api } from "./team";
 import { MonthCalendar } from "./month-calendar";
 import {
@@ -1083,6 +1084,18 @@ export function ProfileView({
         </Link>
         {full && <span>/ Einheiten</span>}
       </nav>
+      {!full && data.role === "admin" && (
+        <DuplicateProfiles
+          parentId={data.id}
+          parentName={data.name}
+          merged={async () => {
+            try {
+              setData(await request(data.id));
+            } catch {}
+            router.refresh();
+          }}
+        />
+      )}
       {full ? (
         <>
           <div className="page-heading">

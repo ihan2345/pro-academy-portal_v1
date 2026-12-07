@@ -128,3 +128,33 @@
     padding: 10px;
   }
 }
+/* Hinweis: weiteres Elternprofil mit derselben E-Mail (Release 068). */
+.profile-duplicates {
+  margin: 0 0 16px;
+  padding: 16px 20px;
+  border: 1px solid #f0c36d;
+  background: #fff8e8;
+}
+.profile-duplicates h2 {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+.profile-duplicates p {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.profile-duplicates ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.profile-duplicates li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}

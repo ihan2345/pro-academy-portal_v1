@@ -1376,9 +1376,33 @@ function StripeImport({
                   )}
                 />
               </label>
+              {(
+                current.family_matches as
+                  { full_name: string; name_differs?: boolean }[] | undefined
+              )?.length === 1 &&
+                (current.family_matches as { name_differs?: boolean }[])[0]
+                  .name_differs && (
+                  <p>
+                    <b>Hinweis:</b> Gleiche E-Mail wie das Elternprofil „
+                    {
+                      (current.family_matches as { full_name: string }[])[0]
+                        .full_name
+                    }
+                    “, aber anderer Name in Stripe. Das Kind kommt trotzdem in
+                    dieses Profil, damit die Familie nur einen Login hat.
+                  </p>
+                )}
+              {!!current.ambiguous && (
+                <p>
+                  <b>Hinweis:</b> Mit dieser E-Mail gibt es mehrere
+                  Elternprofile. Bitte die Eltern-ID eintragen oder die Profile
+                  vorher im Elternprofil zusammenführen.
+                </p>
+              )}
               <p>
-                Gleicher Name und gleiche E-Mail verwenden dasselbe Elternkonto.
-                Weitere Stripe-Kunden-IDs werden diesem Konto hinzugefügt.
+                Gleiche E-Mail verwendet dasselbe Elternkonto, auch wenn der
+                Name in Stripe abweicht. Weitere Stripe-Kunden-IDs werden diesem
+                Konto hinzugefügt.
               </p>
               <label>
                 Name des Elternteils
