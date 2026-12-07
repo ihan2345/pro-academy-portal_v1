@@ -12,6 +12,15 @@ export function sameFamilyContact(
   );
 }
 
+/** Gleiche E-Mail = dieselbe Familie (Release 068), der Name darf abweichen. */
+export function sameFamilyEmail(
+  parent: { contact_email: string },
+  customer: { email?: string | null },
+) {
+  const email = customer.email?.trim().toLowerCase();
+  return !!email && parent.contact_email.trim().toLowerCase() === email;
+}
+
 // A caller-supplied ID is never enough to open a Stripe billing session.
 export function selectBillingCustomer(allowed: string[], requested?: string) {
   const ids = [...new Set(allowed)];

@@ -2447,6 +2447,10 @@
   small.profile-payment-failure {
   color: rgb(213, 121, 104);
 }
+:where(:root[data-design="2026"])[data-theme="dark"] .profile-duplicates {
+  background: rgb(34, 25, 4);
+  border: 1px solid rgba(196, 160, 255, 0.16);
+}
 
 /* ---- src/components/products/gift-account.css ---- */
 :where(:root[data-design="2026"])[data-theme="dark"] .gift-account-trigger {

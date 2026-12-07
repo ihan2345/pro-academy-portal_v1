@@ -23,6 +23,8 @@ import { playerArchive, trialArchiveRows } from "@/lib/server/player-archive";
 import {
   profileList,
   loadParentProfile,
+  mergeParentProfiles,
+  profileDuplicates,
   editParentProfile,
   archiveProfileChild,
   changeProfileChild,
@@ -73,6 +75,7 @@ import {
 } from "@/lib/server/stripe-preview";
 import {
   sameFamilyContact,
+  sameFamilyEmail,
   selectBillingCustomer,
   subscriptionLinkIssue,
 } from "@/lib/family-accounts";
@@ -409,6 +412,12 @@ async function handler(
         return json(await loadParentProfile(session, target));
       if (
         parts.length === 3 &&
+        parts[2] === "duplicates" &&
+        request.method === "GET"
+      )
+        return json(await profileDuplicates(session, target));
+      if (
+        parts.length === 3 &&
         parts[2] === "units" &&
         request.method === "GET"
       ) {
@@ -478,6 +487,10 @@ async function handler(
             await archiveProfileChild(session, target, input.child_id),
           );
         }
+        if (parts[2] === "merge")
+          return json(
+            await mergeParentProfiles(session, target, await request.json()),
+          );
         if (parts[2] === "finances")
           return json(await readProfileFinances(session, target));
       }
@@ -878,9 +891,11 @@ async function handler(
             .ilike("contact_email", c.email ?? "")
             .is("archived_at", null);
           if (error) throw error;
-          const matches = (parents ?? []).filter((p) =>
-            sameFamilyContact(p, c),
-          );
+          // E-Mail hat Vorrang (Release 068): gleiche E-Mail = dasselbe
+          // Elternprofil, auch wenn der Name in Stripe abweicht.
+          const matches = (parents ?? [])
+            .filter((p) => sameFamilyEmail(p, c))
+            .map((p) => ({ ...p, name_differs: !sameFamilyContact(p, c) }));
           const campBookings = campEnabled()
             ? await serviceDb()
                 .from("camp_bookings")
