@@ -1316,6 +1316,14 @@
   time {
   color: rgb(179, 255, 117);
 }
+:root[data-design="2026"]:where([data-theme="dark"]) .d26-review-card {
+  background: rgb(20, 1, 37);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.223);
+}
+:root[data-design="2026"]:where([data-theme="dark"]) .d26-review-qr {
+  background: rgb(20, 1, 37);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.317);
+}
 
 /* ---- src/design-2026/sheets.css ---- */
 :root[data-design="2026"]:where([data-theme="dark"])

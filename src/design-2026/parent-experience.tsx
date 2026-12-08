@@ -4,6 +4,7 @@
 // (Kind wählen, Zeitraum wählen, Termindetails öffnen, Berichte als PDF).
 // Neu sind nur Darstellung, Sortierung, Filter und Suche im Browser.
 import { useEffect, useMemo, useState } from "react";
+import { GoogleReviewPrompt } from "./google-review";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -1780,7 +1781,10 @@ export function ParentExperience(props: ParentExperienceProps) {
       ) : props.section === "stempelkarte" || props.section === "berichte" ? (
         <Progress {...props} />
       ) : (
-        <Today {...props} />
+        <>
+          <Today {...props} />
+          <GoogleReviewPrompt data={props.data} />
+        </>
       )}
     </div>
   );

@@ -81,3 +81,8 @@
   background: var(--d26-card);
   color: var(--d26-ink);
 }
+
+/* QR-Code der Google-Bewertung bleibt schwarz auf weiß, sonst scannt er nicht. */
+:root[data-design="2026"][data-theme="dark"] .d26-review-qr {
+  background: #fff;
+}
