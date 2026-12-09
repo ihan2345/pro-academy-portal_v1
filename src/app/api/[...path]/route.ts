@@ -19,7 +19,11 @@ import {
   resolveSubscriptionReview,
 } from "@/lib/server/subscription-reviews";
 import { playerProfileList } from "@/lib/server/player-profiles";
-import { playerArchive, trialArchiveRows } from "@/lib/server/player-archive";
+import {
+  playerArchive,
+  subscriptionTimeline,
+  trialArchiveRows,
+} from "@/lib/server/player-archive";
 import {
   profileList,
   loadParentProfile,
@@ -357,6 +361,8 @@ async function handler(
       return json(await playerArchive(session));
     if (path === "player-archive/trials" && request.method === "GET")
       return json({ rows: await trialArchiveRows(session) });
+    if (path === "player-archive/subscriptions" && request.method === "GET")
+      return json({ rows: await subscriptionTimeline(session) });
     if (path === "player-profiles" && request.method === "GET") {
       return json(
         await playerProfileList(session, {

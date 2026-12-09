@@ -1606,6 +1606,8 @@
     --nw-trial: linear-gradient(180deg, #7af5ea, #12b8b0);
     --nw-camp: linear-gradient(180deg, #ff7a7e, #e0263f);
     --nw-inactive: linear-gradient(180deg, #e4e6ea, #b8bdc6);
+    --nw-ended: linear-gradient(180deg, #ff9f0a, #ffc46b);
+    --nw-line: #1d1d1f;
     /* Statusfarben wie im Archiv „Alle Spieler“. */
     --arc-abo-black: linear-gradient(145deg, #303238, #090a0d 70%);
     --arc-abo-purple: linear-gradient(145deg, #7041b7, #321359 75%);
@@ -1758,29 +1760,94 @@
   & .d26-newest-legend .is-inactive i {
     background: var(--nw-inactive);
   }
-  & .d26-newest-bars {
+  & .d26-newest-legend .is-ended i {
+    background: var(--nw-ended);
+  }
+  & .d26-newest-legend .is-line i {
+    width: 14px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--nw-line);
+  }
+  /* Diagramm: Nulllinie mittig, oben neue Spieler, unten Kündigungen.
+     Die Tag-Beschriftung steht in einer eigenen Zeile, damit alle Balken
+     auf derselben Grundlinie stehen. */
+  & .d26-newest-chart {
     flex: 1 0 auto;
-    margin-top: 0;
-    min-height: 150px;
-    padding-top: 18px;
-    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
     gap: 6px;
   }
-  & .d26-newest.is-span-30 .d26-newest-bars {
+  & .d26-newest-plot {
+    position: relative;
+    flex: 1 0 auto;
+    min-height: 190px;
+    padding: 18px 0;
+    box-sizing: border-box;
+    display: flex;
+  }
+  & .d26-newest-plot::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    border-top: 1px solid rgba(60, 60, 67, 0.22);
+  }
+  & .d26-newest-bars,
+  & .d26-newest-ticks {
+    display: grid;
+    grid-template-columns: repeat(var(--nw-cols), minmax(0, 1fr));
+    gap: 6px;
+  }
+  & .d26-newest-bars {
+    flex: 1;
+  }
+  & .d26-newest.is-span-30 :is(.d26-newest-bars, .d26-newest-ticks) {
     gap: 3px;
   }
   & .d26-newest-bars > button {
-    gap: 6px;
     min-width: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    background: transparent;
+    font: inherit;
+    color: inherit;
+  }
+  & .d26-newest-bars > button:not(:disabled) {
+    cursor: pointer;
+  }
+  & .d26-newest-up,
+  & .d26-newest-down {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  & .d26-newest-up {
+    justify-content: flex-end;
+  }
+  & .d26-newest-down {
+    justify-content: flex-start;
   }
   & .d26-newest-bars i {
     position: relative;
     display: flex;
     flex-direction: column-reverse;
+    width: 100%;
     min-height: 4px;
-    border-radius: 7px;
+    border-radius: 7px 7px 0 0;
     overflow: visible;
     background: rgba(139, 83, 254, 0.08);
+    transform-origin: bottom;
+    animation: d26-rise-bar 0.9s var(--d26-ease) backwards;
+  }
+  & .d26-newest-bars i.is-ended {
+    border-radius: 0 0 7px 7px;
+    background: var(--nw-ended);
+    transform-origin: top;
   }
   & .d26-newest-bars i > span {
     flex-basis: 0;
@@ -1788,10 +1855,6 @@
   }
   & .d26-newest-bars i > span:last-of-type {
     border-radius: 7px 7px 0 0;
-  }
-  & .d26-newest-bars i > span:first-child {
-    border-bottom-left-radius: 7px;
-    border-bottom-right-radius: 7px;
   }
   & .d26-newest-bars i > span + span {
     box-shadow: 0 -1px 0 #fff inset;
@@ -1809,25 +1872,82 @@
     background: var(--nw-inactive);
   }
   & .d26-newest-bars > button:not(:disabled):hover i {
-    background: rgba(139, 83, 254, 0.08);
     filter: brightness(1.08) saturate(1.1);
   }
-  & .d26-newest-bars .is-today i {
+  & .d26-newest-bars .is-today .d26-newest-up i {
     box-shadow:
       0 0 0 2px #fff,
       0 0 0 3.5px rgba(139, 83, 254, 0.55);
   }
   & .d26-newest-bars em {
+    position: absolute;
     top: -18px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-style: normal;
     font-size: 11px;
+    font-weight: 700;
   }
-  & .d26-newest-bars small {
+  & .d26-newest-bars i.is-ended em {
+    top: auto;
+    bottom: -17px;
+    color: #c76a00;
+  }
+  & .d26-newest-line {
+    position: absolute;
+    inset: 18px 0;
     width: 100%;
+    height: calc(100% - 36px);
+    overflow: visible;
+    pointer-events: none;
+  }
+  & .d26-newest-line polyline {
+    fill: none;
+    stroke: var(--nw-line);
+    stroke-width: 2.25;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff);
+    stroke-dasharray: 3000;
+    animation: d26-draw-line 1.2s var(--d26-ease) backwards;
+  }
+  & .d26-newest-line-end {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    margin: 18px 0 0 -4.5px;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    background: var(--nw-line);
+    box-shadow: 0 0 0 2.5px #fff;
+    pointer-events: none;
+  }
+  /* Wert steht unter dem Linienende (am rechten Rand nach links verschoben),
+     damit er die Zahl über dem Balken nicht verdeckt. */
+  & .d26-newest-line-end b {
+    position: absolute;
+    right: -4px;
+    top: 13px;
+    z-index: 1;
+    padding: 2px 7px;
+    border-radius: 99px;
+    background: var(--nw-line);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+  & .d26-newest-ticks small {
+    min-width: 0;
     text-align: center;
     white-space: nowrap;
     overflow: visible;
     font-size: 10.5px;
     line-height: 1;
+    font-weight: 600;
+    color: var(--d26-muted);
   }
   & .d26-newest-recent {
     margin-top: auto;
@@ -2048,16 +2168,21 @@
     & .d26-newest-total b {
       font-size: 42px;
     }
-    & .d26-newest-bars {
-      min-height: 120px;
+    & .d26-newest-plot {
+      min-height: 170px;
+    }
+    & :is(.d26-newest-bars, .d26-newest-ticks) {
       gap: 3px;
     }
-    & .d26-newest.is-span-30 .d26-newest-bars {
+    & .d26-newest.is-span-30 :is(.d26-newest-bars, .d26-newest-ticks) {
       gap: 1px;
     }
     & .d26-newest-bars i,
     & .d26-newest-bars i > span:last-of-type {
       border-radius: 4px 4px 0 0;
+    }
+    & .d26-newest-bars i.is-ended {
+      border-radius: 0 0 4px 4px;
     }
   }
 }
@@ -2215,5 +2340,11 @@
   }
   & .d26-camp-chips .d26-chip.is-archived:not(.is-active) {
     opacity: 0.6;
+  }
+}
+
+@keyframes d26-draw-line {
+  from {
+    stroke-dashoffset: 3000;
   }
 }

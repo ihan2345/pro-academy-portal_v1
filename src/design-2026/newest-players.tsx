@@ -7,6 +7,9 @@
 // trial_player_id verknüpft). Der Schalter „Alle / Abonnenten“ zeigt nur Kinder
 // mit laufendem Abo. Balken sind nach Status gestapelt, Klick auf einen Balken
 // öffnet die Kinder dieses Zeitfensters mit den Statusfarben des Archivs.
+// Unter der Nulllinie (mittig) stehen Kündigungen: Kinder, deren Abo in
+// diesem Zeitfenster geendet hat. Die Linie zeigt, wie viele Kinder zum Ende
+// des Zeitfensters ein Abo hatten (eigene Skala, Wert rechts am Linienende).
 import { useState } from "react";
 import { ArrowRight, ChevronRight, UserPlus } from "lucide-react";
 import Link from "next/link";
@@ -15,6 +18,7 @@ import { PlayerArchive, archiveTone } from "./player-archive";
 import { json, useEverything } from "./people-heads";
 import { formatDate } from "@/lib/domain";
 import type {
+  AboSpan,
   ArchivePage,
   ArchivePlayer,
   ArchiveStatus,
@@ -29,6 +33,10 @@ type Bucket = {
   rows: ArchivePlayer[];
   label: string;
   tick: string;
+  /** Kinder, deren Abo in diesem Zeitfenster geendet hat. */
+  ended: string[];
+  /** Kinder mit Abo am Ende des Zeitfensters (null = Zukunft). */
+  subscribers: number | null;
 };
 
 // Stapelreihenfolge von unten nach oben.
@@ -47,12 +55,45 @@ const longDay = (d: Date) =>
     day: "numeric",
     month: "long",
   });
+const ends = (n: number) => `${n} ${n === 1 ? "Kündigung" : "Kündigungen"}`;
 const people = (n: number, audience: Audience = "all") =>
   audience === "abo"
     ? `${n} ${n === 1 ? "neuer Abonnent" : "neue Abonnenten"}`
     : `${n} ${n === 1 ? "neuer Spieler" : "neue Spieler"}`;
 
-function buckets(rows: ArchivePlayer[], span: Span): Bucket[] {
+type Window = Omit<Bucket, "ended" | "subscribers">;
+
+function withSubscriptions(list: Window[], spans: AboSpan[]): Bucket[] {
+  const now = Date.now();
+  const parsed = spans.map((s) => ({
+    player: s.player,
+    start: Date.parse(s.start),
+    end: s.end ? Date.parse(s.end) : Infinity,
+  }));
+  return list.map((b) => {
+    const at = Math.min(b.end, now);
+    return {
+      ...b,
+      ended: [
+        ...new Set(
+          parsed
+            .filter((s) => s.end >= b.start && s.end < b.end && s.end <= now)
+            .map((s) => s.player),
+        ),
+      ],
+      subscribers:
+        b.start > now
+          ? null
+          : new Set(
+              parsed
+                .filter((s) => s.start <= at && s.end > at)
+                .map((s) => s.player),
+            ).size,
+    };
+  });
+}
+
+function buckets(rows: ArchivePlayer[], span: Span): Window[] {
   const today = dayStart(new Date());
   const created = rows
     .filter((r) => r.created)
@@ -100,7 +141,7 @@ function buckets(rows: ArchivePlayer[], span: Span): Bucket[] {
   });
 }
 
-const newestFirst = (list: Bucket[]) =>
+const newestFirst = (list: Window[]) =>
   list
     .flatMap((b) => b.rows)
     .sort((a, b) => Date.parse(b.created) - Date.parse(a.created));
@@ -149,14 +190,41 @@ export function NewestPlayersTile({ base = "/admin" }: { base?: string }) {
       .then((r) => (r as { rows: ArchivePlayer[] }).rows ?? [])
       .catch(() => []),
   );
+  // Abo-Zeiträume je Kind (Kündigungen + Abonnenten-Linie). Fehlt der
+  // Endpunkt, zeigt die Kachel nur die Balken wie bisher.
+  const timeline = useEverything<AboSpan>("archive:subscriptions", (signal) =>
+    json("/api/player-archive/subscriptions", signal)
+      .then((r) => (r as { rows: AboSpan[] }).rows ?? [])
+      .catch(() => []),
+  );
   const loaded = !!archive.rows;
+  const byId = new Map((archive.rows ?? []).map((r) => [r.id, r]));
   const everyone = [...(archive.rows ?? []), ...(trials.rows ?? [])];
   const pool =
     audience === "abo" ? everyone.filter((r) => r.status === "abo") : everyone;
-  const list = buckets(pool, span);
+  const list = withSubscriptions(buckets(pool, span), timeline.rows ?? []);
   const all = newestFirst(list);
   const total = all.length;
-  const max = Math.max(1, ...list.map((b) => b.rows.length));
+  const hasLine = (timeline.rows?.length ?? 0) > 0;
+  const endedTotal = list.reduce((n, b) => n + b.ended.length, 0);
+  // Gleiche Skala oben und unten, die Nulllinie liegt genau in der Mitte.
+  const max = Math.max(
+    1,
+    ...list.map((b) => Math.max(b.rows.length, b.ended.length)),
+  );
+  // Abonnenten-Linie: eigene Skala zwischen kleinstem und größtem Wert.
+  const points = list
+    .map((b, i) => ({ i, v: b.subscribers }))
+    .filter((p): p is { i: number; v: number } => p.v !== null);
+  const lo = Math.min(...points.map((p) => p.v)),
+    hi = Math.max(...points.map((p) => p.v));
+  // Etwas Luft unter dem kleinsten Wert, damit kleine Schwankungen nicht
+  // übertrieben wirken; die Linie bleibt zwischen 8 und 72 % der Höhe.
+  const floor = lo - Math.max(2, (hi - lo) * 0.6);
+  const yOf = (v: number) =>
+    hi === lo ? 30 : 8 + ((hi - v) / (hi - floor)) * 64;
+  const xOf = (i: number) => ((i + 0.5) / list.length) * 100;
+  const last = points.at(-1);
   const now = Date.now();
   const spanLabel =
     span === "today"
@@ -170,10 +238,34 @@ export function NewestPlayersTile({ base = "/admin" }: { base?: string }) {
   })).filter((s) => s.count > 0);
   const openList = (title: string, rows: ArchivePlayer[]) =>
     setOpen({ title, eyebrow: people(rows.length, audience), rows });
-  const openBucket = (b: Bucket) =>
-    span === "today"
-      ? openList(longDay(new Date(b.start)), all)
-      : openList(b.label, b.rows);
+  const endedRows = (b: Bucket) =>
+    b.ended.map((id) => byId.get(id)).filter((r): r is ArchivePlayer => !!r);
+  const openBucket = (b: Bucket) => {
+    if (span === "today") {
+      const gone = list.flatMap(endedRows);
+      return setOpen({
+        title: longDay(new Date(b.start)),
+        eyebrow: [
+          people(all.length, audience),
+          gone.length && ends(gone.length),
+        ]
+          .filter(Boolean)
+          .join(" · "),
+        rows: [...all, ...gone],
+      });
+    }
+    const gone = endedRows(b);
+    setOpen({
+      title: b.label,
+      eyebrow: [
+        b.rows.length || !b.ended.length ? people(b.rows.length, audience) : "",
+        b.ended.length ? ends(b.ended.length) : "",
+      ]
+        .filter(Boolean)
+        .join(" · "),
+      rows: [...b.rows, ...gone],
+    });
+  };
   return (
     <section
       className={`d26-card d26-span-2 d26-newest is-span-${span} is-${audience}`}
@@ -244,9 +336,9 @@ export function NewestPlayersTile({ base = "/admin" }: { base?: string }) {
         </div>
       </div>
 
-      {audience === "all" && (
-        <ul className="d26-newest-legend" aria-label="Aufteilung nach Status">
-          {split.length ? (
+      <ul className="d26-newest-legend" aria-label="Aufteilung nach Status">
+        {audience === "all" &&
+          (split.length ? (
             split.map((s) => (
               <li key={s.status} className={`is-${s.status}`}>
                 <i aria-hidden="true" />
@@ -255,49 +347,110 @@ export function NewestPlayersTile({ base = "/admin" }: { base?: string }) {
             ))
           ) : (
             <li className="is-empty">Noch niemand in diesem Zeitraum</li>
-          )}
-        </ul>
-      )}
+          ))}
+        {hasLine && (
+          <li className="is-ended">
+            <i aria-hidden="true" />
+            Gekündigt <b>{endedTotal}</b>
+          </li>
+        )}
+        {hasLine && last && (
+          <li className="is-line">
+            <i aria-hidden="true" />
+            Abonnenten <b>{last.v}</b>
+          </li>
+        )}
+      </ul>
 
       <div
-        className="d26-bars d26-newest-bars"
-        style={{
-          gridTemplateColumns: `repeat(${list.length}, minmax(0, 1fr))`,
-        }}
+        className={`d26-newest-chart ${hasLine ? "has-line" : ""}`}
         key={`${span}-${audience}`}
+        style={{ ["--nw-cols" as string]: list.length }}
       >
-        {list.map((b) => {
-          const n = b.rows.length;
-          const current = now >= b.start && now < b.end;
-          return (
-            <button
-              type="button"
-              key={b.key}
-              disabled={!n}
-              data-tip={`${b.label}: ${people(n, audience)}`}
-              aria-label={`${b.label}: ${people(n, audience)}`}
-              className={`${current ? "is-today" : ""} ${n ? "has-value" : ""}`}
-              onClick={() => openBucket(b)}
+        <div className="d26-newest-plot">
+          <div className="d26-newest-bars">
+            {list.map((b) => {
+              const n = b.rows.length,
+                c = b.ended.length;
+              const current = now >= b.start && now < b.end;
+              const tip = [
+                `${b.label}: ${people(n, audience)}`,
+                c ? ends(c) : "",
+                b.subscribers !== null && hasLine
+                  ? `${b.subscribers} Abonnenten`
+                  : "",
+              ]
+                .filter(Boolean)
+                .join(" · ");
+              return (
+                <button
+                  type="button"
+                  key={b.key}
+                  disabled={!n && !c}
+                  data-tip={tip}
+                  aria-label={tip}
+                  className={`${current ? "is-today" : ""} ${n ? "has-value" : ""}`}
+                  onClick={() => openBucket(b)}
+                >
+                  <span className="d26-newest-up">
+                    <i style={{ height: `${(n / max) * 100}%` }}>
+                      {STACK.map((s) => {
+                        const part = b.rows.filter(
+                          (r) => r.status === s.status,
+                        ).length;
+                        return part ? (
+                          <span
+                            key={s.status}
+                            className={`is-${s.status}`}
+                            style={{ flexGrow: part }}
+                          />
+                        ) : null;
+                      })}
+                      {n > 0 && span !== "30" && <em>{n}</em>}
+                    </i>
+                  </span>
+                  <span className="d26-newest-down">
+                    {c > 0 && (
+                      <i
+                        className="is-ended"
+                        style={{ height: `${(c / max) * 100}%` }}
+                      >
+                        {span !== "30" && <em>−{c}</em>}
+                      </i>
+                    )}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          {hasLine && points.length > 1 && (
+            <svg
+              className="d26-newest-line"
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+              aria-hidden="true"
             >
-              <i style={{ height: `${(n / max) * 100}%` }}>
-                {STACK.map((s) => {
-                  const part = b.rows.filter(
-                    (r) => r.status === s.status,
-                  ).length;
-                  return part ? (
-                    <span
-                      key={s.status}
-                      className={`is-${s.status}`}
-                      style={{ flexGrow: part }}
-                    />
-                  ) : null;
-                })}
-                {n > 0 && span !== "30" && <em>{n}</em>}
-              </i>
-              <small>{b.tick || " "}</small>
-            </button>
-          );
-        })}
+              <polyline
+                points={points.map((p) => `${xOf(p.i)},${yOf(p.v)}`).join(" ")}
+                vectorEffect="non-scaling-stroke"
+              />
+            </svg>
+          )}
+          {hasLine && last && (
+            <span
+              className="d26-newest-line-end"
+              style={{ left: `${xOf(last.i)}%`, top: `${yOf(last.v)}%` }}
+              aria-hidden="true"
+            >
+              <b>{last.v}</b>
+            </span>
+          )}
+        </div>
+        <div className="d26-newest-ticks" aria-hidden="true">
+          {list.map((b) => (
+            <small key={b.key}>{b.tick}</small>
+          ))}
+        </div>
       </div>
 
       <div className="d26-newest-recent">

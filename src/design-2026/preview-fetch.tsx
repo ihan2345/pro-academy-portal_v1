@@ -16,6 +16,7 @@ import {
   previewPlayerProfiles,
   previewPlayerArchive,
   previewTrialArchive,
+  previewSubscriptionTimeline,
   previewProducts,
   previewTrials,
   previewTrialPastEvents,
@@ -93,6 +94,8 @@ if (
       return Response.json(previewPlayerArchive());
     if (path === "/api/player-archive/trials")
       return Response.json(previewTrialArchive());
+    if (path === "/api/player-archive/subscriptions")
+      return Response.json(previewSubscriptionTimeline());
     if (path === "/api/player-profiles")
       return Response.json(previewPlayerProfiles());
     if (path === "/api/parent-profiles/list")

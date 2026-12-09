@@ -9,6 +9,7 @@ import { calendarDate } from "../calendar";
 import { campEnabled, campPaymentMode } from "../camps/runtime";
 import {
   archiveStatus,
+  type AboSpan,
   type ArchivePage,
   type ArchivePlayer,
 } from "../player-archive";
@@ -218,4 +219,68 @@ export async function trialArchiveRows(
         trialOnly: true,
       };
     });
+}
+
+/**
+ * Abo-Zeiträume je Kind aus den Stripe-Abos: Beginn = Abo-Start in Stripe
+ * (sonst Anlage im Portal), Ende = ended_at (sonst bei beendetem Abo die
+ * letzte Änderung). Nie bezahlte Abos (incomplete*) zählen nicht.
+ * Grundlage für „Gekündigt“ (Abo-Ende) und die Abonnenten-Linie.
+ */
+export async function subscriptionTimeline(
+  session: ProfileSession,
+): Promise<AboSpan[]> {
+  assertRole(session.role, "team");
+  const db = serviceDb();
+  const [subs, links] = await Promise.all([
+    readAll(
+      db,
+      "subscriptions",
+      "id,status,created_at,updated_at,started:stripe_data->>subscription_created_at,ended:stripe_data->>ended_at",
+    ),
+    readAll(db, "subscription_players", "id,player_id,subscription_id"),
+  ]);
+  const ENDED = new Set(["canceled", "incomplete_expired"]);
+  const span = new Map<string, { start: number; end: number }>();
+  for (const s of subs) {
+    if (String(s.status).startsWith("incomplete")) continue;
+    const start = Date.parse(s.started ?? s.created_at);
+    const end = s.ended
+      ? Date.parse(s.ended)
+      : ENDED.has(s.status)
+        ? Date.parse(s.updated_at)
+        : Infinity;
+    if (Number.isFinite(start) && end > start)
+      span.set(s.id as string, { start, end });
+  }
+  const byPlayer = new Map<string, { start: number; end: number }[]>();
+  for (const l of links) {
+    const s = span.get(l.subscription_id);
+    if (!s || !l.player_id) continue;
+    byPlayer.set(l.player_id, [...(byPlayer.get(l.player_id) ?? []), s]);
+  }
+  const out: AboSpan[] = [];
+  byPlayer.forEach((list, player) => {
+    list.sort((a, b) => a.start - b.start);
+    let cur: { start: number; end: number } | null = null;
+    const flush = () =>
+      cur &&
+      out.push({
+        id: `${player}:${cur.start}`,
+        player,
+        start: new Date(cur.start).toISOString(),
+        end: Number.isFinite(cur.end) ? new Date(cur.end).toISOString() : null,
+      });
+    for (const s of list) {
+      // Lücke unter einem Tag (Abo-Wechsel) gilt nicht als Kündigung.
+      if (cur && s.start <= cur.end + 86400000)
+        cur.end = Math.max(cur.end, s.end);
+      else {
+        flush();
+        cur = { ...s };
+      }
+    }
+    flush();
+  });
+  return out;
 }

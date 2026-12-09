@@ -1081,3 +1081,39 @@ export function previewInvitationWave() {
     accepted: 0,
   };
 }
+
+/** Abo-Zeiträume je Kind für Kündigungen + Abonnenten-Linie („Neueste Spieler“). */
+export function previewSubscriptionTimeline() {
+  const archive = previewPlayerArchive().rows;
+  const rows: { player: string; start: string; end: string | null }[] = archive
+    .filter((r) => r.status === "abo")
+    .map((r) => ({
+      player: r.id,
+      start:
+        Date.parse(r.created) > Date.now() - 40 * 86400000
+          ? r.created
+          : (r.since ?? iso(-200)),
+      end: null,
+    }));
+  // Zwei frühere Abonnenten aus dem Archiv haben in den letzten Wochen gekündigt.
+  rows.push(
+    { player: "a-7", start: iso(-400), end: iso(-4, 9) },
+    { player: "a-8", start: iso(-160), end: iso(-12, 9) },
+  );
+  // Weitere Testfamilien, damit die Linie einen echten Verlauf hat.
+  for (let i = 0; i < 46; i++) {
+    const started =
+      i < 34
+        ? -60 - i * 9
+        : -[29, 26, 21, 17, 13, 10, 8, 6, 3, 2, 1, 0][i - 34];
+    const ended = [3, 9, 14].includes(i)
+      ? -[6, 18, 23][[3, 9, 14].indexOf(i)]
+      : null;
+    rows.push({
+      player: `z-${i + 1}`,
+      start: iso(started, 10 + (i % 8)),
+      end: ended === null ? null : iso(ended, 11 + (i % 6)),
+    });
+  }
+  return { rows: rows.map((r) => ({ id: `${r.player}:${r.start}`, ...r })) };
+}
