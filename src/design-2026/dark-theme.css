@@ -81,3 +81,14 @@
   background: var(--d26-card);
   color: var(--d26-ink);
 }
+
+/* Neueste Spieler: Abonnenten-Linie hell und gut sichtbar, Wert-Pille dunkel. */
+:root[data-design="2026"][data-theme="dark"] .d26-newest {
+  --nw-line: #efe6ff;
+}
+:root[data-design="2026"][data-theme="dark"] .d26-newest-line polyline {
+  filter: drop-shadow(0 0 1.5px #0b0016) drop-shadow(0 0 1.5px #0b0016);
+}
+:root[data-design="2026"][data-theme="dark"] .d26-newest-line-end b {
+  color: #1d0136;
+}

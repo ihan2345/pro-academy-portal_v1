@@ -79,6 +79,7 @@ import { DESIGN_2026 } from "@/design-2026/flag";
 import { PailtonDock, WhatsAppFab, useNarrow } from "@/design-2026/pailton";
 import { ParentExperience } from "@/design-2026/parent-experience";
 import { AdminHome } from "@/design-2026/admin-home";
+import type { AdminPreload } from "@/design-2026/admin-preload";
 import { AccountExperience, StaffAccount } from "@/design-2026/account";
 import { PageHead } from "@/design-2026/page-head";
 import { spotlightExtra } from "@/design-2026/spotlight-extra";
@@ -125,10 +126,13 @@ export function Portal({
   initial,
   section,
   children,
+  preload,
 }: {
   initial: PortalData;
   section: string;
   children?: React.ReactNode;
+  /** Nur Zentrale: Kachel-Daten, die der Server schon beim Aufruf lädt. */
+  preload?: AdminPreload;
 }) {
   const [data, setData] = useState(initial),
     [selected, setSelected] = useState(initial.players[0]?.id ?? ""),
@@ -877,7 +881,7 @@ export function Portal({
               notify={setToast}
             />
           ) : admin && DESIGN_2026 && section === "admin" ? (
-            <AdminHome data={data} />
+            <AdminHome data={data} preload={preload} />
           ) : admin ? (
             <AdminView data={data} section={section} notify={setToast} />
           ) : DESIGN_2026 &&

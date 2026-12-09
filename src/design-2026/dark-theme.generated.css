@@ -1276,6 +1276,7 @@
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-newest {
   --nw-trial: linear-gradient(180deg, #7af5ea, rgb(78, 238, 230));
   --nw-inactive: linear-gradient(180deg, rgb(26, 1, 47), rgb(67, 19, 109));
+  --nw-line: rgba(196, 160, 255, 0.22);
   --arc-abo-purple: linear-gradient(
     145deg,
     rgb(149, 112, 204),
@@ -1293,6 +1294,9 @@
   background: rgb(20, 1, 37);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.361);
 }
+:root[data-design="2026"]:where([data-theme="dark"]) .d26-newest-plot:before {
+  border-top: 1px solid rgba(196, 160, 255, 0.22);
+}
 :root[data-design="2026"]:where([data-theme="dark"])
   .d26-newest-bars
   i
@@ -1303,10 +1307,20 @@
 :root[data-design="2026"]:where([data-theme="dark"])
   .d26-newest-bars
   .is-today
+  .d26-newest-up
   i {
   box-shadow:
     0 0 0 2px rgba(255, 255, 255, 0.08),
     0 0 0 3.5px #8b53fe8c;
+}
+:root[data-design="2026"]:where([data-theme="dark"])
+  .d26-newest-bars
+  i.is-ended
+  em {
+  color: rgb(255, 164, 61);
+}
+:root[data-design="2026"]:where([data-theme="dark"]) .d26-newest-line-end {
+  box-shadow: 0 0 0 2.5px rgba(255, 255, 255, 0.08);
 }
 :root[data-design="2026"]:where([data-theme="dark"]) .d26-newest-recent {
   border-top: 1px solid rgba(196, 160, 255, 0.183);

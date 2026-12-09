@@ -63,3 +63,15 @@ export const TRIAL_LABELS: Record<string, string> = {
   attended: "Teilgenommen",
   closed: "Abgeschlossen",
 };
+
+/**
+ * Abo-Zeitraum eines Kindes (für Kündigungen und Abonnenten-Verlauf in der
+ * Kachel „Neueste Spieler“). Überlappende Abos eines Kindes sind schon zu
+ * einem Zeitraum zusammengefasst; end null heißt: läuft noch.
+ */
+export interface AboSpan {
+  id: string;
+  player: string;
+  start: string;
+  end: string | null;
+}
