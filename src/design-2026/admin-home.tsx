@@ -2,7 +2,7 @@
 // Design 2026: neue Admin-Startseite ("Zentrale").
 // Liest nur die Portaldaten, die die Admin-Übersicht schon bekommt, und bindet
 // den bestehenden Stripe-/Abo-Posteingang unverändert ein.
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -33,12 +33,22 @@ import { json, useEverything } from "./people-heads";
 import type { ArchivePage, ArchivePlayer } from "@/lib/player-archive";
 import { playerKinds } from "@/lib/player-kinds";
 import { TeamKindSwitch, useTeamKind } from "./team-kind-switch";
+import { seedAdminPreload, type AdminPreload } from "./admin-preload";
 
 function dayStart(d: Date) {
   return new Date(d.getFullYear(), d.getMonth(), d.getDate());
 }
 
-export function AdminHome({ data }: { data: PortalData }) {
+export function AdminHome({
+  data,
+  preload,
+}: {
+  data: PortalData;
+  preload?: AdminPreload;
+}) {
+  // Vor dem ersten Laden der Kacheln (die erst nach dem Einhängen erscheinen):
+  // Server-Daten in den Zwischenspeicher.
+  useEffect(() => seedAdminPreload(preload), [preload]);
   const mounted = useMounted();
   if (!mounted) return <div className="d26-experience" aria-busy="true" />;
   return <AdminHomeView data={data} />;

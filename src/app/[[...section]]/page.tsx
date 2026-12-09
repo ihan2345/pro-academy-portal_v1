@@ -20,7 +20,31 @@ import { notFound } from "next/navigation";
 import { loadPortal } from "@/lib/server/data";
 import { maskForViewer } from "@/lib/server/viewer";
 import { Portal } from "@/components/portal";
+import {
+  playerArchive,
+  subscriptionTimeline,
+  trialArchiveRows,
+} from "@/lib/server/player-archive";
+import type { AdminPreload } from "@/design-2026/admin-preload";
 export const dynamic = "force-dynamic";
+
+/**
+ * Zentrale: Daten der Kachel „Neueste Spieler“ sofort mit der Seite. Die
+ * Abfragen starten hier, die Seite wartet aber nicht darauf: die Ergebnisse
+ * kommen im selben Antwort-Strom nach. Scheitert etwas, lädt der Browser
+ * den Teil wie bisher selbst (null).
+ */
+async function adminPreload(): Promise<AdminPreload | undefined> {
+  const session = await profileSession().catch(() => null);
+  if (!session || session.role !== "admin") return undefined;
+  const masked = <T,>(p: Promise<T>) =>
+    p.then((v) => maskForViewer(session.viewer, v)).catch(() => null);
+  return {
+    archive: masked(playerArchive(session).then((r) => r.rows)),
+    trials: masked(trialArchiveRows(session)),
+    subscriptions: masked(subscriptionTimeline(session)),
+  };
+}
 const routes = [
   "",
   "termine",
@@ -165,5 +189,16 @@ export default async function Page({
     );
   }
   if (!routes.includes(section)) notFound();
-  return <Portal initial={await loadPortal(section)} section={section} />;
+  const initial = await loadPortal(section);
+  return (
+    <Portal
+      initial={initial}
+      section={section}
+      preload={
+        section === "admin" && initial.role === "admin"
+          ? await adminPreload()
+          : undefined
+      }
+    />
+  );
 }
