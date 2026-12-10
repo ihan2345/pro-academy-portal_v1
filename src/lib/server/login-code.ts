@@ -7,6 +7,7 @@ import { HttpError } from "./security";
 import { required } from "./config";
 import { isAllowedTestLogin } from "./auth-test-access";
 import { completeLogin } from "./complete-login";
+import { isKeyLoginEmail } from "../key-login";
 
 export async function limitLoginCode(request: Request, email: string) {
   if (
@@ -47,6 +48,11 @@ export async function verifyLoginCode(request: Request, body: unknown) {
         .regex(/^[0-9]{6}$/, "Bitte gib den sechsstelligen Code ein."),
     })
     .parse(body);
+  if (isKeyLoginEmail(email))
+    throw new HttpError(
+      400,
+      "Dieses Konto meldet sich nur mit seinem Zugangsschlüssel an.",
+    );
   if (!isAllowedTestLogin(email))
     throw new HttpError(
       400,
