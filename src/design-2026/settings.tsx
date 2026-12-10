@@ -28,6 +28,7 @@ import {
   ShieldCheck,
   ShoppingBag,
   Timer,
+  KeyRound,
   Sparkles,
   TriangleAlert,
   Trophy,
@@ -931,6 +932,22 @@ function DataGroup({
             <span className="d26-setting-main">
               <b>Online-Zeit</b>
               <small>Gesamte Zeit im Portal je Konto · tt:hh:mm</small>
+            </span>
+            <span />
+            <ChevronRight size={17} className="d26-chevron" />
+          </Link>
+        )}
+        {superAdmin && (
+          <Link
+            href="/admin/schluessel-zugang"
+            className="d26-setting d26-set-line"
+          >
+            <span className="d26-setting-icon tone-orange">
+              <KeyRound size={17} />
+            </span>
+            <span className="d26-setting-main">
+              <b>Schlüssel-Zugang</b>
+              <small>test-admin · sperren oder neuen Schlüssel erzeugen</small>
             </span>
             <span />
             <ChevronRight size={17} className="d26-chevron" />

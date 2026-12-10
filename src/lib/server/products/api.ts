@@ -24,6 +24,7 @@ import {
 } from "./operations";
 import { previewGrantChange, applyGrantChange } from "./grants";
 import { productIdSchema } from "@/lib/products/domain";
+import { isKeyLoginEmail } from "@/lib/key-login";
 import "server-only";
 import { NextRequest, NextResponse } from "next/server";
 import { cookies } from "next/headers";
@@ -351,6 +352,11 @@ export async function productApi(
           .object({ email: z.email() })
           .strict()
           .parse(await body(request));
+        if (isKeyLoginEmail(v.email))
+          throw new HttpError(
+            400,
+            "Bitte eine andere E-Mail-Adresse verwenden.",
+          );
         const key = createHmac("sha256", process.env.SUPABASE_SERVICE_ROLE_KEY!)
           .update(v.email.toLowerCase())
           .digest("hex");

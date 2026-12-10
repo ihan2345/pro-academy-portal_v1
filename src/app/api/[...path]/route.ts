@@ -2,6 +2,7 @@ import { viewerRoute } from "@/lib/server/viewer";
 import { safeBookingReturn } from "@/lib/booking-return";
 import { parentCanActivate } from "@/lib/server/parent-activation";
 import { verifyLoginCode } from "@/lib/server/login-code";
+import { loginWithKey, isKeyLoginEmail } from "@/lib/server/key-login";
 import { assertLoginCodeSent } from "@/lib/server/login-delivery";
 import { stripeActivities } from "@/lib/server/stripe-activities";
 import { stripeOverview } from "@/lib/server/stripe-overview";
@@ -184,6 +185,11 @@ async function handler(
             .optional(),
         })
         .parse(await request.json());
+      if (isKeyLoginEmail(email))
+        throw new HttpError(
+          400,
+          "Dieses Konto meldet sich nur mit seinem Zugangsschlüssel an.",
+        );
       if (!isAllowedTestLogin(email))
         throw new HttpError(
           400,
@@ -242,6 +248,8 @@ async function handler(
       assertLoginCodeSent(sent?.error ?? null);
       return json({ ok: true });
     }
+    if (path === "auth/key" && request.method === "POST")
+      return json(await loginWithKey(request, await request.json()));
     if (path === "auth/verify" && request.method === "POST")
       return json(await verifyLoginCode(request, await request.json()));
     const session = await sessionUser();

@@ -54,7 +54,7 @@ export async function proxy(request: NextRequest) {
     !["GET", "HEAD", "OPTIONS"].includes(method) &&
     path !== "/api/admin/user-activity";
   const blockedPage =
-    /^\/(?:pai|admin\/(?:pai|einstellungen|funktionen|einladungen|stripe))(?:\/|$)/.test(
+    /^\/(?:pai|admin\/(?:pai|einstellungen|funktionen|einladungen|stripe|schluessel-zugang))(?:\/|$)/.test(
       path,
     );
   if (user && (write || blockedPage) && !/^\/(?:api\/)?auth\//.test(path)) {
