@@ -48,6 +48,20 @@ const seats = (e: Training) =>
     (p) => !p.removed_from_event && p.status !== "cancelled",
   );
 
+/** Gerät ohne Maus (Handy, Tablet)? Erst nach dem Laden bekannt. */
+export function useCoarse() {
+  const [coarse, setCoarse] = useState(false);
+  useEffect(() => {
+    const m = window.matchMedia?.("(hover: none)");
+    if (!m) return;
+    setCoarse(m.matches);
+    const on = () => setCoarse(m.matches);
+    m.addEventListener("change", on);
+    return () => m.removeEventListener("change", on);
+  }, []);
+  return coarse;
+}
+
 /* ---------------- Tilt + Licht für Zahlen-Kacheln ---------------- */
 
 /** Leichte 3D-Neigung zur Maus (nur Maus, nicht bei reduzierter Bewegung). */
@@ -127,10 +141,17 @@ export function Sparkline({
           top: `${(pts[at][1] / H) * 100}%`,
         }}
       />
-      {hover !== null && (
+      {hover !== null ? (
         <em style={{ left: `${(pts[at][0] / W) * 100}%` }}>
           {labels[at]}: <b>{values[at].toLocaleString("de-DE")}</b> {unit}
         </em>
+      ) : (
+        // Touch (kein Darüberfahren): Verlauf als feste Zeile.
+        <small className="d26m-spark-touch">
+          {labels[0]} {values[0].toLocaleString("de-DE")} →{" "}
+          {labels[values.length - 1]}{" "}
+          <b>{values[values.length - 1].toLocaleString("de-DE")}</b>
+        </small>
       )}
     </span>
   );
@@ -195,6 +216,8 @@ export function WeeksChart({ stats }: { stats: WeekStat[] }) {
   const [hover, setHover] = useState<number | null>(null);
   const [range, setRange] = useState<[number, number] | null>(null);
   const drag = useRef<number | null>(null);
+  /** Touch: erster Tipp = Woche, zweiter Tipp = Bereich bis dorthin. */
+  const anchor = useRef<number | null>(null);
   const plot = useRef<HTMLDivElement>(null);
   const values = stats.map((s) => s[mode]);
   const max = Math.max(1, ...values);
@@ -221,6 +244,7 @@ export function WeeksChart({ stats }: { stats: WeekStat[] }) {
       ? values.slice(a - (z - a + 1), a).reduce((s, v) => s + v, 0)
       : null;
   const h = hover ?? -1;
+  const touchHint = useCoarse();
   return (
     <section className="d26-card d26m-chart">
       <div className="d26-card-head">
@@ -268,6 +292,8 @@ export function WeeksChart({ stats }: { stats: WeekStat[] }) {
               </>
             )}
           </>
+        ) : touchHint ? (
+          "Woche antippen · zweite Woche antippen für die Summe dazwischen"
         ) : (
           "Mit der Maus darüberfahren · Bereich ziehen für Summe · Doppelklick setzt zurück"
         )}
@@ -280,15 +306,27 @@ export function WeeksChart({ stats }: { stats: WeekStat[] }) {
           setHover(i);
           if (drag.current !== null) setRange([drag.current, i]);
         }}
-        onPointerLeave={() => setHover(null)}
+        onPointerLeave={(e) => e.pointerType === "mouse" && setHover(null)}
         onPointerDown={(e) => {
           if (e.pointerType !== "mouse") return;
           drag.current = idx(e.clientX);
+          anchor.current = null;
           setRange(null);
         }}
-        onClick={(e) => {
-          // Tippen (Handy): Woche wählen statt ziehen.
-          if (e.detail === 1 && !range) setHover(idx(e.clientX));
+        onPointerUp={(e) => {
+          if (e.pointerType === "mouse") return;
+          const i = idx(e.clientX);
+          if (range || anchor.current === null) {
+            setRange(null);
+            anchor.current = i;
+            setHover(i);
+          } else if (anchor.current === i) {
+            anchor.current = null;
+            setHover(null);
+          } else {
+            setRange([anchor.current, i]);
+            anchor.current = null;
+          }
         }}
         onDoubleClick={() => setRange(null)}
       >
@@ -373,6 +411,7 @@ export function AttendanceHeatmap({
     return byDay;
   }, [events, first, now]);
   const days = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+  const [picked, setPicked] = useState<string | null>(null);
   const all = [...cells.values()].reduce(
     (s, v) => ({ yes: s.yes + v.yes, all: s.all + v.all }),
     { yes: 0, all: 0 },
@@ -412,7 +451,10 @@ export function AttendanceHeatmap({
                   key={ms}
                   data-tip={tip}
                   aria-label={tip}
-                  className={future ? "is-future" : !v ? "is-empty" : ""}
+                  role="button"
+                  tabIndex={-1}
+                  onClick={() => setPicked(tip)}
+                  className={`${future ? "is-future" : !v ? "is-empty" : ""} ${picked === tip ? "is-picked" : ""}`}
                   style={{
                     gridColumn: w + 1,
                     gridRow: di + 1,
@@ -426,6 +468,9 @@ export function AttendanceHeatmap({
           )}
         </div>
       </div>
+      <p className="d26m-heat-info" aria-live="polite">
+        {picked ?? "Tag antippen oder mit der Maus darüberfahren"}
+      </p>
       <div className="d26m-heat-legend" aria-hidden>
         <small>weniger</small>
         {[0.2, 0.45, 0.7, 1].map((a) => (

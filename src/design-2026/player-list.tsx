@@ -298,6 +298,8 @@ export function PlayerList({
     y: number;
   } | null>(null);
   const peekTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const press = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const pressed = useRef(false);
   const visible = useMemo(() => {
     const list = teamFilter
       ? rows.filter((r) => (r.team || "Ohne Team") === teamFilter)
@@ -463,9 +465,32 @@ export function PlayerList({
                     )
                   )
                     return;
+                  // Langes Drücken hat schon das Menü geöffnet.
+                  if (pressed.current) {
+                    pressed.current = false;
+                    return;
+                  }
                   setFocus(r.id);
                   setDetail(r);
                 }}
+                // Touch: lange drücken = Menü (iPhone kennt kein Rechtsklick-Ereignis).
+                onPointerDown={(e) => {
+                  if (e.pointerType === "mouse") return;
+                  const { clientX: x, clientY: y } = e;
+                  pressed.current = false;
+                  clearTimeout(press.current);
+                  press.current = setTimeout(() => {
+                    pressed.current = true;
+                    setFocus(r.id);
+                    setMenu({ x: x - 120, y: y + 12, row: r });
+                    navigator.vibrate?.(10);
+                  }, 520);
+                }}
+                onPointerMove={(e) => {
+                  if (e.pointerType !== "mouse") clearTimeout(press.current);
+                }}
+                onPointerUp={() => clearTimeout(press.current)}
+                onPointerCancel={() => clearTimeout(press.current)}
                 onContextMenu={(e) => {
                   e.preventDefault();
                   setFocus(r.id);
@@ -863,6 +888,7 @@ function ContextMenu({
   copyLink: () => void;
 }) {
   const { row } = menu;
+  const [sub, setSub] = useState(false);
   const item = (
     icon: ReactNode,
     label: string,
@@ -900,7 +926,16 @@ function ContextMenu({
         item(<Users size={15} />, `Elternprofil ${p.name}`, () => parent(p.id)),
       )}
       {admin && (
-        <div className="d26m-mi has-sub" tabIndex={0}>
+        <div
+          className={`d26m-mi has-sub ${sub ? "is-open" : ""}`}
+          tabIndex={0}
+          role="menuitem"
+          aria-expanded={sub}
+          onClick={(e) => {
+            if ((e.target as HTMLElement).closest(".d26m-sub")) return;
+            setSub((v) => !v);
+          }}
+        >
           <Tag size={15} />
           <span>Team ändern</span>
           <ArrowUpRight size={13} className="d26m-sub-arrow" />
