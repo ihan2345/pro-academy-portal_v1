@@ -2,7 +2,7 @@
 // Design 2026: neue Admin-Startseite ("Zentrale").
 // Liest nur die Portaldaten, die die Admin-Übersicht schon bekommt, und bindet
 // den bestehenden Stripe-/Abo-Posteingang unverändert ein.
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -11,6 +11,7 @@ import {
   CalendarPlus,
   ChevronRight,
   Inbox,
+  LayoutGrid,
   Mail,
   MapPin,
   RefreshCw,
@@ -34,6 +35,30 @@ import type { ArchivePage, ArchivePlayer } from "@/lib/player-archive";
 import { playerKinds } from "@/lib/player-kinds";
 import { TeamKindSwitch, useTeamKind } from "./team-kind-switch";
 import { seedAdminPreload, type AdminPreload } from "./admin-preload";
+import {
+  AttendanceHeatmap,
+  AttendanceTile,
+  Sparkline,
+  TileGrid,
+  WeeksChart,
+  playerTrend,
+  tilt,
+  useTileLayout,
+  weekStats,
+  type TileDef,
+} from "./motion/zentrale";
+import { isTyping, overlayOpen } from "./motion/shortcuts";
+import { EDIT_ON_LOAD } from "./spotlight";
+
+const TILE_IDS = [
+  "newest",
+  "attendance",
+  "week",
+  "chart",
+  "heatmap",
+  "locations",
+  "coaches",
+];
 
 function dayStart(d: Date) {
   return new Date(d.getFullYear(), d.getMonth(), d.getDate());
@@ -63,7 +88,48 @@ type Range = "focus" | "tomorrow" | "week";
 
 function AdminHomeView({ data }: { data: PortalData }) {
   const [sheet, setSheet] = useState<AdminSheet>(null);
-  const [range, setRange] = useState<Range>("focus");
+  const [range, setRangeRaw] = useState<Range>("focus");
+  const [shimmer, setShimmer] = useState(false);
+  const setRange = (r: Range) => {
+    if (r === range) return;
+    setRangeRaw(r);
+    setShimmer(true);
+  };
+  useEffect(() => {
+    if (!shimmer) return;
+    const t = setTimeout(() => setShimmer(false), 450);
+    return () => clearTimeout(t);
+  }, [shimmer]);
+  const layout = useTileLayout(TILE_IDS);
+  const { editing, setEditing } = layout;
+  // Kürzel der Zentrale: E = anpassen, 1–3 = Zeitraum, Esc = fertig.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey || isTyping(e.target)) return;
+      if (e.key === "Escape" && editing) return setEditing(false);
+      if (overlayOpen()) return;
+      const k = e.key.toLowerCase();
+      if (k === "e") setEditing(!editing);
+      else if (k === "1") setRangeRaw("focus");
+      else if (k === "2") setRangeRaw("tomorrow");
+      else if (k === "3") setRangeRaw("week");
+      else return;
+      if (k !== "e") setShimmer(true);
+    };
+    const onEdit = () => setEditing(true);
+    try {
+      if (sessionStorage.getItem(EDIT_ON_LOAD)) {
+        sessionStorage.removeItem(EDIT_ON_LOAD);
+        setEditing(true);
+      }
+    } catch {}
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("d26-zentrale-edit", onEdit);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("d26-zentrale-edit", onEdit);
+    };
+  }, [editing, setEditing]);
   const [split, setSplit] = useTeamKind();
   // Gleicher Schlüssel wie „Neueste Spieler“ und das Archiv: teilt den Cache.
   const archive = useEverything<ArchivePlayer>(
@@ -105,6 +171,22 @@ function AdminHomeView({ data }: { data: PortalData }) {
     )
     .sort((a, b) => b.starts_at.localeCompare(a.starts_at));
   const openAttendance = openEvents.length;
+  const nowMs = now.getTime();
+  const nowMinute = Math.floor(nowMs / 60000);
+  const stats = useMemo(
+    () => weekStats(data.events, nowMinute * 60000),
+    [data.events, nowMinute],
+  );
+  const trends = useMemo(
+    () => ({
+      players: playerTrend(data.players, nowMinute * 60000),
+      week: {
+        values: stats.map((s) => s.trainings),
+        labels: stats.map((s) => s.label),
+      },
+    }),
+    [data.players, stats, nowMinute],
+  );
   const tomorrow = new Date(today);
   tomorrow.setDate(tomorrow.getDate() + 1);
   const weekEnd = new Date(today);
@@ -273,8 +355,113 @@ function AdminHomeView({ data }: { data: PortalData }) {
       <span className="d26-pill">{e.participants.length} TN</span>
     </button>
   );
+  const tiles: TileDef[] = [
+    {
+      id: "newest",
+      label: "Neueste Spieler",
+      span: "2r2",
+      node: <NewestPlayersTile />,
+    },
+    {
+      id: "attendance",
+      label: "Anwesenheit abhaken",
+      span: "2",
+      node: <AttendanceTile data={data} now={nowMs} playerName={playerName} />,
+    },
+    {
+      id: "week",
+      label: "Diese Woche",
+      span: "2",
+      node: (
+        <section className="d26-card d26-weekchart">
+          <div className="d26-card-head">
+            <h3>Diese Woche</h3>
+            <span>{weekTotal} Trainings</span>
+          </div>
+          <div className="d26-bars">
+            {week.map(({ d, count }) => (
+              <button
+                type="button"
+                key={d.toISOString()}
+                disabled={!count}
+                data-tip={`${d.toLocaleDateString("de-DE", { weekday: "long" })}: ${count} ${count === 1 ? "Training" : "Trainings"}`}
+                className={d.getTime() === today.getTime() ? "is-today" : ""}
+                onClick={() => setSheet({ kind: "day", day: d })}
+              >
+                <i style={{ height: `${(count / maxWeek) * 100}%` }}>
+                  {count > 0 && <em>{count}</em>}
+                </i>
+                <small>
+                  {d.toLocaleDateString("de-DE", { weekday: "narrow" })}
+                </small>
+              </button>
+            ))}
+          </div>
+        </section>
+      ),
+    },
+    {
+      id: "chart",
+      label: "Wochen-Diagramm",
+      span: "2",
+      node: <WeeksChart stats={stats} />,
+    },
+    {
+      id: "heatmap",
+      label: "Anwesenheits-Heatmap",
+      span: "2",
+      node: <AttendanceHeatmap events={data.events} now={nowMs} />,
+    },
+    {
+      id: "locations",
+      label: "Auslastung",
+      span: "1",
+      node: (
+        <section className="d26-card d26-util">
+          <div className="d26-card-head">
+            <h3>Auslastung</h3>
+            <span>14 Tage</span>
+          </div>
+          <BreakdownBars
+            rows={byLocation.map(([label, value]) => ({
+              label,
+              value,
+              tone: "purple",
+              hint: `${value} Trainings in ${label}`,
+            }))}
+          />
+          <p>{seats14} gebuchte Plätze insgesamt</p>
+        </section>
+      ),
+    },
+    {
+      id: "coaches",
+      label: "Coaches",
+      span: "1",
+      node: (
+        <section className="d26-card d26-util">
+          <div className="d26-card-head">
+            <h3>Coaches</h3>
+            <span>14 Tage</span>
+          </div>
+          <BreakdownBars
+            rows={byCoach.map(([label, value]) => ({
+              label,
+              value,
+              tone: "lime",
+              hint: `${label}: ${value} Einheiten`,
+            }))}
+          />
+          <p>Einheiten je Coach</p>
+        </section>
+      ),
+    },
+  ];
   return (
-    <div className="d26-experience" onPointerMove={glowFollow}>
+    <div
+      className={`d26-experience ${editing ? "d26m-editing" : ""}`}
+      onPointerMove={glowFollow}
+    >
       <header className="d26-large-title">
         <div>
           <span>
@@ -286,6 +473,18 @@ function AdminHomeView({ data }: { data: PortalData }) {
           </span>
           <h1>Zentrale</h1>
         </div>
+        <button
+          type="button"
+          className={`d26m-edit-btn ${editing ? "is-on" : ""}`}
+          aria-pressed={editing}
+          data-tip={
+            editing ? undefined : "Kacheln verschieben und ausblenden (E)"
+          }
+          onClick={() => setEditing(!editing)}
+        >
+          <LayoutGrid size={15} />
+          {editing ? "Fertig" : "Anpassen"}
+        </button>
       </header>
       <p className="d26-greeting">
         {focus.length
@@ -304,6 +503,7 @@ function AdminHomeView({ data }: { data: PortalData }) {
             key={k.label}
             data-tip={k.tip}
             onClick={() => setSheet({ kind: k.key })}
+            {...tilt}
           >
             <k.icon size={18} />
             <b>
@@ -312,9 +512,17 @@ function AdminHomeView({ data }: { data: PortalData }) {
             <span>
               {k.label} <ChevronRight size={13} />
             </span>
+            {k.key === "players" && trends.players && (
+              <Sparkline {...trends.players} unit="Spieler" />
+            )}
+            {k.key === "week" && (
+              <Sparkline {...trends.week} unit="Trainings" />
+            )}
           </button>
         ))}
-        <div className="d26-card d26-kpi d26-onfield">
+        <div
+          className={`d26-card d26-kpi d26-onfield ${shimmer ? "d26m-shimmer" : ""}`}
+        >
           <div className="d26-onfield-head">
             <CalendarClock size={18} />
             <div className="d26-segments is-small" role="tablist">
@@ -395,66 +603,7 @@ function AdminHomeView({ data }: { data: PortalData }) {
         </div>
       </section>
 
-      <div className="d26-bento">
-        <NewestPlayersTile />
-
-        <section className="d26-card d26-weekchart">
-          <div className="d26-card-head">
-            <h3>Diese Woche</h3>
-            <span>{weekTotal} Trainings</span>
-          </div>
-          <div className="d26-bars">
-            {week.map(({ d, count }) => (
-              <button
-                type="button"
-                key={d.toISOString()}
-                disabled={!count}
-                data-tip={`${d.toLocaleDateString("de-DE", { weekday: "long" })}: ${count} ${count === 1 ? "Training" : "Trainings"}`}
-                className={d.getTime() === today.getTime() ? "is-today" : ""}
-                onClick={() => setSheet({ kind: "day", day: d })}
-              >
-                <i style={{ height: `${(count / maxWeek) * 100}%` }}>
-                  {count > 0 && <em>{count}</em>}
-                </i>
-                <small>
-                  {d.toLocaleDateString("de-DE", { weekday: "narrow" })}
-                </small>
-              </button>
-            ))}
-          </div>
-        </section>
-
-        <section className="d26-card d26-util">
-          <div className="d26-card-head">
-            <h3>Auslastung</h3>
-            <span>14 Tage</span>
-          </div>
-          <BreakdownBars
-            rows={byLocation.map(([label, value]) => ({
-              label,
-              value,
-              tone: "purple",
-              hint: `${value} Trainings in ${label}`,
-            }))}
-          />
-          <p>{seats14} gebuchte Plätze insgesamt</p>
-        </section>
-        <section className="d26-card d26-util">
-          <div className="d26-card-head">
-            <h3>Coaches</h3>
-            <span>14 Tage</span>
-          </div>
-          <BreakdownBars
-            rows={byCoach.map(([label, value]) => ({
-              label,
-              value,
-              tone: "lime",
-              hint: `${label}: ${value} Einheiten`,
-            }))}
-          />
-          <p>Einheiten je Coach</p>
-        </section>
-      </div>
+      <TileGrid layout={layout} tiles={tiles} />
 
       <section className="d26-list-section">
         <div className="d26-section-head">

@@ -15,6 +15,12 @@ import type {
 } from "@/lib/player-profiles";
 import { DESIGN_2026 } from "@/design-2026/flag";
 import { PlayerDirectoryHead } from "@/design-2026/people-heads";
+import {
+  PlayerList,
+  ViewMenu,
+  useListView,
+  type ListView,
+} from "@/design-2026/player-list";
 
 export function PlayerProfiles({
   base,
@@ -31,6 +37,7 @@ export function PlayerProfiles({
     rows: PlayerProfilePage["rows"];
     total: number;
   }>({ rows: [], total: 0 });
+  const [view, updateView] = useListView();
   useEffect(() => {
     const timer = setTimeout(() => setTerm(search.trim()), 250);
     return () => clearTimeout(timer);
@@ -110,6 +117,7 @@ export function PlayerProfiles({
             </select>
           </label>
         )}
+        {DESIGN_2026 && <ViewMenu view={view} update={updateView} />}
         <button
           className="secondary-button"
           onClick={() => setRevision((n) => n + 1)}
@@ -130,6 +138,8 @@ export function PlayerProfiles({
         search={term}
         refresh={() => setRevision((n) => n + 1)}
         onRows={(rows, total) => setFeed({ rows, total })}
+        view={DESIGN_2026 && view.mode === "list" ? view : null}
+        admin={admin}
       />
     </div>
   );
@@ -140,12 +150,17 @@ function PlayerFeed({
   search,
   refresh,
   onRows,
+  view,
+  admin = false,
 }: {
   base: string;
   sort: PlayerProfileSort;
   search: string;
   refresh: () => void;
   onRows?: (rows: PlayerProfilePage["rows"], total: number) => void;
+  /** Design 2026: Listenansicht statt Karten. */
+  view?: ListView | null;
+  admin?: boolean;
 }) {
   const [rows, setRows] = useState<PlayerProfilePage["rows"]>([]),
     [next, setNext] = useState<string | null>(null),
@@ -259,115 +274,125 @@ function PlayerFeed({
         tabIndex={0}
         aria-label="Spielerprofile – scrollbare Kartenübersicht"
       >
-        <div className="player-directory-grid" aria-busy={loading}>
-          {rows.map((c) => (
-            <article
-              className={`panel profile-child premium-child player-directory-card ${childCardTheme(c.products)}`}
-              key={c.id}
-            >
-              <Link
-                href={`${base.startsWith("/admin/") ? "/admin" : "/team"}/spieler/${c.id}`}
-                className="player-directory-card-link"
-                aria-label={`Spielerprofil von ${c.name} öffnen`}
-                prefetch={false}
-              />
-              <div className="profile-child-head">
-                <span className="child-avatar">
-                  {childInitials(c.first_name, c.last_name)}
-                </span>
-                <div>
-                  <h2>{c.name}</h2>
-                  <small>
-                    {c.age}
-                    {c.team ? ` · ${c.team}` : ""}
-                  </small>
-                </div>
-              </div>
-              <p className="profile-product">
-                {c.products.join(" · ") || "Aktives Abo"}
-              </p>
-              <p className="profile-muted">
-                Mitglied seit {c.since ? formatDate(c.since) : "–"} · {c.months}{" "}
-                Monate <MembershipMedal months={c.months} />
-              </p>
-              <div className="profile-metrics">
-                <div>
-                  <strong>{c.stats.all.count}</strong>
-                  <span>Trainingseinheiten</span>
-                </div>
-                <div>
-                  <strong title={durationLabel(c.stats.all.minutes)}>
-                    {new Intl.NumberFormat("de-DE", {
-                      maximumFractionDigits: 1,
-                    }).format(c.stats.all.minutes / 60)}
-                  </strong>
-                  <span>Trainingsstunden · gesamt</span>
-                </div>
-                <div>
-                  <strong>{c.camps ?? "–"}</strong>
-                  <span>Besuchte Camps</span>
-                </div>
-              </div>
-              {!c.trainingAvailable && (
-                <small className="profile-muted">
-                  Nachträge fehlen derzeit; Trainingswerte können unvollständig
-                  sein.
-                </small>
-              )}
-              {sort === "revenue" && (
-                <p className="profile-muted">
-                  Familienumsatz:{" "}
-                  {c.familyRevenue == null
-                    ? "Nicht eindeutig verfügbar"
-                    : new Intl.NumberFormat("de-DE", {
-                        style: "currency",
-                        currency: "EUR",
-                      }).format(c.familyRevenue / 100)}
-                </p>
-              )}
-              <div className="player-directory-family">
-                <span className="profile-muted player-directory-family-heading">
-                  <span>
-                    <Users size={14} /> Elternprofil
+        {view && (rows.length > 0 || !loading) ? (
+          <PlayerList
+            rows={rows}
+            base={base}
+            admin={admin}
+            view={view}
+            onRows={setRows}
+          />
+        ) : (
+          <div className="player-directory-grid" aria-busy={loading}>
+            {rows.map((c) => (
+              <article
+                className={`panel profile-child premium-child player-directory-card ${childCardTheme(c.products)}`}
+                key={c.id}
+              >
+                <Link
+                  href={`${base.startsWith("/admin/") ? "/admin" : "/team"}/spieler/${c.id}`}
+                  className="player-directory-card-link"
+                  aria-label={`Spielerprofil von ${c.name} öffnen`}
+                  prefetch={false}
+                />
+                <div className="profile-child-head">
+                  <span className="child-avatar">
+                    {childInitials(c.first_name, c.last_name)}
                   </span>
-                  <Link
-                    className="player-directory-stamp-link"
-                    href={`${base.startsWith("/admin/") ? "/admin" : "/team"}/spieler/${c.id}#stempelkarte`}
-                    aria-label={`Stempelkarte von ${c.name} öffnen`}
-                    title="Stempelkarte öffnen"
-                    prefetch={false}
-                  >
-                    <Stamp size={18} aria-hidden="true" />
-                  </Link>
-                </span>
-                {c.parents.map((p) => (
-                  <Link
-                    className="child-edit-button"
-                    href={`${base}/${p.id}`}
-                    key={p.id}
-                  >
-                    {p.name}
-                    <ArrowUpRight size={16} />
-                  </Link>
-                ))}
-                {!c.parents.length && (
+                  <div>
+                    <h2>{c.name}</h2>
+                    <small>
+                      {c.age}
+                      {c.team ? ` · ${c.team}` : ""}
+                    </small>
+                  </div>
+                </div>
+                <p className="profile-product">
+                  {c.products.join(" · ") || "Aktives Abo"}
+                </p>
+                <p className="profile-muted">
+                  Mitglied seit {c.since ? formatDate(c.since) : "–"} ·{" "}
+                  {c.months} Monate <MembershipMedal months={c.months} />
+                </p>
+                <div className="profile-metrics">
+                  <div>
+                    <strong>{c.stats.all.count}</strong>
+                    <span>Trainingseinheiten</span>
+                  </div>
+                  <div>
+                    <strong title={durationLabel(c.stats.all.minutes)}>
+                      {new Intl.NumberFormat("de-DE", {
+                        maximumFractionDigits: 1,
+                      }).format(c.stats.all.minutes / 60)}
+                    </strong>
+                    <span>Trainingsstunden · gesamt</span>
+                  </div>
+                  <div>
+                    <strong>{c.camps ?? "–"}</strong>
+                    <span>Besuchte Camps</span>
+                  </div>
+                </div>
+                {!c.trainingAvailable && (
                   <small className="profile-muted">
-                    Kein aktives Elternprofil zugeordnet
+                    Nachträge fehlen derzeit; Trainingswerte können
+                    unvollständig sein.
                   </small>
                 )}
-              </div>
-            </article>
-          ))}
-          {loading &&
-            !rows.length &&
-            Array.from({ length: 10 }, (_, i) => (
-              <div
-                className="player-directory-skeleton"
-                key={i}
-                aria-hidden="true"
-              />
+                {sort === "revenue" && (
+                  <p className="profile-muted">
+                    Familienumsatz:{" "}
+                    {c.familyRevenue == null
+                      ? "Nicht eindeutig verfügbar"
+                      : new Intl.NumberFormat("de-DE", {
+                          style: "currency",
+                          currency: "EUR",
+                        }).format(c.familyRevenue / 100)}
+                  </p>
+                )}
+                <div className="player-directory-family">
+                  <span className="profile-muted player-directory-family-heading">
+                    <span>
+                      <Users size={14} /> Elternprofil
+                    </span>
+                    <Link
+                      className="player-directory-stamp-link"
+                      href={`${base.startsWith("/admin/") ? "/admin" : "/team"}/spieler/${c.id}#stempelkarte`}
+                      aria-label={`Stempelkarte von ${c.name} öffnen`}
+                      title="Stempelkarte öffnen"
+                      prefetch={false}
+                    >
+                      <Stamp size={18} aria-hidden="true" />
+                    </Link>
+                  </span>
+                  {c.parents.map((p) => (
+                    <Link
+                      className="child-edit-button"
+                      href={`${base}/${p.id}`}
+                      key={p.id}
+                    >
+                      {p.name}
+                      <ArrowUpRight size={16} />
+                    </Link>
+                  ))}
+                  {!c.parents.length && (
+                    <small className="profile-muted">
+                      Kein aktives Elternprofil zugeordnet
+                    </small>
+                  )}
+                </div>
+              </article>
             ))}
-        </div>
+            {loading &&
+              !rows.length &&
+              Array.from({ length: 10 }, (_, i) => (
+                <div
+                  className="player-directory-skeleton"
+                  key={i}
+                  aria-hidden="true"
+                />
+              ))}
+          </div>
+        )}
         {!loading && !error && !rows.length && (
           <p className="player-directory-empty">
             Keine passenden aktiven Spieler mit Abo gefunden.

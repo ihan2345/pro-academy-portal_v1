@@ -47,6 +47,8 @@ import type { Activity, ActivitySummary } from "@/lib/activities";
 import { formatDate, formatTime } from "@/lib/domain";
 import { addDays, calendarDate } from "@/lib/calendar";
 import { CHANGED, useDecisions } from "./decisions";
+import { notify } from "./motion/toast";
+import { BELL_TOGGLE } from "./motion/shortcuts";
 import type { TrialBellEvent } from "@/lib/trials/bell";
 import type { PortalAccessEvent } from "@/lib/portal-events";
 
@@ -1210,8 +1212,13 @@ export function NotificationBell({
   const [autoOpen, setAutoOpen] = useState<Cat[]>([]);
   useEffect(() => {
     const bump = () => setReload((n) => n + 1);
+    const toggle = () => setOpen((o) => !o);
     window.addEventListener(CHANGED, bump);
-    return () => window.removeEventListener(CHANGED, bump);
+    window.addEventListener(BELL_TOGGLE, toggle);
+    return () => {
+      window.removeEventListener(CHANGED, bump);
+      window.removeEventListener(BELL_TOGGLE, toggle);
+    };
   }, []);
   const root = useRef<HTMLDivElement>(null);
   const router = useRouter();
@@ -1433,6 +1440,19 @@ export function NotificationBell({
   }, [open]);
 
   function act(n: Note, a: Action) {
+    // Erledigt / Ignorieren melden sich mit „Rückgängig“ (auch per ⌘Z).
+    if (a.kind !== "snooze")
+      notify(
+        `„${n.title}“ ${a.kind === "done" ? "erledigt" : "ignoriert"}`,
+        () => {
+          if (staff) return decisions.decide(n.key, "open");
+          update((s) => {
+            const done = { ...s.done };
+            delete done[n.key];
+            return { ...s, done };
+          });
+        },
+      );
     if (staff) {
       void decisions.decide(
         n.key,
@@ -1486,11 +1506,63 @@ export function NotificationBell({
       </ul>
     );
   };
+  /** Nach links wischen = Erledigt (nur Hinweise mit „Erledigt“). */
+  const swipe = (n: Note) => {
+    const done = (actionsFor(n) ?? []).find((a) => a.kind === "done");
+    if (!done) return {};
+    let x0: number | null = null,
+      dx = 0;
+    return {
+      "data-swipe": "",
+      onPointerDown(e: React.PointerEvent<HTMLLIElement>) {
+        if ((e.target as HTMLElement).closest("a,button")) return;
+        x0 = e.clientX;
+        dx = 0;
+        e.currentTarget.style.transition = "none";
+      },
+      onPointerMove(e: React.PointerEvent<HTMLLIElement>) {
+        if (x0 === null) return;
+        dx = Math.min(0, e.clientX - x0);
+        if (dx < -6 && !e.currentTarget.hasPointerCapture(e.pointerId))
+          e.currentTarget.setPointerCapture(e.pointerId);
+        e.currentTarget.style.transform = `translateX(${dx}px)`;
+        e.currentTarget.style.setProperty(
+          "--swipe",
+          String(Math.min(1, -dx / 90)),
+        );
+      },
+      onPointerUp(e: React.PointerEvent<HTMLLIElement>) {
+        const el = e.currentTarget;
+        el.style.transition = "";
+        if (x0 !== null && dx < -90) {
+          el.style.transform = "translateX(-110%)";
+          el.style.opacity = "0";
+          el.dataset.swiped = "1";
+          setTimeout(() => act(n, done), 220);
+        } else {
+          el.style.transform = "";
+          el.style.removeProperty("--swipe");
+          if (dx < -6) el.dataset.swiped = "1";
+        }
+        x0 = null;
+      },
+      onPointerCancel(e: React.PointerEvent<HTMLLIElement>) {
+        e.currentTarget.style.transform = "";
+        x0 = null;
+      },
+    };
+  };
   const item = (n: Note) => (
     <li
       key={n.id}
       className={`d26-note tone-${n.tone} ${store.seen[n.id] ? "" : "is-new"} ${n.href ? "is-link" : ""}`}
+      {...swipe(n)}
       onClick={(e) => {
+        // Ein Wischen ist kein Tippen.
+        if (e.currentTarget.dataset.swiped) {
+          delete e.currentTarget.dataset.swiped;
+          return;
+        }
         if (!n.href || (e.target as HTMLElement).closest("a,button")) return;
         setOpen(false);
         go(n.href);
@@ -1600,6 +1672,11 @@ export function NotificationBell({
           <header>
             <div>
               <b>Mitteilungen</b>
+              {staff && visible.length > 0 && (
+                <small className="d26m-swipe-hint">
+                  ← nach links wischen = erledigt
+                </small>
+              )}
               <small>
                 {visible.length
                   ? `${now_.length} wichtig · ${news.length} neu`

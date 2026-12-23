@@ -9,6 +9,7 @@ import "@/design-2026/pages.css";
 import "@/design-2026/layout.css";
 import "@/design-2026/settings.css";
 import "@/design-2026/navigation.css";
+import "@/design-2026/motion.css";
 // Dunkel-Modus: zuletzt laden; greift nur mit <html data-theme="dark">.
 import "@/design-2026/dark-theme.generated.css";
 import "@/design-2026/dark-theme.css";

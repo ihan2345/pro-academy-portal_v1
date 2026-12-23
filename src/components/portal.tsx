@@ -72,6 +72,8 @@ import { Spotlight } from "@/design-2026/spotlight";
 import { NotificationBell } from "@/design-2026/notifications";
 import { ThemeToggleButton } from "@/design-2026/theme";
 import { GlowLayer } from "@/design-2026/ui";
+import { ToastHost } from "@/design-2026/motion/toast";
+import { ShortcutLayer, SIDEBAR_TOGGLE } from "@/design-2026/motion/shortcuts";
 import { TabBar } from "@/design-2026/tab-bar";
 import { NavPending } from "@/design-2026/nav-pending";
 import { navGroup, designNavItems } from "@/design-2026/nav-groups";
@@ -174,6 +176,19 @@ export function Portal({
     window.addEventListener("keydown", closeOnEscape);
     return () => window.removeEventListener("keydown", closeOnEscape);
   }, [mobile]);
+  // Taste [ und Befehl „Seitenleiste ein/aus“ (Design 2026).
+  useEffect(() => {
+    const flip = () =>
+      setSidebarCollapsed((current) => {
+        const next = !current;
+        try {
+          localStorage.setItem("proacademy-sidebar-collapsed", String(next));
+        } catch {}
+        return next;
+      });
+    window.addEventListener(SIDEBAR_TOGGLE, flip);
+    return () => window.removeEventListener(SIDEBAR_TOGGLE, flip);
+  }, []);
   function toggleSidebar() {
     const next = !sidebarCollapsed;
     setSidebarCollapsed(next);
@@ -784,7 +799,11 @@ export function Portal({
                 Lesezugriff
               </span>
             )}
-            <Spotlight items={designNav} extra={spotlightExtra(data)} />
+            <Spotlight
+              items={designNav}
+              extra={spotlightExtra(data)}
+              admin={admin && !readOnly}
+            />
             {DESIGN_2026 && (
               <>
                 <ThemeToggleButton />
@@ -793,6 +812,8 @@ export function Portal({
                   base={admin ? "/admin" : team ? "/team" : ""}
                 />
                 <GlowLayer />
+                <ToastHost />
+                <ShortcutLayer />
               </>
             )}
             <span className="topbar-date">
