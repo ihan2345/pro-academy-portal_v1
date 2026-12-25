@@ -20,7 +20,8 @@ export async function campProductSnapshots(products: Product[]) {
     await serviceDb()
       .from("camp_offers")
       .select(
-        "id,camps!inner(id,title,description,days,early_bird_until,payment_mode,member_benefits_enabled,booking_option,booking_option_version,camp_offers(*))",
+        // camps(*): enthält sold_out_at, sobald Release 070 eingespielt ist (vorher fehlt es einfach).
+        "id,camps!inner(*,camp_offers(*))",
       )
       .in("id", ids),
   );
@@ -38,8 +39,13 @@ export function withCampSnapshot(
 ): Product {
   if (product.kind !== "camp" || !snapshot) return product;
   const { offer, camp } = snapshot;
+  // Camp per Klick ausverkauft: Karte bleibt sichtbar, zeigt „Ausverkauft“ und ist nicht buchbar.
+  const soldOut =
+    !!camp.sold_out_at &&
+    ["active", "exclusive", "internal"].includes(product.status);
   return {
     ...product,
+    ...(soldOut ? { status: "sold_out" as const } : {}),
     camp_offer_id: offer.id,
     camp_id: camp.id,
     booking_option: camp.booking_option ?? null,

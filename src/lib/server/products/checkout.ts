@@ -438,6 +438,8 @@ export async function checkoutProduct(
       birth_date: birthDate,
     };
     const age = ageAt(birthDate, first.starts_at);
+    if (camp.sold_out_at)
+      throw new HttpError(409, "Dieses Camp ist ausverkauft.");
     if (
       camp.status !== "open" ||
       camp.payment_mode !== (productLiveMode() ? "live" : "test") ||

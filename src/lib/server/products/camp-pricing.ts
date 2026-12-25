@@ -31,9 +31,7 @@ export async function campPricingForCatalog(
   const offers = checked<any[]>(
     await db
       .from("camp_offers")
-      .select(
-        "id,kind,stripe_price_id,amount,codes,camps!inner(id,capacity,buffer_percent,early_bird_until,member_benefits_enabled)",
-      )
+      .select("id,kind,stripe_price_id,amount,codes,camps!inner(*)")
       .in("id", [...new Set(offerIds)]),
   );
   const enabled = offers.some(
@@ -96,8 +94,10 @@ export async function campPricingForCatalog(
         : null,
       child_name: child?.first_name ?? null,
       seats: (() => {
-        const occupied = occupancy.get(offer.camps.id) ?? 0;
         const maximum = maximumSeats(offer.camps);
+        // Per Klick ausverkauft: Platzanzeige zeigt „Ausgebucht“.
+        if (offer.camps.sold_out_at) return campSeats(maximum, maximum);
+        const occupied = occupancy.get(offer.camps.id) ?? 0;
         return campSeatsScarce(occupied, maximum)
           ? campSeats(occupied, maximum)
           : null;

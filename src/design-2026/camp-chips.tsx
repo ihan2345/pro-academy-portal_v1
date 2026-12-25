@@ -8,6 +8,7 @@ type CampChip = {
   id: string;
   title: string;
   status: string;
+  sold_out_at?: string | null;
   days: { starts_at: string }[];
 };
 
@@ -34,7 +35,9 @@ export function CampChips({
       ? "Archiviert"
       : c.days[0] && Date.parse(c.days[0].starts_at) < now
         ? "Vergangen"
-        : (statusLabel[c.status] ?? c.status);
+        : c.sold_out_at
+          ? "Ausverkauft"
+          : (statusLabel[c.status] ?? c.status);
   const ordered = [
     ...camps.filter((c) => c.status !== "archived"),
     ...camps.filter((c) => c.status === "archived"),

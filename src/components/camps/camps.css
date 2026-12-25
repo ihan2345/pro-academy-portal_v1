@@ -1236,3 +1236,14 @@
     width: 100%;
   }
 }
+/* Camp per Klick ausverkauft (Release 070). */
+.badge.camp-sold-out-badge {
+  color: #b4233c;
+  background: #fde8ec;
+  border-color: #f6c4cf;
+}
+.camp-sold-out-toggle.is-active {
+  color: #b4233c;
+  border-color: #f0b3c0;
+  background: #fff2f5;
+}

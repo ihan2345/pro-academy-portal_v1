@@ -226,6 +226,31 @@ async function handler(
           throw new HttpError(400, "Status konnte nicht gespeichert werden.");
         return json({ ok: true });
       }
+      if (path === "sold-out") {
+        await campSession(true);
+        const b = z
+          .object({ id: z.uuid(), sold_out: z.boolean() })
+          .strict()
+          .parse(body);
+        await getCamp(b.id);
+        const r = await serviceDb()
+          .from("camps")
+          .update({ sold_out_at: b.sold_out ? new Date().toISOString() : null })
+          .eq("id", b.id);
+        if (r.error)
+          throw new HttpError(
+            400,
+            r.error.code === "42703" || r.error.code === "PGRST204"
+              ? "Ausverkauft-Markierung ist noch nicht eingerichtet (Release 070 ausführen)."
+              : "Ausverkauft-Markierung konnte nicht gespeichert werden.",
+          );
+        return json({
+          ok: true,
+          message: b.sold_out
+            ? "Camp als ausverkauft markiert. Shop und Website zeigen „Ausverkauft“, neue Buchungen sind gesperrt."
+            : "Ausverkauft aufgehoben. Das Camp ist wieder normal buchbar.",
+        });
+      }
       if (path === "attendance") {
         const actor = await campSession(true);
         const b = z
