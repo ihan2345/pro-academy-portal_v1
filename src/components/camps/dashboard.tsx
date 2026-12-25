@@ -749,6 +749,11 @@ export function CampDashboard({
                     <div className="camp-actions">
                       <h2>{camp.title}</h2>
                       <span className="badge">{statusLabel[camp.status]}</span>
+                      {camp.sold_out_at && (
+                        <span className="badge camp-sold-out-badge">
+                          Ausverkauft
+                        </span>
+                      )}
                     </div>
                     <p>{camp.location}</p>
                     <p>{camp.description}</p>
@@ -858,6 +863,32 @@ export function CampDashboard({
                             >
                               Kundenliste exportieren ↗
                             </a>
+                            {camp.status !== "archived" && (
+                              <button
+                                className={
+                                  camp.sold_out_at
+                                    ? "secondary-button camp-sold-out-toggle is-active"
+                                    : "secondary-button camp-sold-out-toggle"
+                                }
+                                disabled={busy}
+                                aria-pressed={!!camp.sold_out_at}
+                                title={
+                                  camp.sold_out_at
+                                    ? "Markierung aufheben: Camp ist wieder buchbar."
+                                    : "Shop und Website zeigen „Ausverkauft“, neue Buchungen werden gesperrt."
+                                }
+                                onClick={() =>
+                                  action("sold-out", {
+                                    id: camp.id,
+                                    sold_out: !camp.sold_out_at,
+                                  })
+                                }
+                              >
+                                {camp.sold_out_at
+                                  ? "Ausverkauft aufheben"
+                                  : "Als ausverkauft markieren"}
+                              </button>
+                            )}
                             {camp.status !== "archived" && (
                               <>
                                 <Link

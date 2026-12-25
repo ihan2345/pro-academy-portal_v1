@@ -2404,6 +2404,18 @@
   background: rgb(25, 21, 13);
 }
 :where(:root[data-design="2026"])[data-theme="dark"]
+  .badge.camp-sold-out-badge {
+  color: rgb(255, 150, 168);
+  background: rgb(40, 12, 19);
+  border-color: rgba(255, 120, 145, 0.3);
+}
+:where(:root[data-design="2026"])[data-theme="dark"]
+  .camp-sold-out-toggle.is-active {
+  color: rgb(255, 150, 168);
+  border-color: rgba(255, 120, 145, 0.35);
+  background: rgb(34, 10, 16);
+}
+:where(:root[data-design="2026"])[data-theme="dark"]
   .camp-overview-card-footer {
   border-top: 1px solid rgba(196, 160, 255, 0.089);
 }
