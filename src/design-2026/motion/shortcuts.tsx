@@ -8,6 +8,7 @@ import { createPortal } from "react-dom";
 import { Keyboard, X } from "lucide-react";
 import { useTheme } from "../theme";
 import { notify } from "./toast";
+import { tilt } from "./zentrale";
 
 export const SIDEBAR_TOGGLE = "d26-sidebar-toggle";
 export const BELL_TOGGLE = "d26-bell-toggle";
@@ -38,6 +39,14 @@ const GROUPS: { title: string; rows: [string, string][] }[] = [
       ["⌘ Z", "Letzte Aktion rückgängig"],
       ["?", "Diese Übersicht"],
       ["Esc", "Schließen"],
+    ],
+  },
+  {
+    title: "Listen auf jeder Seite",
+    rows: [
+      ["J / K", "Nächste / vorige Zeile"],
+      ["↵", "Zeile öffnen"],
+      ["/", "Suchfeld der Seite"],
     ],
   },
   {
@@ -92,6 +101,8 @@ export function ShortcutLayer() {
     return () => window.removeEventListener("keydown", onKey);
   }, [allowed, dark, setChoice]);
   useSegmentGlide();
+  useRowNav();
+  useKpiTilt();
   if (!open) return null;
   return createPortal(
     <div
@@ -174,6 +185,139 @@ function useSegmentGlide() {
       watch.disconnect();
       window.removeEventListener("resize", schedule);
       cancelAnimationFrame(frame);
+    };
+  }, []);
+}
+
+/* ---------------- Zeilen-Navigation für alle Listen ---------------- */
+
+// Zeilen, die auf den Seiten als Liste erscheinen. Die Spielerliste hat eine
+// eigene Steuerung (J/K/X mit Auswahl) und bleibt deshalb außen vor.
+const ROWS = [
+  "[data-d26-rows] > :not(.is-skeleton)",
+  "tbody tr",
+  ".d26-mini-event",
+  ".d26-plist-row:not(.is-skeleton)",
+  ".team-event",
+  ".d26-row",
+  ".d26-archive-row",
+  ".product-card",
+]
+  .map((s) => `main ${s}`)
+  .join(", ");
+
+function visibleRows() {
+  return [...document.querySelectorAll<HTMLElement>(ROWS)].filter(
+    (el) =>
+      !el.closest(".d26-sheet-layer, .d26m-menu") &&
+      el.getClientRects().length > 0,
+  );
+}
+
+/** Erstes klickbares Ziel einer Zeile: die Zeile selbst oder ein Link darin. */
+function openRow(row: HTMLElement) {
+  if (row.matches("a, button")) return row.click();
+  const target = row.querySelector<HTMLElement>(
+    "a[href], button:not([disabled])",
+  );
+  (target ?? row).click();
+}
+
+/**
+ * J/K wandert durch die sichtbare Liste der Seite, ↵ öffnet die Zeile, „/“
+ * springt ins Suchfeld. Markiert wird nur per Klasse; ohne Tastatur ändert
+ * sich nichts.
+ */
+function useRowNav() {
+  useEffect(() => {
+    let current: HTMLElement | null = null;
+    const mark = (el: HTMLElement | null) => {
+      current?.classList.remove("d26m-row-cursor");
+      current = el;
+      if (!el) return;
+      el.classList.add("d26m-row-cursor");
+      el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey || isTyping(e.target)) return;
+      if (overlayOpen() || document.querySelector(".d26m-tr")) return;
+      const key = e.key.toLowerCase();
+      if (key === "/") {
+        const field = document.querySelector<HTMLInputElement>(
+          "main input[type='search'], main input[placeholder*='uch']",
+        );
+        if (!field) return;
+        e.preventDefault();
+        field.focus();
+        field.select();
+        return;
+      }
+      if (key === "escape") return mark(null);
+      if (key !== "j" && key !== "k" && key !== "enter") return;
+      const rows = visibleRows();
+      if (!rows.length) return;
+      if (key === "enter") {
+        if (!current || !rows.includes(current)) return;
+        const active = document.activeElement;
+        if (active && active !== document.body && !current.contains(active))
+          return;
+        e.preventDefault();
+        return openRow(current);
+      }
+      e.preventDefault();
+      const i = current ? rows.indexOf(current) : -1;
+      const next =
+        i < 0
+          ? key === "j"
+            ? 0
+            : rows.length - 1
+          : Math.max(0, Math.min(rows.length - 1, i + (key === "j" ? 1 : -1)));
+      mark(rows[next]);
+    };
+    const onPointer = () => mark(null);
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onPointer);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onPointer);
+      mark(null);
+    };
+  }, []);
+}
+
+/* ---------------- Neigung für alle Zahlen-Kacheln ---------------- */
+
+const KPI = ".d26-kpis > .d26-kpi:not(.d26-onfield)";
+
+/** Die Neigung der Zentrale-Kacheln für jede Kennzahl-Kachel im Portal. */
+function useKpiTilt() {
+  useEffect(() => {
+    let last: HTMLElement | null = null;
+    const move = (e: PointerEvent) => {
+      const el = (e.target as HTMLElement | null)?.closest?.<HTMLElement>(KPI);
+      if (last && last !== el) {
+        last.style.transform = "";
+        last = null;
+      }
+      if (!el) return;
+      last = el;
+      tilt.onPointerMove({
+        pointerType: e.pointerType,
+        currentTarget: el,
+        clientX: e.clientX,
+        clientY: e.clientY,
+      } as unknown as React.PointerEvent<HTMLElement>);
+    };
+    const leave = () => {
+      if (last) last.style.transform = "";
+      last = null;
+    };
+    document.addEventListener("pointermove", move, { passive: true });
+    document.addEventListener("pointerleave", leave);
+    return () => {
+      document.removeEventListener("pointermove", move);
+      document.removeEventListener("pointerleave", leave);
+      leave();
     };
   }, []);
 }

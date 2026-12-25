@@ -42,7 +42,6 @@ import {
   TileGrid,
   WeeksChart,
   playerTrend,
-  tilt,
   useTileLayout,
   weekStats,
   type TileDef,
@@ -503,7 +502,6 @@ function AdminHomeView({ data }: { data: PortalData }) {
             key={k.label}
             data-tip={k.tip}
             onClick={() => setSheet({ kind: k.key })}
-            {...tilt}
           >
             <k.icon size={18} />
             <b>

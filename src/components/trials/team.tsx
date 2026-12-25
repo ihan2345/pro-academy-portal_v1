@@ -340,7 +340,7 @@ export function TrialTeam() {
         </>
       )}
       {error && <p role="alert">{error}</p>}
-      <div className="trial-grid">
+      <div className="trial-grid" data-d26-rows>
         {visible.map((r) => (
           <TrialTeamCard
             key={`${r.id}:${r.event_id}:${r.academy_ready}`}

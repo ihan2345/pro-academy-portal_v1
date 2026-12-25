@@ -364,7 +364,7 @@
   }
 
   /* ---------- Zahlen-Kacheln: Neigung + Verlaufskurve ---------- */
-  & .d26-kpis > .d26-kpi.is-tappable {
+  & .d26-kpis > .d26-kpi:not(.d26-onfield) {
     transform-style: preserve-3d;
     transition:
       transform 0.25s ease-out,
@@ -909,6 +909,20 @@
   }
   & .d26m-tr.is-sel {
     background: rgba(139, 83, 254, 0.08);
+  }
+  /* Zeilen-Cursor (J/K) auf allen Listen-Seiten */
+  & .d26m-row-cursor {
+    position: relative;
+    border-radius: 12px;
+    outline: 2px solid var(--d26m-purple);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px rgba(139, 83, 254, 0.12);
+    transition:
+      outline-color 0.16s var(--d26-ease),
+      box-shadow 0.16s var(--d26-ease);
+  }
+  & tr.d26m-row-cursor {
+    outline-offset: -2px;
   }
   & .d26m-tr.is-focus {
     box-shadow: inset 3px 0 0 var(--d26m-purple);

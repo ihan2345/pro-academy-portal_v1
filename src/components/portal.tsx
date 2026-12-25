@@ -72,7 +72,7 @@ import { Spotlight } from "@/design-2026/spotlight";
 import { NotificationBell } from "@/design-2026/notifications";
 import { ThemeToggleButton } from "@/design-2026/theme";
 import { GlowLayer } from "@/design-2026/ui";
-import { ToastHost } from "@/design-2026/motion/toast";
+import { ToastHost, notify } from "@/design-2026/motion/toast";
 import { ShortcutLayer, SIDEBAR_TOGGLE } from "@/design-2026/motion/shortcuts";
 import { TabBar } from "@/design-2026/tab-bar";
 import { NavPending } from "@/design-2026/nav-pending";
@@ -201,6 +201,13 @@ export function Portal({
   }, [initial]);
   useEffect(() => {
     if (!toast) return;
+    // Design 2026: alle Hinweise der Seiten laufen in denselben Meldungsstapel
+    // wie die neuen Interaktionen (unten, stapelbar, gleiche Optik).
+    if (DESIGN_2026) {
+      notify(toast);
+      setToast("");
+      return;
+    }
     const timer = setTimeout(() => setToast(""), 5000);
     return () => clearTimeout(timer);
   }, [toast]);
@@ -1466,7 +1473,7 @@ export function Portal({
           close={() => setDetail(null)}
         />
       )}
-      {toast && (
+      {toast && !DESIGN_2026 && (
         <div className="toast" role="status">
           <Info size={20} />
           <span>{toast}</span>
