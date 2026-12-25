@@ -114,6 +114,8 @@ export type Camp = {
   min_age: number;
   max_age: number;
   status: string;
+  /** Gesetzt = per Klick als ausverkauft markiert (Release 070). */
+  sold_out_at?: string | null;
   days: { starts_at: string; ends_at: string }[];
   early_bird_until: string | null;
 };
@@ -130,10 +132,16 @@ export type Offer = {
   currency: string;
   codes: Record<string, string>;
 };
+/** Per Klick in der Camp-Verwaltung als ausverkauft markiert. */
+export function campSoldOut(camp: { sold_out_at?: string | null }) {
+  return !!camp.sold_out_at;
+}
 export function campRegistrationClosedReason(
-  camp: Pick<Camp, "status" | "days">,
+  camp: Pick<Camp, "status" | "days" | "sold_out_at">,
   now = Date.now(),
 ): string | null {
+  if (campSoldOut(camp))
+    return "Dieses Camp ist ausverkauft. Alle Plätze sind vergeben.";
   if (camp.status !== "open") return "Die Anmeldung ist geschlossen.";
   if (
     !camp.days.length ||

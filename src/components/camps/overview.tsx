@@ -87,7 +87,8 @@ export function CampOverview({
                 now,
               );
             const full =
-              camp.occupied != null && camp.occupied >= maximumSeats(camp);
+              !!camp.sold_out_at ||
+              (camp.occupied != null && camp.occupied >= maximumSeats(camp));
             const status =
               camp.status === "archived"
                 ? "Archiviert"
@@ -95,13 +96,15 @@ export function CampOverview({
                   ? "In Vorbereitung"
                   : timing.phase === "past"
                     ? "Stattgefunden"
-                    : camp.status === "closed"
-                      ? "Anmeldung geschlossen"
-                      : full
-                        ? "Ausgebucht"
-                        : timing.phase === "ongoing"
-                          ? "Läuft gerade"
-                          : "Anmeldung offen";
+                    : camp.sold_out_at
+                      ? "Ausverkauft"
+                      : camp.status === "closed"
+                        ? "Anmeldung geschlossen"
+                        : full
+                          ? "Ausgebucht"
+                          : timing.phase === "ongoing"
+                            ? "Läuft gerade"
+                            : "Anmeldung offen";
             const tone =
               camp.status === "archived" || timing.phase === "past"
                 ? "muted"
